@@ -369,7 +369,7 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
   const sn = $("#sn"), nm = $("#nm"); if (!sn || !nm) return;
   const place = () => {
     const h = hero.getBoundingClientRect(), n = nm.getBoundingClientRect(), fs = parseFloat(getComputedStyle($(".name")).fontSize);
-    const k = innerWidth < 701 ? .9 : 1.3;
+    const k = innerWidth < 701 ? 1 : 1.3;
     sn.style.fontSize = (fs * k) + "px";
     sn.style.top = (n.bottom - h.top - fs * .06) + "px";
   };
