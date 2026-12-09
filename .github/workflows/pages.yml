@@ -1,0 +1,45 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Publish only the website files. backend/, tools/, docs/ and the workflow itself stay in the repo, not on the site.
+      - name: Stage site files
+        run: |
+          mkdir _site
+          cp index.html 404.html privacy.html terms.html legal.css styles.css script.js favicon.ico favicon.svg apple-touch-icon.png icon-192.png icon-512.png og-image.png manifest.webmanifest robots.txt sitemap.xml CNAME _site/
+          cp -r fonts img _site/
+          touch _site/.nojekyll
+
+      - name: Check required files
+        run: |
+          for f in index.html 404.html robots.txt sitemap.xml CNAME; do test -s "_site/$f" || { echo "missing $f"; exit 1; }; done
+          ! grep -q "YOUR_TURNSTILE_SITE_KEY" _site/index.html || echo "::warning::Turnstile site key is still a placeholder"
+          ! grep -q "YOUR-PHP-HOST" _site/index.html || echo "::warning::Contact form endpoint is still a placeholder"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,10 @@
+backend/config.php
+backend/mail.log
+config.php
+mail.log
+.DS_Store
+node_modules/
+
+v1-classic/
+v2-harbour/
+Claude outputs/

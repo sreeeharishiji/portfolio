@@ -1,0 +1,394 @@
+/* ===== CONTENT: edit here ===== */
+const EMAIL = "sreeeharishiji@gmail.com";
+const SERVICES = [
+  ["Custom web apps and portals", "Business apps, client portals and admin systems in Laravel or CodeIgniter, written so the next developer can read them.", "Laravel, CodeIgniter, MySQL"],
+  ["Mobile apps for Android and iOS", "One Flutter codebase for both stores, or native Android and iOS when the project calls for it.", "Flutter, Android, iOS"],
+  ["API and integrations", "Connect your product to payments, messaging and the systems your business already runs on.", "REST APIs"],
+  ["AI-assisted delivery", "AI tools help me design, build, optimise and maintain faster. I review everything and test every release.", "Design, build, upkeep"],
+  ["Legacy PHP rescue", "Take over a stalled PHP or CodeIgniter project, stabilise it, then extend it.", "Refactor, upgrade"],
+  ["QA, deployment and hardening", "Test plans, smooth releases and security hardening before you go live, and care after.", "QA, deploy, secure"]
+];
+const PROJECTS = [
+  { n: "Bakery POS and ERP", k: "Ongoing", d: "Point of sale and back office in one login: sales, inventory and operations across several modules.", f: "Point of sale, Inventory, Back-office operations, Multi-module login", t: "CodeIgniter 3, MySQL, Bootstrap", part: "Multi-module development" },
+  { n: "Chess academy portal", k: "In development", d: "Student and academy management portal.", f: "Student management, Academy management", t: "CodeIgniter, PHP, jQuery", part: "Development" },
+  { n: "Fashion e-commerce", k: "Client project", d: "Women's and kids' fashion storefront with catalogue and checkout.", f: "Product catalogue, Checkout, Women's and kids' ranges", t: "PHP, Tailwind CSS", part: "Website development" },
+];
+const LEGS = [
+  ["Brief", "You tell me what you need and by when. I come back with questions and a plan."],
+  ["Build", "I build in small pieces you can see and react to, with AI tools speeding up the routine parts."],
+  ["Test", "Every release gets a proper test pass before it reaches you."],
+  ["Ship", "Deployment, hardening and a clean handover."],
+  ["Look after", "Fixes, upgrades and the next feature, once it is live."]
+];
+const BINS = [
+  ["Back end", ["PHP", "Laravel", "CodeIgniter 3", "MySQL", "REST APIs"]],
+  ["Front end", ["HTML5 and CSS3", "JavaScript", "jQuery", "Bootstrap", "Tailwind CSS"]],
+  ["Mobile", ["Flutter", "Android", "iOS"]],
+  ["Practice", ["QA and release testing", "Deployment", "Security hardening", "AI-assisted development"]]
+];
+const JOBS = [
+  ["2018 to 2026", "Senior Web Developer", "Sysitco Technologies Pvt Ltd, remote, Kochi", "Built and maintained client web applications end to end in PHP (CodeIgniter 3, Laravel): POS and ERP modules, company sites, portals and e-commerce. REST API integrations, QA, deployment and security hardening."],
+  ["2016 to 2018", "Junior Web Developer", "Shrishti Info Solution Pvt Ltd, on-site, Kochi", "Developed and maintained back-end features for client websites."]
+];
+const FAQ = [
+  ["What work are you open to?", "Freelance projects, contract work, and part-time or full-time roles. Remote only, I do not take on-site or hybrid work."],
+  ["Can you take over an existing PHP project?", "Yes. Stalled or inherited PHP and CodeIgniter projects are a regular kind of job for me: stabilise first, then extend."],
+  ["Do you build mobile apps?", "Yes. Flutter for Android and iOS from one codebase, or native when the project needs it."],
+  ["How do you use AI?", "AI tools help me design, build, optimise and maintain faster. I review everything myself and test every release before it reaches you."],
+  ["Which timezone do you work in?", "India Standard Time (UTC+5:30), from Kochi. I work with clients remotely."],
+  ["How do we start?", "Send a short brief with the form on the last page or email me. Tell me what you are building and when you need it."]
+];
+
+const SKILLS = ["PHP","Laravel","CodeIgniter","Flutter","Android","iOS","MySQL","REST APIs","JavaScript","Tailwind CSS","QA and testing","Deployment"];
+/* card themes: background, text, art background, art ink, art accent */
+const THEMES = [
+  ["#0c0e1f", "#f1f2f9", "#171fb8", "#d6fb4b", "#f1f2f9"],
+  ["#d6fb4b", "#0c0e1f", "#0c0e1f", "#d6fb4b", "#2a35f5"],
+  ["#2a35f5", "#f1f2f9", "#0c0e1f", "#0c0e1f", "#2a35f5"],
+  ["#ffffff", "#0c0e1f", "#ff6a3d", "#0c0e1f", "#ffffff"],
+  ["#dde1f5", "#0c0e1f", "#0c0e1f", "#dde1f5", "#ff6a3d"],
+  ["#0c0e1f", "#f1f2f9", "#d6fb4b", "#0c0e1f", "#2a35f5"]
+];
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function art(i, t) {
+  const L = "#f1f2f9", LIME = "#d6fb4b", INK = "#0c0e1f", v = i % 3, id = "a" + i;
+  const x0 = 120, y0 = 52, W = 280, H = 200, px = x0 + 22, py = y0 + 54;
+  let g = "";
+  if (v === 0) g = [0, 1].map(r => [0, 1, 2].map(k => `<rect x="${px + k * 78}" y="${py + r * 54}" width="66" height="42" rx="9" fill="none" stroke="${L}" stroke-opacity="${r === 0 && k === 1 ? .6 : .28}" stroke-width="1.5"/>`).join("")).join("") + `<rect x="${px}" y="${py + 112}" width="144" height="8" rx="4" fill="${L}" fill-opacity=".22"/>`;
+  if (v === 1) g = Array.from({ length: 24 }, (_, k) => { const cx = k % 6, cy = Math.floor(k / 6); return (cx + cy) % 2 ? `<rect x="${px + cx * 38}" y="${py + cy * 30}" width="38" height="30" fill="${L}" fill-opacity=".16"/>` : ""; }).join("") + `<rect x="${px}" y="${py}" width="228" height="120" rx="6" fill="none" stroke="${L}" stroke-opacity=".28" stroke-width="1.5"/>`;
+  if (v === 2) g = [0, 1, 2].map(k => `<rect x="${px + k * 78}" y="${py}" width="66" height="76" rx="9" fill="none" stroke="${L}" stroke-opacity="${k === 1 ? .6 : .28}" stroke-width="1.5"/><rect x="${px + k * 78 + 10}" y="${py + 86}" width="46" height="6" rx="3" fill="${L}" fill-opacity=".3"/><rect x="${px + k * 78 + 10}" y="${py + 100}" width="26" height="6" rx="3" fill="${L}" fill-opacity=".18"/>`).join("");
+  return `<svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="${id}g" cx="50%" cy="52%" r="55%"><stop offset="0" stop-color="#5967ff" stop-opacity=".5"/><stop offset="1" stop-color="#5967ff" stop-opacity="0"/></radialGradient><linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${L}" stop-opacity=".75"/><stop offset="1" stop-color="${L}" stop-opacity=".1"/></linearGradient><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L}" stop-opacity=".12"/><stop offset="1" stop-color="${L}" stop-opacity=".02"/></linearGradient></defs><rect width="520" height="320" fill="${t[2]}"/><rect width="520" height="320" fill="url(#${id}g)"/><rect x="${x0 + 22}" y="${y0 - 14}" width="${W}" height="${H}" rx="22" fill="none" stroke="${L}" stroke-opacity=".12"/><rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="22" fill="url(#${id}f)" stroke="url(#${id}s)" stroke-width="1.5"/><path d="M${x0} ${y0 + 36}H${x0 + W}" stroke="${L}" stroke-opacity=".16"/>` + [0, 1, 2].map(k => `<circle cx="${x0 + 22 + k * 14}" cy="${y0 + 18}" r="3.5" fill="${L}" fill-opacity=".35"/>`).join("") + g + `<ellipse cx="260" cy="286" rx="140" ry="9" fill="${L}" fill-opacity=".07"/><circle cx="${x0 + W - 8}" cy="${y0 + H - 6}" r="46" fill="${LIME}" fill-opacity=".16"/><circle cx="${x0 + W - 8}" cy="${y0 + H - 6}" r="32" fill="${LIME}"/><path d="M${x0 + W - 22} ${y0 + H - 5}l10 10 18-20" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+/* render */
+$("#stack").innerHTML = PROJECTS.slice(0, 6).map((p, i) => { const t = THEMES[i]; return `<article class="proj" style="--i:${i};--bg:${t[0]};--fg:${t[1]};--ab:${t[2]}"><div class="txt"><span class="kind">${esc(p.k)}</span><h3>${esc(p.n)}</h3><p class="d">${esc(p.d)}</p><dl><div><dt>Features</dt><dd class="ft">${p.f.split(", ").map(x => `<span>${esc(x)}</span>`).join("")}</dd></div><div><dt>My part</dt><dd>${esc(p.part)}</dd></div></dl></div><div class="art">${art(i, t)}</div></article>`; }).join("");
+$("#kit").innerHTML = BINS.map(b => `<div><h3>${esc(b[0])}</h3><ul>${b[1].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+$("#track").innerHTML = [...SKILLS, ...SKILLS].map(s => `<span>${esc(s)}</span>`).join("");
+$("#yr").textContent = new Date().getFullYear();
+
+/* hero name: letters rise one by one */
+$("#nm").innerHTML = '<span class="clipw">' + [..."sreehari"].map((c, i) => `<span class="l" style="--d:${i}">${c}</span>` + (i === 3 ? '<br class="mbr">' : "")).join("") + '</span>';
+$("#sn").innerHTML = '<span class="clipw">' + [..."shiji"].map((c, i) => `<span class="l" style="--d:${i + 8}">${c}</span>`).join("") + '</span>';
+const hero = $(".hero");
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => hero.classList.add("go")));
+if (RM) { $$(".name .l").forEach(l => { l.style.opacity = 1; l.style.transform = "none"; }); $(".me").style.opacity = 1; }
+
+/* clock in Kochi */
+function tick() { try { $("#clock").textContent = "Kochi " + new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date()) + " IST"; } catch (e) {} }
+tick(); setInterval(tick, 30000);
+
+/* depth: name and portrait drift opposite ways with the pointer */
+if (!RM && matchMedia("(hover:hover) and (min-width:901px)").matches) {
+  const nm = $(".name"), me = $(".me"), sn = $("#sn");
+  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5; nm.style.setProperty("--px", (x * -26) + "px"); sn.style.setProperty("--px", (x * -26) + "px"); me.style.setProperty("--mx", (x * 18) + "px"); });
+  hero.addEventListener("pointerleave", () => { nm.style.setProperty("--px", "0px"); sn.style.setProperty("--px", "0px"); me.style.setProperty("--mx", "0px"); });
+}
+
+/* statement words light up as you scroll */
+const st = $("#statement");
+st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(" ");
+const words = $$(".w", st);
+function lit() {
+  const r = st.getBoundingClientRect(), vh = innerHeight;
+  const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (vh * .45 + r.height * .5)));
+  const n = Math.round(p * words.length);
+  words.forEach((w, i) => w.classList.toggle("on", RM || i < n));
+}
+addEventListener("scroll", lit, { passive: true }); addEventListener("resize", lit); lit();
+
+/* dock: appears after the hero, marks the section in view */
+const dock = $("#dock"), links = $$("a:not(.go)", dock);
+new IntersectionObserver(([e]) => dock.classList.toggle("show", !e.isIntersecting), { threshold: .35 }).observe(hero);
+const secs = links.map(a => $(a.getAttribute("href")));
+const sIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach((a, i) => a.classList.toggle("on", secs[i] === e.target)); }), { rootMargin: "-45% 0px -50% 0px" });
+secs.forEach(s => s && sIO.observe(s));
+
+/* contact */
+const form = $("#brief"), errBox = $("#errs"), note = $("#fnote"), sendBtn = $("#sendbtn");
+const fields = { name: $("#fn"), email: $("#fe"), message: $("#fm") };
+$("#ts").value = Date.now();
+const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u;
+const rules = {
+  name: v => v.length < 2 || v.length > 80 ? "Enter your name (2 to 80 characters)." : !NAME_RE.test(v) ? "Use letters, spaces, dots, apostrophes and hyphens only." : "",
+  email: v => !v || v.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "Enter a valid email address." : "",
+  message: v => v.length < 10 ? "Tell me a little more (at least 10 characters)." : v.length > 2000 ? "Keep it under 2000 characters." : ""
+};
+const captchaToken = () => { const t = form.querySelector('[name="cf-turnstile-response"]'); return t ? t.value : ""; };
+let shown = {};
+function showErrors(errs) {
+  shown = { ...errs };
+  errBox.innerHTML = "";
+  Object.entries(fields).forEach(([k, el]) => el.setAttribute("aria-invalid", shown[k] ? "true" : "false"));
+  Object.values(shown).forEach(m => { const li = document.createElement("li"); li.textContent = m; errBox.appendChild(li); });
+}
+function validate() {
+  const errs = {};
+  Object.entries(fields).forEach(([k, el]) => { const m = rules[k](el.value.trim()); if (m) errs[k] = m; });
+  return errs;
+}
+Object.entries(fields).forEach(([k, el]) => {
+  el.addEventListener("blur", () => {
+    if (!el.value.trim()) return;
+    const m = rules[k](el.value.trim()), next = { ...shown };
+    if (m) next[k] = m; else delete next[k];
+    showErrors(next);
+  });
+  el.addEventListener("input", () => {
+    if (shown[k] && !rules[k](el.value.trim())) { const next = { ...shown }; delete next[k]; showErrors(next); }
+  });
+});
+/* The page is static (GitHub Pages), so the form posts to a PHP endpoint set in the form's action.
+   Until a real endpoint and Turnstile key are filled in, the form says so instead of failing. */
+const ENDPOINT = form.getAttribute("action") || "", SITEKEY = (document.querySelector(".cf-turnstile") || {}).dataset?.sitekey || "";
+const endpointReady = /^https?:\/\//.test(ENDPOINT) && !/YOUR-/i.test(ENDPOINT);
+const captchaReady = endpointReady && SITEKEY && !/^YOUR/i.test(SITEKEY);
+if (!captchaReady) { const cf = document.querySelector(".cf-turnstile"); if (cf) cf.remove(); }
+else {
+  let loaded = false;
+  const loadCaptcha = () => { if (loaded) return; loaded = true; const t = document.createElement("script"); t.src = "https://challenges.cloudflare.com/turnstile/v0/api.js"; t.async = true; t.defer = true; document.head.appendChild(t); };
+  form.addEventListener("focusin", loadCaptcha, { once: true });
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadCaptcha(); o.disconnect(); } }, { rootMargin: "600px 0px" }).observe(form);
+}
+const setBusy = b => { sendBtn.disabled = b; sendBtn.querySelector("span").textContent = b ? "Sending" : "Send brief"; };
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  note.textContent = "";
+  const errs = validate();
+  if (document.querySelector(".cf-turnstile") && !captchaToken()) errs.captcha = "Please complete the security check.";
+  showErrors(errs);
+  if (Object.keys(errs).length) { const first = Object.keys(fields).find(k => errs[k]); if (first) fields[first].focus(); return; }
+  if (!endpointReady) { note.innerHTML = 'The form is not connected yet. Email me at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.'; return; }
+  setBusy(true);
+  try {
+    const res = await fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    let data = null; try { data = await res.json(); } catch (x) {}
+    if (data && data.ok) {
+      form.innerHTML = '<div class="done" role="status" tabindex="-1"><h3>Message sent.</h3><p>Thanks. I will reply to <strong></strong> by email.</p></div>';
+      form.querySelector("strong").textContent = fields.email.value.trim();
+      form.querySelector(".done").focus();
+      return;
+    }
+    const serverErrs = (data && data.errors) || {};
+    showErrors(serverErrs);
+    if (!Object.keys(serverErrs).length) note.textContent = (data && data.message) || "Your message could not be sent. Please email me directly.";
+    else { const first = Object.keys(fields).find(k => serverErrs[k]); if (first) fields[first].focus(); }
+  } catch (x) {
+    note.innerHTML = 'Could not reach the server. Email me at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.';
+  }
+  if (window.turnstile) try { window.turnstile.reset(); } catch (x) {}
+  setBusy(false);
+});
+$("#copy").addEventListener("click", async e => {
+  try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = "Copied"; } catch (x) { e.target.textContent = "Press Ctrl+C on the address"; }
+  setTimeout(() => e.target.textContent = "Copy address", 2200);
+});
+
+
+/* ===== What I can take on: an index with a live panel ===== */
+const GLYPH = [
+  i => `<svg viewBox="0 0 400 200"><rect x="40" y="14" width="320" height="172" rx="22" fill="none" stroke="#0c0e1f" stroke-width="5"/><rect x="40" y="14" width="320" height="38" rx="19" fill="#0c0e1f"/><circle cx="68" cy="33" r="6" fill="#d6fb4b"/><circle cx="90" cy="33" r="6" fill="#d6fb4b"/><rect x="64" y="72" width="128" height="92" rx="14" fill="#2a35f5"/><rect x="208" y="72" width="128" height="40" rx="12" fill="#0c0e1f"/><rect x="208" y="124" width="128" height="40" rx="12" fill="#f1f2f9"/></svg>`,
+  i => `<svg viewBox="0 0 400 200"><rect x="92" y="10" width="110" height="184" rx="24" fill="#2a35f5"/><rect x="198" y="26" width="110" height="170" rx="24" fill="#0c0e1f" transform="rotate(8 253 111)"/><rect x="128" y="22" width="38" height="8" rx="4" fill="#d6fb4b"/><circle cx="147" cy="110" r="22" fill="#d6fb4b"/><rect x="226" y="60" width="54" height="10" rx="5" fill="#d6fb4b" transform="rotate(8 253 111)"/><rect x="226" y="84" width="40" height="10" rx="5" fill="#f1f2f9" transform="rotate(8 253 111)"/></svg>`,
+  i => `<svg viewBox="0 0 400 200"><path d="M96 100 H304" stroke="#0c0e1f" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/><circle cx="84" cy="100" r="52" fill="#2a35f5"/><circle cx="316" cy="100" r="52" fill="#0c0e1f"/><circle cx="200" cy="100" r="16" fill="#f1f2f9" stroke="#0c0e1f" stroke-width="5"/><path d="M66 100h36M92 88l12 12-12 12" stroke="#d6fb4b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M334 100h-36M308 88l-12 12 12 12" stroke="#d6fb4b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  i => `<svg viewBox="0 0 400 200"><path d="M150 14 L172 78 L236 100 L172 122 L150 186 L128 122 L64 100 L128 78 Z" fill="#2a35f5"/><path d="M290 24 L300 56 L332 66 L300 76 L290 108 L280 76 L248 66 L280 56 Z" fill="#0c0e1f"/><path d="M322 128 L328 146 L346 152 L328 158 L322 176 L316 158 L298 152 L316 146 Z" fill="#f1f2f9"/></svg>`,
+  i => `<svg viewBox="0 0 400 200"><circle cx="200" cy="100" r="86" fill="none" stroke="#0c0e1f" stroke-width="30" stroke-dasharray="60 41"/><circle cx="200" cy="100" r="86" fill="none" stroke="#2a35f5" stroke-width="30" stroke-dasharray="60 41" stroke-dashoffset="-50"/><circle cx="200" cy="100" r="34" fill="#f1f2f9"/><circle cx="200" cy="100" r="14" fill="#ff6a3d"/></svg>`,
+  i => `<svg viewBox="0 0 400 200"><g fill="#0c0e1f"><rect x="120" y="34" width="190" height="22" rx="11"/><rect x="120" y="89" width="150" height="22" rx="11"/><rect x="120" y="144" width="170" height="22" rx="11"/></g><g stroke="#d6fb4b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="45" r="26" fill="#2a35f5" stroke="none"/><circle cx="70" cy="100" r="26" fill="#2a35f5" stroke="none"/><circle cx="70" cy="155" r="26" fill="#ff6a3d" stroke="none"/><path d="M58 45l8 8 15-16M58 100l8 8 15-16"/><path d="M60 145l20 20M80 145l-20 20" stroke="#0c0e1f"/></g></svg>`
+];
+const tabsEl = $("#svc"), pane = $("#pane");
+tabsEl.innerHTML = SERVICES.map((s, i) => `<button class="tab" role="tab" id="t${i}" aria-selected="false" aria-controls="pane" tabindex="-1">${esc(s[0])}</button>`).join("");
+const tabs = $$(".tab", tabsEl);
+function showSv(i, focus) {
+  tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; });
+  const s = SERVICES[i];
+  pane.innerHTML = `<div class="g">${GLYPH[i](i)}</div><p class="sd">${esc(s[1])}</p><ul class="chips">${s[2].split(", ").map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  $$(".g svg>*", pane).forEach((n, k) => n.style.setProperty("--k", k));
+  pane.setAttribute("aria-labelledby", "t" + i);
+  pane.classList.remove("swap"); void pane.offsetWidth; if (!RM) pane.classList.add("swap");
+  if (focus) tabs[i].focus();
+}
+tabs.forEach((t, i) => t.addEventListener("click", () => showSv(i)));
+tabsEl.addEventListener("keydown", e => {
+  const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+  const n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+  if (n === undefined) return; e.preventDefault(); showSv((n + tabs.length) % tabs.length, true);
+});
+showSv(0);
+
+/* ===== How a build moves: a road that draws itself ===== */
+$("#steps").innerHTML = LEGS.map((l, i) => `<li class="leg"><i class="pin">${i + 1}</i><div class="lt"><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p></div></li>`).join("");
+const road = $("#road"), rbase = $("#rbase"), rprog = $("#rprog"), rider = $("#rider"), legs = $$(".leg", road);
+let rlen = 0, rpts = [];
+function drawRoad() {
+  const rr = road.getBoundingClientRect();
+  rpts = $$(".pin", road).map(p => { const r = p.getBoundingClientRect(); return [r.left - rr.left + r.width / 2, r.top - rr.top + r.height / 2]; });
+  let d = `M${rpts[0][0]} ${rpts[0][1] - 40} L${rpts[0][0]} ${rpts[0][1]}`;
+  for (let i = 1; i < rpts.length; i++) { const [x0, y0] = rpts[i - 1], [x1, y1] = rpts[i], k = (y1 - y0) * .62; d += ` C${x0} ${y0 + k} ${x1} ${y1 - k} ${x1} ${y1}`; }
+  const L = rpts[rpts.length - 1]; d += ` L${L[0]} ${L[1] + 50}`;
+  rbase.setAttribute("d", d); rprog.setAttribute("d", d);
+  rlen = rprog.getTotalLength(); rprog.style.strokeDasharray = rlen;
+  rideRoad();
+}
+function rideRoad() {
+  if (!rlen) return;
+  const r = road.getBoundingClientRect(), vh = innerHeight;
+  const p = RM ? 1 : Math.min(1, Math.max(0, (vh * .62 - r.top) / (r.height + vh * .05)));
+  rprog.style.strokeDashoffset = rlen * (1 - p);
+  const pt = rprog.getPointAtLength(rlen * p); rider.setAttribute("cx", pt.x); rider.setAttribute("cy", pt.y);
+  rider.style.opacity = p > 0 && p < 1 ? 1 : (p >= 1 ? 1 : 0);
+  legs.forEach((l, i) => l.classList.toggle("on", RM || pt.y >= rpts[i][1] - 6 && p > 0));
+}
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(drawRoad);
+addEventListener("resize", drawRoad); addEventListener("scroll", rideRoad, { passive: true }); addEventListener("load", drawRoad);
+
+/* ===== Where I've worked: axis and bars ===== */
+const JC = ["var(--lime)", "var(--cobalt)"];
+$("#log").innerHTML = JOBS.map((j, i) => `<li style="--bc:${i ? "var(--lime)" : "#8a93ff"}"><p class="yr">${esc(j[0])}</p><h3>${esc(j[1])}</h3><p class="org">${esc(j[2])}</p><p class="d">${esc(j[3])}</p></li>`).join("");
+$("#axis").innerHTML = Array.from({ length: 11 }, (_, i) => `<span style="--x:${i * 10}%">${2016 + i}</span>`).join("");
+const ledger = $("#ledger");
+if (RM) ledger.classList.add("in"); else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { ledger.classList.add("in"); o.disconnect(); } }), { threshold: .3 }).observe(ledger);
+
+/* ===== Questions: a conversation ===== */
+$("#qa").innerHTML = FAQ.map((f, i) => `<div class="qitem"><button class="q" aria-expanded="false" aria-controls="a${i}">${esc(f[0])}</button><div class="a" id="a${i}" role="region" hidden><img src="img/sreehari-avatar.webp" alt="" width="44" height="44" loading="lazy"><div class="bub"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>${esc(f[1])}</p></div></div></div>`).join("");
+$$(".q").forEach(q => q.addEventListener("click", () => {
+  const a = document.getElementById(q.getAttribute("aria-controls")), open = q.getAttribute("aria-expanded") === "true";
+  if (open) { q.setAttribute("aria-expanded", "false"); a.hidden = true; a.classList.remove("done"); clearTimeout(a._t); return; }
+  q.setAttribute("aria-expanded", "true"); a.hidden = false; a.classList.remove("done");
+  if (RM) a.classList.add("done"); else { clearTimeout(a._t); a._t = setTimeout(() => a.classList.add("done"), 750); }
+}));
+
+
+/* menu (phones and tablets) */
+(() => {
+  const btn = $("#menuBtn"), menu = $("#menu"), x = $("#menuX");
+  if (!btn || !menu) return;
+  const inert = on => ["#main", ".hero", "#dock", ".foot"].forEach(q => { const e = $(q); if (e) e.inert = on; });
+  const links = () => $$("a, button", menu);
+  function open() {
+    menu.hidden = false; void menu.offsetWidth;
+    menu.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+    document.body.classList.add("menu-open"); inert(true);
+    setTimeout(() => x.focus(), 50);
+  }
+  function close(refocus = true) {
+    menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("menu-open"); inert(false);
+    setTimeout(() => { if (!menu.classList.contains("open")) menu.hidden = true; }, RM ? 0 : 700);
+    if (refocus) btn.focus();
+  }
+  btn.addEventListener("click", open);
+  x.addEventListener("click", () => close());
+  menu.addEventListener("click", e => { if (e.target === menu) { close(); return; } const a = e.target.closest("a"); if (a) close(false); });
+  addEventListener("keydown", e => {
+    if (!menu.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key !== "Tab") return;
+    const l = links(), first = l[0], last = l[l.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  matchMedia("(min-width:1241px)").addEventListener("change", e => { if (e.matches && menu.classList.contains("open")) close(false); });
+})();
+
+/* scroll motion: reveals and the work stack */
+(() => {
+  if (RM || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); o.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  const below = el => el.getBoundingClientRect().top > innerHeight * .9;
+  /* clipped targets never report as visible, so watch their parent instead */
+  const kids = new Map();
+  const pio = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { (kids.get(e.target) || []).forEach(k => k.classList.add("in")); o.unobserve(e.target); } }), { threshold: 0, rootMargin: "0px 0px -16% 0px" });
+  const mark = (sel, cls, stagger) => $$(sel).forEach((el, i) => {
+    if (!below(el)) return;
+    el.classList.add(cls); if (stagger) el.style.setProperty("--d", (i % 6) * .08 + "s");
+    if (cls === "rvh" || cls === "rvp") { const p = el.parentElement; kids.set(p, [...(kids.get(p) || []), el]); pio.observe(p); } else io.observe(el);
+  });
+  mark("h2.big, h2.huge", "rvh");
+  mark(".head .sub, .say .statement, .services .sv-left .sub, .services .tabs, .services .pane, .about .txt > *:not(h2), .kit .bins > *, .contact .direct, .career .jobs, .faq .chat", "rv", true);
+  mark(".about .portrait", "rvp");
+  const mk = () => $$("#stack .proj").forEach(c => { if (c.dataset.mo) return; c.dataset.mo = 1; if (below(c)) { c.classList.add("rvw"); io.observe(c); } });
+
+
+  let raf = 0;
+  const tick = () => {
+    raf = 0;
+    const cards = $$("#stack .proj");
+    cards.forEach((c, i) => {
+      const st = parseFloat(getComputedStyle(c).top) || 0;
+      const q = Math.max(0, Math.min(1, (c.getBoundingClientRect().top - st) / (innerHeight * .85)));
+      c.style.setProperty("--s", i % 2 ? 1 : -1);
+      c.style.setProperty("--q", Math.pow(q, 1.4).toFixed(3));
+      c.style.setProperty("--tx", innerWidth < 700 ? "14vw" : "26vw");
+      c.style.setProperty("--tr", innerWidth < 700 ? "4deg" : "7deg");
+      const n = cards[i + 1]; if (!n) { c.style.setProperty("--p", 0); return; }
+      const d = n.getBoundingClientRect().top - c.getBoundingClientRect().top;
+      const p = Math.max(0, Math.min(1, 1 - d / (c.offsetHeight * .95)));
+      c.style.setProperty("--p", p.toFixed(3));
+    });
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); req();
+})();
+
+/* work: pinned stack, each card slides in from the right and overlaps the last */
+(() => {
+  const work = $("#work"), stack = $("#stack"), head = work && $(".head", work);
+  if (!work || !stack || !head || RM) return;
+  const mq = matchMedia("(min-width:901px) and (orientation:landscape) and (min-height:620px)");
+  let pin = null;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const cards = () => $$(".proj", stack);
+  const step = () => innerHeight * .9;
+  const measure = () => {
+    if (!pin) return;
+    work.style.height = (innerHeight + (cards().length - 1) * step() + innerHeight * .45) + "px";
+  };
+  const draw = () => {
+    if (!pin) return;
+    const cs = cards(), n = cs.length; if (!n) return;
+    const t = clamp(-work.getBoundingClientRect().top / step(), 0, n - 1);
+    pin.style.setProperty("--hp", n > 1 ? (t / (n - 1)).toFixed(3) : 1);
+    cs.forEach((c, i) => {
+      const enter = i === 0 ? 1 : clamp(t - (i - 1), 0, 1), e = 1 - Math.pow(1 - enter, 3);
+      const cover = i < n - 1 ? clamp(t - i, 0, 1) : 0;
+      c.style.zIndex = i + 1;
+      c.style.setProperty("--x", ((1 - e) * 110).toFixed(2) + "%");
+      c.style.setProperty("--sc", (1 - cover * .07).toFixed(4));
+      c.style.setProperty("--dim", cover.toFixed(3));
+    });
+  };
+  const on = () => {
+    if (pin) return;
+    pin = document.createElement("div"); pin.className = "hzpin";
+    const bar = document.createElement("div"); bar.className = "hzbar"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = "<i></i>";
+    work.append(pin); pin.append(head, stack, bar); work.classList.add("hz");
+    measure(); draw(); setTimeout(() => { measure(); draw(); }, 500);
+  };
+  const off = () => {
+    if (!pin) return;
+    work.append(head, stack); pin.remove(); pin = null; work.classList.remove("hz");
+    work.style.height = "";
+    cards().forEach(c => { ["--x", "--sc", "--dim"].forEach(k => c.style.removeProperty(k)); c.style.zIndex = ""; });
+  };
+  const sync = () => (mq.matches ? on() : off());
+  sync(); mq.addEventListener("change", sync);
+  addEventListener("resize", () => { measure(); draw(); });
+  addEventListener("load", () => { measure(); draw(); });
+  addEventListener("scroll", () => requestAnimationFrame(draw), { passive: true });
+})();
+
+/* place the surname right under the name, whatever the breakpoint */
+(() => {
+  const sn = $("#sn"), nm = $("#nm"); if (!sn || !nm) return;
+  const place = () => {
+    const h = hero.getBoundingClientRect(), n = nm.getBoundingClientRect(), fs = parseFloat(getComputedStyle($(".name")).fontSize);
+    const k = innerWidth < 701 ? .9 : 1.3;
+    sn.style.fontSize = (fs * k) + "px";
+    sn.style.top = (n.bottom - h.top - fs * .06) + "px";
+  };
+  place(); addEventListener("resize", place); addEventListener("load", place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  setTimeout(place, 600);
+})();
