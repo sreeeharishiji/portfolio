@@ -550,3 +550,8 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
   .tdots i.on{width:34px;background:var(--cobalt)}
 }
 @media (min-width:601px) and (max-width:900px){.trio>div{width:min(44%,360px)}}
+
+/* dock: keep every label on one line on phones */
+.dock a{white-space:nowrap}
+@media (max-width:560px){.dock{max-width:calc(100vw - 16px)}.dock a{padding:10px 13px}.dock a.go{margin-left:4px}}
+@media (max-width:350px){.dock a{padding:10px 9px;font-size:13px}}
