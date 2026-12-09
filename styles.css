@@ -430,3 +430,12 @@ body.menu-open{overflow:hidden}
 /* hide the page scrollbar; scrolling still works */
 html{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* layout tweaks: laptop and desktop only */
+.statement{max-width:none}
+@media (min-width:901px){
+  .direct{align-self:center;margin-top:0}
+  .about{grid-template-columns:minmax(0,min(520px,36vw)) minmax(0,min(640px,48vw));justify-content:center;align-content:center;min-height:100svh;gap:clamp(40px,6vw,110px)}
+  .about .portrait{margin:0}
+  .about .txt{align-self:center}
+}
