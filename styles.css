@@ -28,7 +28,6 @@ img{display:block;max-width:100%}
 .hero{--hl:calc(var(--gl) + 24px);--hr:calc(var(--gr) + 34px);position:relative;margin:10px 20px 24px 10px;height:min(calc(100svh - 34px),max(620px,68vw));min-height:620px;border-radius:22px;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--lime);overflow:hidden;color:var(--paper);background:radial-gradient(60% 70% at 50% 62%,#5967ff 0%,var(--cobalt) 55%,var(--deep) 100%)}
 .bar{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:24px var(--hr) 24px var(--hl);z-index:5}
 .logo{font:700 22px/1 Bric,sans-serif;font-stretch:85%;text-decoration:none;letter-spacing:-.01em}
-.clock{font-size:15px;color:color-mix(in srgb,var(--paper) 80%,transparent);font-variant-numeric:tabular-nums}
 .name{position:absolute;left:0;right:0;top:9%;text-align:center;font:800 clamp(120px,26.5vw,520px)/.8 Bric,sans-serif;font-stretch:75%;letter-spacing:-.045em;text-transform:lowercase;white-space:nowrap;z-index:1;transform:translate3d(var(--px,0),0,0);transition:transform .6s var(--ease)}
 .name span{display:inline-block}
 .mbr{display:none}
@@ -359,9 +358,8 @@ img{display:block;max-width:100%}
 .menu nav a.go{color:var(--lime);margin-top:12px}
 .menu-f{display:grid;gap:6px;margin:0;font-size:16px}.menu-f a{color:inherit;text-underline-offset:4px;min-height:28px;display:inline-flex;align-items:center}.menu-f span{opacity:.85}
 body.menu-open{overflow:hidden}
-@media (max-width:1500px){.clock{display:none}}
 @media (max-width:1240px){
-  .topnav,.pill,.clock{display:none}
+  .topnav,.pill{display:none}
   .menu-btn{display:inline-flex}
 }
 @media (prefers-reduced-motion:reduce){.menu,.menu.open{transition:none}.menu nav a{transition:none;opacity:1;transform:none}}

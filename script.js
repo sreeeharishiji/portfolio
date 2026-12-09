@@ -77,10 +77,6 @@ const hero = $(".hero");
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => hero.classList.add("go")));
 if (RM) { $$(".name .l").forEach(l => { l.style.opacity = 1; l.style.transform = "none"; }); $(".me").style.opacity = 1; }
 
-/* clock in Kochi */
-function tick() { try { $("#clock").textContent = "Kochi " + new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date()) + " IST"; } catch (e) {} }
-tick(); setInterval(tick, 30000);
-
 /* depth: name and portrait drift opposite ways with the pointer */
 if (!RM && matchMedia("(hover:hover) and (min-width:901px)").matches) {
   const nm = $(".name"), me = $(".me"), sn = $("#sn");
