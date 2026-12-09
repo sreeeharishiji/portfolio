@@ -66,7 +66,7 @@ function art(i, t) {
 
 /* render */
 $("#stack").innerHTML = PROJECTS.slice(0, 6).map((p, i) => { const t = THEMES[i]; return `<article class="proj" style="--i:${i};--bg:${t[0]};--fg:${t[1]};--ab:${t[2]}"><div class="txt"><span class="kind">${esc(p.k)}</span><h3>${esc(p.n)}</h3><p class="d">${esc(p.d)}</p><dl><div><dt>Features</dt><dd class="ft">${p.f.split(", ").map(x => `<span>${esc(x)}</span>`).join("")}</dd></div><div><dt>My part</dt><dd>${esc(p.part)}</dd></div></dl></div><div class="art">${art(i, t)}</div></article>`; }).join("");
-$("#kit").innerHTML = BINS.map(b => `<div><h3>${esc(b[0])}</h3><ul>${b[1].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+$("#kit").innerHTML = `<div class="hd" aria-hidden="true"><i></i><i></i><i></i><span>stack.js</span></div><pre><span class="k">const</span> toolkit = {\n${BINS.map(b => `  <span class="p">${esc(b[0].toLowerCase().replace(/ /g, "_"))}</span>: [${b[1].map(x => `<span class="s">"${esc(x)}"</span>`).join(", ")}],`).join("\n")}\n};<span class="cur" aria-hidden="true"></span></pre>`;
 $("#track").innerHTML = [...SKILLS, ...SKILLS].map(s => `<span>${esc(s)}</span>`).join("");
 $("#yr").textContent = new Date().getFullYear();
 
@@ -311,7 +311,7 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     if (cls === "rvh" || cls === "rvp") { const p = el.parentElement; kids.set(p, [...(kids.get(p) || []), el]); pio.observe(p); } else io.observe(el);
   });
   mark("h2.big, h2.huge", "rvh");
-  mark(".head .sub, .say .statement, .services .sv-left .sub, .services .acc, .about .txt > *:not(h2), .kit .bins > *, .contact .direct, .career .jobs, .faq .chat", "rv", true);
+  mark(".head .sub, .say .statement, .services .sv-left .sub, .services .acc, .about .txt > *:not(h2), .kit .codewin, .contact .direct, .career .jobs, .faq .chat", "rv", true);
   mark(".about .portrait", "rvp");
   const mk = () => $$("#stack .proj").forEach(c => { if (c.dataset.mo) return; c.dataset.mo = 1; if (below(c)) { c.classList.add("rvw"); io.observe(c); } });
 
