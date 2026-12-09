@@ -588,9 +588,12 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .contact{margin-left:0;margin-right:0}
 .panel,.ledger,.contact{padding-left:max(calc(var(--gl) + clamp(28px,5vw,72px)),calc((100vw - 1856px)/2));padding-right:max(calc(var(--gr) + clamp(28px,5vw,72px)),calc((100vw - 1856px)/2))}
 
-/* toolkit: lime colourway */
-.panel{background:radial-gradient(70% 90% at 80% 0%,#e9ff8a 0%,#d6fb4b 55%,#b8e12a 100%);color:var(--ink)}
-.panel .big{color:var(--ink)}
-.codewin{background:var(--ink);border-color:var(--ink);box-shadow:8px 8px 0 var(--cobalt)}
-.codewin .hd{background:#1c1f3d}
-@media (max-width:560px){.codewin{box-shadow:6px 6px 0 var(--cobalt)}}
+/* toolkit: ink and ember colourway */
+.panel{background:var(--ink);color:var(--paper)}
+.panel .big{color:var(--ember)}
+.codewin{background:#171a38;border-color:var(--ember);box-shadow:8px 8px 0 var(--ember)}
+.codewin .hd{background:#222650}
+.codewin .hd i:nth-child(1){background:var(--ember)}.codewin .hd i:nth-child(2){background:var(--lime)}
+.codewin .k{color:#ff9a78}
+.codewin .cur{background:var(--ember)}
+@media (max-width:560px){.codewin{box-shadow:6px 6px 0 var(--ember)}}
