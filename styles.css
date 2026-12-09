@@ -523,3 +523,14 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.codewin .cur{animation:none}}
 @media (max-width:560px){.codewin{box-shadow:6px 6px 0 var(--lime)}.codewin pre{padding:18px 14px;font-size:13.5px}}
+
+/* career bars: on phones and tablets the short bar is too narrow for its label, so the label sits beside it */
+@media (max-width:1100px){
+  .stint.b2{position:relative;overflow:visible;background:none;clip-path:none;padding:0;color:var(--paper)}
+  .stint.b2::before{content:"";position:absolute;inset:0;border-radius:99px;background:var(--lime);clip-path:inset(0 100% 0 0 round 99px);transition:clip-path 1.3s var(--ease)}
+  .ledger .stint.b2,.ledger.in .stint.b2{clip-path:none}
+  .ledger.in .stint.b2::before{clip-path:inset(0 0 0 0 round 99px)}
+  .stint.b2 .tx{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);opacity:0;transition:opacity .8s .7s}
+  .ledger.in .stint.b2 .tx{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.stint.b2::before{clip-path:none;transition:none}.stint.b2 .tx{opacity:1;transition:none}}
