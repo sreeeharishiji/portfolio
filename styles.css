@@ -484,3 +484,28 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .it.swap .sd,.it.swap .chips{animation:fadeup2 .6s var(--ease) .15s both}
 .it svg *{transform-box:fill-box;transform-origin:center}
 @media (max-width:560px){.it summary{padding:18px 46px 18px 18px;font-size:23px}.it summary::after{right:16px}.it .sd{font-size:19px}.it .body{padding:0 18px 24px}}
+
+/* how a build moves: stepper on phones and tablets */
+.stepper{margin-top:clamp(22px,4vw,40px)}
+.stepper[hidden]{display:none}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:18px}
+.seg button{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent}
+.seg i{display:block;height:8px;border-radius:99px;background:var(--mist);margin-bottom:8px;transition:background .3s}
+.seg span{font:700 13px/1.2 Inst,sans-serif;color:#6b6f8c;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg button.done i{background:var(--cobalt)}.seg button.on i{background:var(--ink)}.seg button.on span{color:var(--ink)}
+.seg button:focus-visible{outline:3px solid var(--cobalt);outline-offset:4px;box-shadow:none}
+.scard{background:var(--lime);border-radius:30px;padding:28px 24px;min-height:300px;display:flex;flex-direction:column;border:2.5px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
+.scard .big{font:800 120px/.8 Bric,sans-serif;font-stretch:75%;color:var(--cobalt);margin-bottom:auto}
+.scard h3{font:800 44px/.92 Bric,sans-serif;font-stretch:76%;letter-spacing:-.035em;margin:30px 0 10px}
+.scard p{font-size:17px;max-width:34ch}
+.snav{display:flex;gap:10px;margin-top:22px}
+.snav button{border:2.5px solid var(--ink);background:none;border-radius:99px;padding:11px 22px;font:700 16px Inst,sans-serif;cursor:pointer;color:var(--ink)}
+.snav .next{background:var(--ink);color:var(--lime);margin-left:auto}
+.snav button:disabled{opacity:.3;cursor:default}
+.snav button:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;box-shadow:none}
+.scard.swap h3,.scard.swap p,.scard.swap .big{animation:fadeup2 .5s var(--ease) both}
+@media (min-width:601px){.seg span{font-size:16px}.scard{padding:40px;min-height:360px;display:grid;grid-template-columns:auto 1fr;column-gap:40px;align-content:center}.scard .big{font-size:200px;grid-row:1/3;margin:0}.scard h3{font-size:72px;margin-top:0;align-self:end}.scard p{font-size:20px;align-self:start}.snav{grid-column:2}}
+.stepper-on .road{display:none}
+.stepper{max-width:1100px;margin-left:auto;margin-right:auto}
+@media (min-width:1101px){.seg{gap:10px}.seg i{height:10px}.seg span{font-size:19px}.scard{min-height:420px;padding:56px;column-gap:72px}.scard .big{font-size:280px}.scard h3{font-size:104px}.scard p{font-size:24px}.snav button{padding:14px 28px;font-size:18px}}
+.flow>.big{text-align:center}

@@ -195,6 +195,33 @@ items.forEach(d => {
 });
 items[0].classList.add("swap");
 
+/* ===== How a build moves (phones and tablets): a stepper, one card at a time ===== */
+(() => {
+  const el = $("#stepper"); if (!el) return;
+  let k = 0;
+  el.innerHTML = `<div class="seg" role="tablist" aria-label="Build steps">${LEGS.map((l, i) => `<button type="button" role="tab" id="sg${i}" aria-controls="sgcard"><i></i><span>${esc(l[0])}</span></button>`).join("")}</div><div class="scard" id="sgcard" role="tabpanel" aria-live="polite"></div>`;
+  const seg = $$(".seg button", el), card = $("#sgcard", el);
+  function show(i, focus) {
+    k = i;
+    seg.forEach((b, j) => { b.classList.toggle("on", j === i); b.classList.toggle("done", j < i); b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+    const l = LEGS[i];
+    card.setAttribute("aria-labelledby", "sg" + i);
+    card.innerHTML = `<div class="big" aria-hidden="true">${i + 1}</div><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p><div class="snav"><button type="button" class="back"${i === 0 ? " disabled" : ""}>Back</button><button type="button" class="next"${i === LEGS.length - 1 ? " disabled" : ""}>Next</button></div>`;
+    $(".back", card).onclick = () => show(k - 1);
+    $(".next", card).onclick = () => show(k + 1);
+    card.classList.remove("swap"); void card.offsetWidth; if (!RM) card.classList.add("swap");
+    if (focus) seg[i].focus();
+  }
+  seg.forEach((b, i) => b.addEventListener("click", () => show(i)));
+  el.addEventListener("keydown", e => {
+    const i = seg.indexOf(document.activeElement); if (i < 0) return;
+    const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: seg.length - 1 }[e.key];
+    if (n === undefined || n < 0 || n >= seg.length) return; e.preventDefault(); show(n, true);
+  });
+  el.hidden = false; document.documentElement.classList.add("stepper-on");
+  show(0);
+})();
+
 /* ===== How a build moves: a road that draws itself ===== */
 $("#steps").innerHTML = LEGS.map((l, i) => `<li class="leg"><i class="pin">${i + 1}</i><div class="lt"><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p></div></li>`).join("");
 const road = $("#road"), rbase = $("#rbase"), rprog = $("#rprog"), rider = $("#rider"), legs = $$(".leg", road);
