@@ -581,3 +581,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .snav button{border-color:var(--ink);color:var(--ink)}
 .snav .next{background:var(--cobalt);color:var(--paper);border-color:var(--cobalt)}
 .snav button:focus-visible{outline-color:var(--cobalt)}
+
+/* full-bleed bands: toolkit, career, contact run edge to edge with square corners */
+.kit,.career{max-width:none;padding-left:0;padding-right:0}
+.panel,.ledger,.contact{border-radius:0}
+.contact{margin-left:0;margin-right:0}
+.panel,.ledger,.contact{padding-left:max(calc(var(--gl) + clamp(28px,5vw,72px)),calc((100vw - 1856px)/2));padding-right:max(calc(var(--gr) + clamp(28px,5vw,72px)),calc((100vw - 1856px)/2))}
