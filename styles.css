@@ -281,7 +281,7 @@ img{display:block;max-width:100%}
 @media (max-width:560px){
   .bins,.more ul{grid-template-columns:1fr}
   .trio{grid-template-columns:1fr;gap:34px}.trio:before,.trio .dot{display:none}
-  .dock a{padding:10px 12px;font-size:14px}.dock a:nth-child(2){display:none}
+  .dock a{padding:10px 12px;font-size:14px}
   .axis span:nth-child(even){display:none}
   .stint{padding:0 12px;font-size:15px}
   .stint .lg{display:none}
@@ -553,5 +553,5 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 
 /* dock: keep every label on one line on phones */
 .dock a{white-space:nowrap}
-@media (max-width:560px){.dock{max-width:calc(100vw - 16px)}.dock a{padding:10px 13px}.dock a.go{margin-left:4px}}
-@media (max-width:350px){.dock a{padding:10px 9px;font-size:13px}}
+@media (max-width:560px){.dock{max-width:calc(100vw - 12px);padding:5px}.dock a{padding:10px 9px;font-size:13.5px}.dock a.go{margin-left:3px;padding:10px 12px}}
+@media (max-width:370px){.dock{gap:0}.dock a{padding:10px 6px;font-size:12.5px}.dock a.go{padding:10px 9px}}
