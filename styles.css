@@ -322,13 +322,12 @@ img{display:block;max-width:100%}
 .errs:empty{display:none}
 .errs li:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ember);margin-right:10px}
 .sent input[aria-invalid="true"],.sent textarea[aria-invalid="true"]{border-bottom-color:var(--ember)}
-.cf-turnstile{margin-top:22px;max-width:100%}
 .btn[disabled]{opacity:.65;cursor:progress}
 .done{padding:6px 0}
 .done h3{font:800 clamp(30px,4vw,52px)/1.05 Bric,sans-serif;font-stretch:80%;color:var(--lime);margin-bottom:12px}
 .done p{max-width:40ch;font-size:clamp(16px,1.3vw,19px)}
 .done a{color:var(--paper);font-weight:600;text-underline-offset:5px}
-@media (max-width:340px){.cf-turnstile{transform:scale(.88);transform-origin:0 0;height:58px}}
+
 
 /* tap targets */
 .logo,.plain,.links a,.foot a{display:inline-flex;align-items:center;min-height:28px}

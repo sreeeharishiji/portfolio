@@ -33,7 +33,7 @@
 <link rel="preload" href="img/sreehari-cutout.webp" as="image" type="image/webp" imagesrcset="img/sreehari-cutout-700.webp 700w, img/sreehari-cutout.webp 1400w" imagesizes="(max-width:700px) 124vw, 800px" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sreeharishiji.com/#website","url":"https://sreeharishiji.com/","name":"Sreehari Shiji","inLanguage":"en","publisher":{"@id":"https://sreeharishiji.com/#person"}},{"@type":"WebPage","@id":"https://sreeharishiji.com/#webpage","url":"https://sreeharishiji.com/","name":"Sreehari Shiji, Full-Stack Developer | PHP, Laravel, Flutter","isPartOf":{"@id":"https://sreeharishiji.com/#website"},"about":{"@id":"https://sreeharishiji.com/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://sreeharishiji.com/og-image.png"},"description":"Remote full-stack developer in Kochi, India. I build web and mobile apps in PHP, Laravel, CodeIgniter and Flutter. Open to freelance and contract work.","inLanguage":"en"},{"@type":"Person","@id":"https://sreeharishiji.com/#person","name":"Sreehari Shiji","url":"https://sreeharishiji.com/","image":"https://sreeharishiji.com/img/sreehari-about.webp","jobTitle":"Full-Stack Developer","description":"Full-stack developer in Kochi, India who builds web and mobile applications in PHP, Laravel, CodeIgniter and Flutter, working remotely.","email":"mailto:sreeeharishiji@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kochi","addressRegion":"Kerala","addressCountry":"IN"},"knowsAbout":["PHP","Laravel","CodeIgniter","Flutter","MySQL","JavaScript","Tailwind CSS","Bootstrap","Software testing"],"sameAs":["https://www.linkedin.com/in/sreeharishiji","https://github.com/sreeeharishiji"],"worksFor":{"@type":"Organization","name":"Sysitco Technologies Pvt Ltd"}}]}</script>
-<noscript><style>#nm:before{content:"sreehari"}#sn:before{content:"shiji"}.me{opacity:1!important}.intro,.badge,.facts,.bar{opacity:1!important}.contact .cf-turnstile{display:none}</style></noscript>
+<noscript><style>#nm:before{content:"sreehari"}#sn:before{content:"shiji"}.me{opacity:1!important}.intro,.badge,.facts,.bar{opacity:1!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -139,12 +139,13 @@
   <div class="shell">
     <h2 class="huge">Got a problem? Let's fix it.</h2>
     <div class="cgrid">
-      <form id="brief" action="https://YOUR-PHP-HOST/contact.php" method="post" novalidate>
+      <form id="brief" action="https://api.web3forms.com/submit" method="post" novalidate>
         <p class="sent">Hi Sreehari, I'm <input id="fn" name="name" aria-label="Your name" placeholder="your name" autocomplete="name" maxlength="80" required aria-describedby="errs"> and you can reach me at <input id="fe" name="email" type="email" aria-label="Your email" placeholder="your email" autocomplete="email" maxlength="254" required aria-describedby="errs">. I need help with <textarea id="fm" name="message" rows="1" aria-label="Your project" placeholder="my project" maxlength="2000" required aria-describedby="errs"></textarea>.</p>
-        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <input type="hidden" name="ts" id="ts" value="">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY">
+        <input type="hidden" name="subject" value="New brief from sreeharishiji.com">
+        <input type="hidden" name="from_name" value="sreeharishiji.com">
         <ul class="errs" id="errs" role="alert"></ul>
-        <div class="cf-turnstile" id="cf" data-sitekey="YOUR_TURNSTILE_SITE_KEY" data-theme="dark" data-size="flexible" data-language="en"></div>
         <div class="send"><button class="btn lime" id="sendbtn" type="submit"><span>Send brief</span> <i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></i></button><p class="note" id="fnote" role="status" aria-live="polite"></p></div>
         <p class="fine">By sending this you agree to the <a href="privacy.html">Privacy Policy</a>. I only use your details to reply.</p>
       </form>

@@ -110,14 +110,12 @@ secs.forEach(s => s && sIO.observe(s));
 /* contact */
 const form = $("#brief"), errBox = $("#errs"), note = $("#fnote"), sendBtn = $("#sendbtn");
 const fields = { name: $("#fn"), email: $("#fe"), message: $("#fm") };
-$("#ts").value = Date.now();
 const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u;
 const rules = {
   name: v => v.length < 2 || v.length > 80 ? "Enter your name (2 to 80 characters)." : !NAME_RE.test(v) ? "Use letters, spaces, dots, apostrophes and hyphens only." : "",
   email: v => !v || v.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "Enter a valid email address." : "",
   message: v => v.length < 10 ? "Tell me a little more (at least 10 characters)." : v.length > 2000 ? "Keep it under 2000 characters." : ""
 };
-const captchaToken = () => { const t = form.querySelector('[name="cf-turnstile-response"]'); return t ? t.value : ""; };
 let shown = {};
 function showErrors(errs) {
   shown = { ...errs };
@@ -141,45 +139,32 @@ Object.entries(fields).forEach(([k, el]) => {
     if (shown[k] && !rules[k](el.value.trim())) { const next = { ...shown }; delete next[k]; showErrors(next); }
   });
 });
-/* The page is static (GitHub Pages), so the form posts to a PHP endpoint set in the form's action.
-   Until a real endpoint and Turnstile key are filled in, the form says so instead of failing. */
-const ENDPOINT = form.getAttribute("action") || "", SITEKEY = (document.querySelector(".cf-turnstile") || {}).dataset?.sitekey || "";
-const endpointReady = /^https?:\/\//.test(ENDPOINT) && !/YOUR-/i.test(ENDPOINT);
-const captchaReady = endpointReady && SITEKEY && !/^YOUR/i.test(SITEKEY);
-if (!captchaReady) { const cf = document.querySelector(".cf-turnstile"); if (cf) cf.remove(); }
-else {
-  let loaded = false;
-  const loadCaptcha = () => { if (loaded) return; loaded = true; const t = document.createElement("script"); t.src = "https://challenges.cloudflare.com/turnstile/v0/api.js"; t.async = true; t.defer = true; document.head.appendChild(t); };
-  form.addEventListener("focusin", loadCaptcha, { once: true });
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadCaptcha(); o.disconnect(); } }, { rootMargin: "600px 0px" }).observe(form);
-}
+/* The page is static (GitHub Pages), so the form posts to Web3Forms, which emails each message to me.
+   Until a real access key is filled in, the form says so instead of failing. */
+const KEY = (form.querySelector('[name="access_key"]') || {}).value || "";
+const endpointReady = /^https:\/\//.test(form.getAttribute("action") || "") && KEY && !/^YOUR/i.test(KEY);
 const setBusy = b => { sendBtn.disabled = b; sendBtn.querySelector("span").textContent = b ? "Sending" : "Send brief"; };
 form.addEventListener("submit", async e => {
   e.preventDefault();
   note.textContent = "";
   const errs = validate();
-  if (document.querySelector(".cf-turnstile") && !captchaToken()) errs.captcha = "Please complete the security check.";
   showErrors(errs);
   if (Object.keys(errs).length) { const first = Object.keys(fields).find(k => errs[k]); if (first) fields[first].focus(); return; }
   if (!endpointReady) { note.innerHTML = 'The form is not connected yet. Email me at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.'; return; }
   setBusy(true);
   try {
-    const res = await fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
     let data = null; try { data = await res.json(); } catch (x) {}
-    if (data && data.ok) {
+    if (data && data.success) {
       form.innerHTML = '<div class="done" role="status" tabindex="-1"><h3>Message sent.</h3><p>Thanks. I will reply to <strong></strong> by email.</p></div>';
       form.querySelector("strong").textContent = fields.email.value.trim();
       form.querySelector(".done").focus();
       return;
     }
-    const serverErrs = (data && data.errors) || {};
-    showErrors(serverErrs);
-    if (!Object.keys(serverErrs).length) note.textContent = (data && data.message) || "Your message could not be sent. Please email me directly.";
-    else { const first = Object.keys(fields).find(k => serverErrs[k]); if (first) fields[first].focus(); }
+    note.innerHTML = 'Your message could not be sent. Email me at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.';
   } catch (x) {
     note.innerHTML = 'Could not reach the server. Email me at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.';
   }
-  if (window.turnstile) try { window.turnstile.reset(); } catch (x) {}
   setBusy(false);
 });
 $("#copy").addEventListener("click", async e => {

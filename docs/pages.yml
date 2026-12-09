@@ -34,7 +34,7 @@ jobs:
       - name: Check required files
         run: |
           for f in index.html 404.html robots.txt sitemap.xml CNAME; do test -s "_site/$f" || { echo "missing $f"; exit 1; }; done
-          ! grep -q "YOUR_TURNSTILE_SITE_KEY" _site/index.html || echo "::warning::Turnstile site key is still a placeholder"
+          ! grep -q "YOUR_WEB3FORMS_KEY" _site/index.html || echo "::warning::Web3Forms access key is still a placeholder"
           ! grep -q "YOUR-PHP-HOST" _site/index.html || echo "::warning::Contact form endpoint is still a placeholder"
 
       - uses: actions/configure-pages@v5
