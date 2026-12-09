@@ -587,3 +587,11 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .panel,.ledger,.contact{border-radius:0}
 .contact{margin-left:0;margin-right:0}
 .panel,.ledger,.contact{padding-left:max(calc(var(--gl) + clamp(28px,5vw,72px)),calc((100vw - 1856px)/2));padding-right:max(calc(var(--gr) + clamp(28px,5vw,72px)),calc((100vw - 1856px)/2))}
+
+/* toolkit: ember colourway */
+.panel{background:radial-gradient(70% 90% at 80% 0%,#ff9a78 0%,#ff6a3d 55%,#e5481a 100%);color:var(--ink)}
+.panel .big{color:var(--ink)}
+.codewin{background:var(--ink);border-color:var(--ink);box-shadow:8px 8px 0 var(--paper)}
+.codewin .hd{background:#1c1f3d}
+.codewin .k{color:#ff9a78}
+@media (max-width:560px){.codewin{box-shadow:6px 6px 0 var(--paper)}}
