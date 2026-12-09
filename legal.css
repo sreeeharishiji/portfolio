@@ -17,3 +17,7 @@ a{color:var(--cobalt)}
 .note{background:var(--mist);border-radius:18px;padding:18px 22px;margin:0 0 8px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:24px clamp(20px,4vw,48px) 40px;border-top:2px solid var(--ink);font-size:15px}
 .foot a{display:inline-flex;align-items:center;min-height:28px;margin-right:16px}
+
+/* hide the page scrollbar; scrolling still works */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}

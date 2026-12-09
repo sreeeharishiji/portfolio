@@ -426,3 +426,7 @@ body.menu-open{overflow:hidden}
 .sur .clipw{padding-top:0}
 .intro h2,.intro p{text-shadow:0 1px 3px rgba(10,14,110,.95),0 0 18px rgba(10,14,110,.8)}
 .bar .logo{align-items:baseline;gap:.26em}.bar .logo .hi{font-size:1.75em;letter-spacing:-.02em}
+
+/* hide the page scrollbar; scrolling still works */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
