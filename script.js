@@ -182,25 +182,18 @@ const GLYPH = [
   i => `<svg viewBox="0 0 400 200"><circle cx="200" cy="100" r="86" fill="none" stroke="#0c0e1f" stroke-width="30" stroke-dasharray="60 41"/><circle cx="200" cy="100" r="86" fill="none" stroke="#2a35f5" stroke-width="30" stroke-dasharray="60 41" stroke-dashoffset="-50"/><circle cx="200" cy="100" r="34" fill="#f1f2f9"/><circle cx="200" cy="100" r="14" fill="#ff6a3d"/></svg>`,
   i => `<svg viewBox="0 0 400 200"><g fill="#0c0e1f"><rect x="120" y="34" width="190" height="22" rx="11"/><rect x="120" y="89" width="150" height="22" rx="11"/><rect x="120" y="144" width="170" height="22" rx="11"/></g><g stroke="#d6fb4b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="45" r="26" fill="#2a35f5" stroke="none"/><circle cx="70" cy="100" r="26" fill="#2a35f5" stroke="none"/><circle cx="70" cy="155" r="26" fill="#ff6a3d" stroke="none"/><path d="M58 45l8 8 15-16M58 100l8 8 15-16"/><path d="M60 145l20 20M80 145l-20 20" stroke="#0c0e1f"/></g></svg>`
 ];
-const tabsEl = $("#svc"), pane = $("#pane");
-tabsEl.innerHTML = SERVICES.map((s, i) => `<button class="tab" role="tab" id="t${i}" aria-selected="false" aria-controls="pane" tabindex="-1">${esc(s[0])}</button>`).join("");
-const tabs = $$(".tab", tabsEl);
-function showSv(i, focus) {
-  tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === i); t.tabIndex = j === i ? 0 : -1; });
-  const s = SERVICES[i];
-  pane.innerHTML = `<div class="g">${GLYPH[i](i)}</div><p class="sd">${esc(s[1])}</p><ul class="chips">${s[2].split(", ").map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
-  $$(".g svg>*", pane).forEach((n, k) => n.style.setProperty("--k", k));
-  pane.setAttribute("aria-labelledby", "t" + i);
-  pane.classList.remove("swap"); void pane.offsetWidth; if (!RM) pane.classList.add("swap");
-  if (focus) tabs[i].focus();
-}
-tabs.forEach((t, i) => t.addEventListener("click", () => showSv(i)));
-tabsEl.addEventListener("keydown", e => {
-  const i = tabs.indexOf(document.activeElement); if (i < 0) return;
-  const n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-  if (n === undefined) return; e.preventDefault(); showSv((n + tabs.length) % tabs.length, true);
+const accEl = $("#svc");
+accEl.innerHTML = SERVICES.map((s, i) => `<details class="it" name="svc"${i === 0 ? " open" : ""}><summary>${esc(s[0])}</summary><div class="body"><div class="g">${GLYPH[i](i)}</div><p class="sd">${esc(s[1])}</p><ul class="chips">${s[2].split(", ").map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></details>`).join("");
+const items = $$(".it", accEl);
+items.forEach(d => {
+  $$(".g svg>*", d).forEach((n, k) => n.style.setProperty("--k", k));
+  d.addEventListener("toggle", () => {
+    if (!d.open) return;
+    items.forEach(o => { if (o !== d) o.open = false; });
+    d.classList.remove("swap"); void d.offsetWidth; if (!RM) d.classList.add("swap");
+  });
 });
-showSv(0);
+items[0].classList.add("swap");
 
 /* ===== How a build moves: a road that draws itself ===== */
 $("#steps").innerHTML = LEGS.map((l, i) => `<li class="leg"><i class="pin">${i + 1}</i><div class="lt"><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p></div></li>`).join("");
@@ -291,7 +284,7 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     if (cls === "rvh" || cls === "rvp") { const p = el.parentElement; kids.set(p, [...(kids.get(p) || []), el]); pio.observe(p); } else io.observe(el);
   });
   mark("h2.big, h2.huge", "rvh");
-  mark(".head .sub, .say .statement, .services .sv-left .sub, .services .tabs, .services .pane, .about .txt > *:not(h2), .kit .bins > *, .contact .direct, .career .jobs, .faq .chat", "rv", true);
+  mark(".head .sub, .say .statement, .services .sv-left .sub, .services .acc, .about .txt > *:not(h2), .kit .bins > *, .contact .direct, .career .jobs, .faq .chat", "rv", true);
   mark(".about .portrait", "rvp");
   const mk = () => $$("#stack .proj").forEach(c => { if (c.dataset.mo) return; c.dataset.mo = 1; if (below(c)) { c.classList.add("rvw"); io.observe(c); } });
 
