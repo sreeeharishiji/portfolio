@@ -528,3 +528,25 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 }
 @media (max-width:560px){.stint.b2{font-size:14px}}
 .stint .nb{white-space:nowrap}
+
+/* who it's for / what I do / what you get: swipe cards on phones and tablets */
+.tdots{display:none}
+@media (max-width:900px){
+  .trio{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gl)) 0 calc(-1*var(--gl));padding:6px var(--gl) 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .trio::-webkit-scrollbar{display:none}
+  .trio:before,.trio .dot{display:none}
+  .trio>div{flex:none;width:min(84%,380px);scroll-snap-align:center;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:30px;padding:26px 24px 30px;min-height:290px;display:flex;flex-direction:column}
+  .trio>div:nth-of-type(2){background:var(--lime)}
+  .trio>div:nth-of-type(3){background:var(--ink);color:var(--paper)}
+  .trio>div:nth-of-type(3) small{color:var(--lime)}
+  .trio .c{margin:0 0 auto;width:56px;height:56px;font-size:24px;border:0;flex:none}
+  .trio>div:nth-of-type(2) .c{background:var(--ink);color:var(--lime)}
+  .trio>div:nth-of-type(3) .c{background:var(--lime);color:var(--ink)}
+  .trio small{margin-top:26px}
+  .trio h2{font-size:36px;margin-bottom:8px}
+  .trio p{margin:0;max-width:none}
+  .tdots{display:flex;gap:8px;justify-content:center}
+  .tdots i{width:10px;height:10px;border-radius:99px;background:var(--mist);transition:width .3s var(--ease),background .3s}
+  .tdots i.on{width:34px;background:var(--cobalt)}
+}
+@media (min-width:601px) and (max-width:900px){.trio>div{width:min(44%,360px)}}

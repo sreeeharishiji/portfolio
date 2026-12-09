@@ -393,3 +393,13 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
   setTimeout(place, 600);
 })();
+
+/* swipe cards: dots follow the scroll position (phones and tablets) */
+(() => {
+  const rail = $(".trio"), dots = $$("#tdots i"); if (!rail || !dots.length) return;
+  rail.addEventListener("scroll", () => {
+    const c = rail.children[1]; if (!c) return;
+    const k = Math.min(dots.length - 1, Math.max(0, Math.round(rail.scrollLeft / (c.offsetWidth + 14))));
+    dots.forEach((d, j) => d.classList.toggle("on", j === k));
+  }, { passive: true });
+})();
