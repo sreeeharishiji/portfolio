@@ -556,20 +556,20 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 @media (max-width:560px){.dock{max-width:calc(100vw - 12px);padding:5px}.dock a{padding:10px 9px;font-size:13.5px}.dock a.go{margin-left:3px;padding:10px 12px}}
 @media (max-width:370px){.dock{gap:0}.dock a{padding:10px 6px;font-size:12.5px}.dock a.go{padding:10px 9px}}
 
-/* contact: light paper-and-cobalt colourway */
-.contact{--ac:#2a35f5;background:linear-gradient(160deg,#fff 0%,#dde1f5 100%);color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}
+/* contact: ink and ember colourway */
+.contact{box-shadow:none;--ac:#ff6a3d;background:radial-gradient(70% 90% at 15% 0%,#2b1a24 0%,#0c0e1f 62%);color:var(--paper)}
 .contact .sent input,.contact .sent textarea{color:var(--ac);border-bottom-color:color-mix(in srgb,var(--ac) 55%,transparent)}
 .contact .sent input:focus,.contact .sent textarea:focus{border-bottom-color:var(--ac)}
-.contact .sent input:focus-visible,.contact .sent textarea:focus-visible{outline-color:var(--ac);box-shadow:none}
-.contact .sent input::placeholder,.contact .sent textarea::placeholder{color:color-mix(in srgb,var(--ink) 45%,transparent)}
-.contact .btn.lime{background:var(--cobalt);color:var(--paper)}
-.contact #sendbtn i{background:var(--lime)}.contact #sendbtn i svg{stroke:var(--ink)}
-.contact .note,.contact .fine{color:color-mix(in srgb,var(--ink) 80%,transparent)}
-.contact .errs{color:#c2310b}
-.contact .bcard{background:var(--cobalt);color:var(--paper)}
-.contact .bcard .r{color:var(--lime)}
-.contact .bcard .loc{color:color-mix(in srgb,var(--paper) 72%,transparent)}
-.contact .bcard .mail{color:inherit;border-top-color:color-mix(in srgb,var(--paper) 30%,transparent)}
-.contact .btn.dk{background:var(--lime);color:var(--ink)}.contact .btn.dk i{background:var(--ink)}.contact .btn.dk i svg{stroke:var(--lime)}
-.contact .btn.out{box-shadow:inset 0 0 0 2px var(--paper);color:var(--paper)}
-.contact .done h3{color:var(--cobalt)}.contact .done a{color:var(--ink)}
+.contact .sent input:focus-visible,.contact .sent textarea:focus-visible{outline-color:var(--ac)}
+.contact .sent input::placeholder,.contact .sent textarea::placeholder{color:color-mix(in srgb,var(--paper) 45%,transparent)}
+.contact .btn.lime{background:var(--ember);color:var(--ink)}
+.contact #sendbtn i{background:var(--ink)}.contact #sendbtn i svg{stroke:var(--ember)}
+.contact .note,.contact .fine{color:color-mix(in srgb,var(--paper) 80%,transparent)}
+.contact .errs{color:#ffb199}
+.contact .bcard{background:var(--paper);color:var(--ink)}
+.contact .bcard .r{color:#e04a1a}
+.contact .bcard .loc{color:#555}
+.contact .bcard .mail{border-top-color:#b8bde0}
+.contact .btn.dk{background:var(--ink);color:var(--paper)}.contact .btn.dk i{background:var(--ember)}.contact .btn.dk i svg{stroke:var(--ink)}
+.contact .btn.out{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.contact .done h3{color:var(--ember)}.contact .done a{color:var(--paper)}
