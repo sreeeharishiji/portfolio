@@ -10,11 +10,11 @@ const SERVICES = [
 ];
 const PROJECTS = [
   { n: "Bakery POS and ERP", k: "Ongoing", d: "Point of sale and back office in one login, running in 3 branches, with Flutter POS and Driver apps.", f: "Point of sale, Inventory, Driver app", part: "Multi-module development" },
-  { n: "Kidsbrainy", k: "Live site", d: "Chess academy website and portal with separate Admin, Coach and Student areas, used by about 150 students.", f: "Admin area, Coach area, Student area", part: "Full-stack development", u: "https://www.kidsbrainy.com" },
+  { n: "Kidsbrainy", k: "Live site", d: "Chess academy website and portal with separate Admin, Coach and Student areas, used by about 150 students.", f: "Admin area, Coach area, Student area", part: "Full-stack development", u: "https://www.kidsbrainy.com", s: "kidsbrainy" },
   { n: "Mazayatrips", k: "Live site", d: "Travel website with flight booking through Sabre.", f: "Flight booking, Sabre integration", part: "Back-end development and Sabre integration", u: "https://www.mazayatrips.com" },
-  { n: "Sharetheload", k: "Live site", d: "Peer-to-peer parcel delivery platform.", f: "Parcel delivery, Peer-to-peer", part: "Back-end development", u: "https://sharetheload.com" },
+  { n: "Sharetheload", k: "Live site", d: "Peer-to-peer parcel delivery platform.", f: "Parcel delivery, Peer-to-peer", part: "Back-end development", u: "https://sharetheload.com", s: "sharetheload" },
   { n: "Octopus Group", k: "Live site", d: "Surveys and rewards platform for Australia and New Zealand.", f: "Surveys, Rewards", part: "Back-end development", u: "https://octopusgroup.com.au" },
-  { n: "Fortress Minerals", k: "Live site", d: "Investor-relations website for Fortress Minerals Limited.", f: "Investor relations, Company content", part: "Back-end development", u: "https://fortress.sg" }
+  { n: "Fortress Minerals", k: "Live site", d: "Investor-relations website for Fortress Minerals Limited.", f: "Investor relations, Company content", part: "Back-end development", u: "https://fortress.sg", s: "fortress" }
 ];
 const LEGS = [
   ["Brief", "You tell me what you need and by when. I come back with questions and a plan."],
@@ -70,7 +70,7 @@ function art(i, t) {
 }
 
 /* render */
-$("#stack").innerHTML = PROJECTS.slice(0, 6).map((p, i) => { const t = THEMES[i]; return `<article class="proj" style="--i:${i};--bg:${t[0]};--fg:${t[1]};--ab:${t[2]}"><div class="txt"><span class="kind">${esc(p.k)}</span><h3>${esc(p.n)}</h3><p class="d">${esc(p.d)}</p><dl><div><dt>Features</dt><dd class="ft">${p.f.split(", ").map(x => `<span>${esc(x)}</span>`).join("")}</dd></div><div><dt>My part</dt><dd>${esc(p.part)}</dd></div>${p.u ? `<div><dt>Visit</dt><dd><a class="visit" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.u.replace(/^https?:\/\/(www\.)?/, ""))}</a></dd></div>` : ""}</dl></div><div class="art">${art(i, t)}</div></article>`; }).join("");
+$("#stack").innerHTML = PROJECTS.slice(0, 6).map((p, i) => { const t = THEMES[i]; return `<article class="proj" style="--i:${i};--bg:${t[0]};--fg:${t[1]};--ab:${t[2]}"><div class="txt"><span class="kind">${esc(p.k)}</span><h3>${esc(p.n)}</h3><p class="d">${esc(p.d)}</p><dl><div><dt>Features</dt><dd class="ft">${p.f.split(", ").map(x => `<span>${esc(x)}</span>`).join("")}</dd></div><div><dt>My part</dt><dd>${esc(p.part)}</dd></div>${p.u ? `<div><dt>Visit</dt><dd><a class="visit" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.u.replace(/^https?:\/\/(www\.)?/, ""))}</a></dd></div>` : ""}</dl></div>${p.s ? `<div class="art shot"><div class="bar"><i></i><i></i><i></i><span>${esc(p.u.replace(/^https?:\/\/(www\.)?/, ""))}</span></div><img src="shots/${esc(p.s)}.jpg" width="1264" height="800" loading="lazy" decoding="async" alt="Homepage of ${esc(p.n)}"><a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">Visit site <b aria-hidden="true">↗</b></a></div>` : `<div class="art">${art(i, t)}</div>`}</article>`; }).join("");
 $("#kit").innerHTML = `<div class="hd" aria-hidden="true"><i></i><i></i><i></i><span>stack.js</span></div><pre><span class="k">const</span> toolkit = {\n${BINS.map(b => `  <span class="p">${esc(b[0].toLowerCase().replace(/ /g, "_"))}</span>: [${b[1].map(x => `<span class="s">"${esc(x)}"</span>`).join(", ")}],`).join("\n")}\n};<span class="cur" aria-hidden="true"></span></pre>`;
 $("#track").innerHTML = [...SKILLS, ...SKILLS].map(s => `<span>${esc(s)}</span>`).join("");
 $("#yr").textContent = new Date().getFullYear();
