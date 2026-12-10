@@ -13,7 +13,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-IDS = ["track", "svc", "stack", "steps", "kit", "log", "qa", "axis"]
+IDS = ["track", "svc", "stack", "steps", "kit", "log", "qa"]
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k): super().__init__(*a, directory=str(ROOT), **k)

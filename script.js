@@ -264,10 +264,7 @@ addEventListener("resize", drawRoad); addEventListener("scroll", rideRoad, { pas
 
 /* ===== Where I've worked: axis and bars ===== */
 const JC = ["var(--lime)", "var(--cobalt)"];
-$("#log").innerHTML = JOBS.map((j, i) => `<li style="--bc:${i ? "var(--lime)" : "#8a93ff"}"><p class="yr">${esc(j[0])}</p><h3>${esc(j[1])}</h3><p class="org">${esc(j[2])}</p><p class="d">${esc(j[3])}</p></li>`).join("");
-$("#axis").innerHTML = Array.from({ length: 11 }, (_, i) => `<span style="--x:${i * 10}%">${2016 + i}</span>`).join("");
-const ledger = $("#ledger");
-if (RM) ledger.classList.add("in"); else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { ledger.classList.add("in"); o.disconnect(); } }), { threshold: .3 }).observe(ledger);
+$("#log").innerHTML = JOBS.map((j, i) => `<li class="bk k${i}"><p class="yr">${esc(j[0])}</p><h3>${esc(j[1])}</h3><p class="org">${esc(j[2])}</p><p class="d">${esc(j[3])}</p></li>`).join("");
 
 /* ===== Questions: a conversation ===== */
 $("#qa").innerHTML = FAQ.map((f, i) => `<div class="qitem"><button class="q" aria-expanded="false" aria-controls="a${i}">${esc(f[0])}</button><div class="a" id="a${i}" role="region" hidden><img src="img/sreehari-avatar.webp" alt="" width="44" height="44" loading="lazy"><div class="bub"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><p>${esc(f[1])}</p></div></div></div>`).join("");
@@ -325,7 +322,7 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     if (cls === "rvh" || cls === "rvp") { const p = el.parentElement; kids.set(p, [...(kids.get(p) || []), el]); pio.observe(p); } else io.observe(el);
   });
   mark("h2.big, h2.huge", "rvh");
-  mark(".head .sub, .say .statement, .services .sv-left .sub, .services .acc, .about .txt > *:not(h2), .kit .ptw, .contact .direct, .career .jobs, .faq .chat", "rv", true);
+  mark(".head .sub, .say .statement, .services .sv-left .sub, .services .acc, .about .txt > *:not(h2), .kit .ptw, .contact .direct, .career .blocks, .faq .chat", "rv", true);
   mark(".about .portrait", "rvp");
   const mk = () => $$("#stack .proj").forEach(c => { if (c.dataset.mo) return; c.dataset.mo = 1; if (below(c)) { c.classList.add("rvw"); io.observe(c); } });
 
