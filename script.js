@@ -361,7 +361,7 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     [".kit .plg span", "s", .06],
     [".kit .pt", "s", .035],
     [".career .lhd .note", "", 0],
-    [".career .bk", "s", .1],
+    [".career .bk", "alt", .12],
     [".faq .qitem", "l", .07],
     [".faq .chat > .a.done", "l", 0],
     [".contact .sent", "", 0],
@@ -369,29 +369,54 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     [".contact .fine", "", 0],
     [".foot .fbar > span:first-child", "l", 0],
     [".foot .fup", "p", 0],
+    [".about .links li", "s", .1],
+    [".flow .stepper > *", "", .08],
     [".foot .fmeta > *", "", .1]
   ];
   const CL = ["cv", "cv-l", "cv-r", "cv-s", "cv-p", "in"];
-  const mkIO = rm => new IntersectionObserver(es => {
-    const vis = es.filter(e => e.isIntersecting).map(e => e.target).sort((a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1);
-    vis.forEach((el, i) => {
-      (el._o || io).unobserve(el);
-      const d = Math.min(i * (parseFloat(el.dataset.st) || .08), .55);
-      el.style.setProperty("--d", d + "s");
-      el.classList.add("in");
-      setTimeout(() => { el.classList.remove(...CL); el.style.removeProperty("--d"); el.removeAttribute("data-st"); }, (d + 1.5) * 1000);
-    });
-  }, { threshold: .15, rootMargin: rm });
-  const io = mkIO("0px 0px -8% 0px"), ioEnd = mkIO("0px");
+  const pending = new Set();
+  const reveal = vis => vis.sort((a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1).forEach((el, i) => {
+    if (!pending.delete(el)) return;
+    io.unobserve(el);
+    const d = Math.min(i * (parseFloat(el.dataset.st) || .08), .55);
+    el.style.setProperty("--d", d + "s");
+    el.classList.add("in");
+    setTimeout(() => { el.classList.remove(...CL); el.style.removeProperty("--d"); el.removeAttribute("data-st"); }, (d + 1.9) * 1000);
+  });
+  const io = new IntersectionObserver(es => reveal(es.filter(e => e.isIntersecting).map(e => e.target)), { threshold: .15, rootMargin: "0px 0px -8% 0px" });
   G.forEach(([sel, v, st]) => $$(sel).forEach((el, i) => {
     if (el.matches(".trio > div") && getComputedStyle(el.parentElement).overflowX !== "visible") return;
-    if (!below(el)) return;
+    if (!below(el) || !el.getClientRects().length) return;
     el.classList.add("cv", v === "alt" ? (i % 2 ? "cv-r" : "cv-l") : v ? "cv-" + v : "cv");
-    el.dataset.st = st;
-    /* the last stretch of the page can never reach the inset line, so it gets a plain edge trigger */
-    const o = el.getBoundingClientRect().top + scrollY > document.documentElement.scrollHeight - innerHeight * .1 ? ioEnd : io;
-    el._o = o; o.observe(el);
+    el.dataset.st = st; pending.add(el); io.observe(el);
   }));
+  /* the very end of the page can never reach the inset trigger line, so flush what is left in view there */
+  let fr = 0;
+  const flush = () => {
+    fr = 0;
+    if (!pending.size || innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
+    reveal([...pending].filter(el => el.parentElement.getBoundingClientRect().top < innerHeight));
+  };
+  addEventListener("scroll", () => { if (!fr) fr = requestAnimationFrame(flush); }, { passive: true });
+})();
+
+/* section headings drift sideways against the scroll: centred when mid-screen */
+(() => {
+  if (RM) return;
+  const hs = $$("h2.big, h2.huge"); if (!hs.length) return;
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    const amp = innerWidth < 701 ? 16 : innerWidth < 1025 ? 40 : 90;
+    hs.forEach((h, i) => {
+      const r = h.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      const p = Math.max(0, Math.min(1, (r.top + r.height / 2) / innerHeight));
+      h.style.setProperty("--hx", ((p - .5) * amp * (i % 2 ? 1 : -1)).toFixed(1) + "px");
+    });
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(run); };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); run();
 })();
 
 /* place the surname right under the name, whatever the breakpoint */
