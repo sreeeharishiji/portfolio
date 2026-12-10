@@ -348,6 +348,52 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); req();
 })();
 
+/* cinematic reveals: every card, tile, step and bubble enters on its own, in order.
+   Uses the independent translate/scale properties, so no element's own transform is touched,
+   and strips its classes once settled so hover transitions behave as before. */
+(() => {
+  if (RM || !("IntersectionObserver" in window)) return;
+  const below = el => el.getBoundingClientRect().top > innerHeight * .92;
+  const G = [
+    [".say .trio > div", "", .12],
+    [".services .acc .it", "", .08],
+    [".flow .leg", "alt", .1],
+    [".kit .plg span", "s", .06],
+    [".kit .pt", "s", .035],
+    [".career .lhd .note", "", 0],
+    [".career .bk", "s", .1],
+    [".faq .qitem", "l", .07],
+    [".faq .chat > .a.done", "l", 0],
+    [".contact .sent", "", 0],
+    [".contact .send", "", 0],
+    [".contact .fine", "", 0],
+    [".foot .fbar > span:first-child", "l", 0],
+    [".foot .fup", "p", 0],
+    [".foot .fmeta > *", "", .1]
+  ];
+  const CL = ["cv", "cv-l", "cv-r", "cv-s", "cv-p", "in"];
+  const mkIO = rm => new IntersectionObserver(es => {
+    const vis = es.filter(e => e.isIntersecting).map(e => e.target).sort((a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1);
+    vis.forEach((el, i) => {
+      (el._o || io).unobserve(el);
+      const d = Math.min(i * (parseFloat(el.dataset.st) || .08), .55);
+      el.style.setProperty("--d", d + "s");
+      el.classList.add("in");
+      setTimeout(() => { el.classList.remove(...CL); el.style.removeProperty("--d"); el.removeAttribute("data-st"); }, (d + 1.5) * 1000);
+    });
+  }, { threshold: .15, rootMargin: rm });
+  const io = mkIO("0px 0px -8% 0px"), ioEnd = mkIO("0px");
+  G.forEach(([sel, v, st]) => $$(sel).forEach((el, i) => {
+    if (el.matches(".trio > div") && getComputedStyle(el.parentElement).overflowX !== "visible") return;
+    if (!below(el)) return;
+    el.classList.add("cv", v === "alt" ? (i % 2 ? "cv-r" : "cv-l") : v ? "cv-" + v : "cv");
+    el.dataset.st = st;
+    /* the last stretch of the page can never reach the inset line, so it gets a plain edge trigger */
+    const o = el.getBoundingClientRect().top + scrollY > document.documentElement.scrollHeight - innerHeight * .1 ? ioEnd : io;
+    el._o = o; o.observe(el);
+  }));
+})();
+
 /* place the surname right under the name, whatever the breakpoint */
 (() => {
   const sn = $("#sn"), nm = $("#nm"); if (!sn || !nm) return;

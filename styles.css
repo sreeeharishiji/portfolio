@@ -467,7 +467,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .sv-left .sub{margin-left:auto;margin-right:auto}
 .acc{max-width:860px;margin:clamp(26px,3.4vw,44px) auto 0;display:grid;gap:12px;text-align:center}
 .it{border:2.5px solid var(--ink);border-radius:26px;background:#fff;overflow:hidden;transition:background .35s,box-shadow .35s}
-.it[open]{background:var(--lime);box-shadow:7px 7px 0 var(--ink)}
+.it[open]{background:var(--ember);box-shadow:7px 7px 0 var(--ink)}
 .it summary{list-style:none;cursor:pointer;padding:20px 64px;font:800 clamp(24px,2.8vw,34px)/1.05 Bric,sans-serif;font-stretch:80%;letter-spacing:-.01em;display:flex;justify-content:center;align-items:center;position:relative;-webkit-tap-highlight-color:transparent}
 .it summary::-webkit-details-marker{display:none}
 .it summary::after{content:"+";position:absolute;right:24px;top:50%;margin-top:-.5em;line-height:1;font:700 28px Inst,sans-serif;transition:transform .4s var(--ease)}
@@ -713,3 +713,10 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .fmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:clamp(28px,4vw,52px) max(calc(var(--gl) + clamp(28px,5vw,72px)),calc((100vw - 1856px)/2)) clamp(34px,5vw,60px)}
 .fmeta p{margin:0}
 @media (max-width:700px){.fmeta{flex-direction:column;align-items:flex-start;padding-bottom:76px}}
+
+/* cinematic reveals (classes added by script.js; independent translate/scale so existing transforms are untouched) */
+.cv{--cx:0px;--cy:30px;--cs:1;opacity:0;translate:var(--cx) var(--cy);scale:var(--cs);transition:opacity 1s cubic-bezier(.16,1,.3,1) var(--d,0s),translate 1.25s cubic-bezier(.16,1,.3,1) var(--d,0s),scale 1.25s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+.cv-l{--cx:-44px}.cv-r{--cx:44px}.cv-s{--cs:.9;--cy:22px}.cv-p{--cs:.5;--cy:0px}
+.cv.in{opacity:1;translate:0 0;scale:1}
+@media (max-width:700px){.cv-l,.cv-r{--cx:0px}.cv{--cy:22px}}
+@media (prefers-reduced-motion:reduce){.cv{opacity:1;translate:none;scale:none;transition:none}}
