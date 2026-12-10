@@ -83,7 +83,8 @@ $("#stack").innerHTML = `<div class="sc">${PL.map((p, i) => { const t = THEMES[i
   const pick = (n, focus) => { tabs.forEach((b, i) => { const on = i === n; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; panels[i].hidden = !on; }); if (focus) tabs[n].focus(); };
   tabs.forEach((b, i) => { b.addEventListener("click", () => pick(i)); b.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } else if (e.key === "Home") { e.preventDefault(); pick(0, true); } else if (e.key === "End") { e.preventDefault(); pick(tabs.length - 1, true); } }); });
 })();
-$("#kit").innerHTML = `<div class="hd" aria-hidden="true"><i></i><i></i><i></i><span>stack.js</span></div><pre><span class="k">const</span> toolkit = {\n${BINS.map(b => `  <span class="p">${esc(b[0].toLowerCase().replace(/ /g, "_"))}</span>: [${b[1].map(x => `<span class="s">"${esc(x)}"</span>`).join(", ")}],`).join("\n")}\n};<span class="cur" aria-hidden="true"></span></pre>`;
+const SYM = { "PHP": "Ph", "Laravel": "Lv", "CodeIgniter 3": "Ci", "MySQL": "My", "REST APIs": "Rs", "HTML5 and CSS3": "Hc", "JavaScript": "Js", "jQuery": "jQ", "Bootstrap": "Bs", "Tailwind CSS": "Tw", "Flutter": "Fl", "QA and release testing": "Qa", "Deployment": "Dp", "Security hardening": "Sc", "AI-assisted development": "Ai" };
+{ let n = 0; $("#kit").innerHTML = `<div class="plg" aria-hidden="true">${BINS.map((b, c) => `<span class="c${c}"><i></i>${esc(b[0])}</span>`).join("")}</div><ul class="ptb">${BINS.map((b, c) => b[1].map(t => `<li class="pt c${c}"><span class="n" aria-hidden="true">${++n}</span><span class="sy" aria-hidden="true">${esc(SYM[t] || t.slice(0, 2))}</span><span class="nm"><span class="sr-only">${esc(b[0])}: </span>${esc(t)}</span></li>`).join("")).join("")}</ul>`; }
 $("#track").innerHTML = [...SKILLS, ...SKILLS].map(s => `<span>${esc(s)}</span>`).join("");
 $("#yr").textContent = new Date().getFullYear();
 
@@ -324,7 +325,7 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     if (cls === "rvh" || cls === "rvp") { const p = el.parentElement; kids.set(p, [...(kids.get(p) || []), el]); pio.observe(p); } else io.observe(el);
   });
   mark("h2.big, h2.huge", "rvh");
-  mark(".head .sub, .say .statement, .services .sv-left .sub, .services .acc, .about .txt > *:not(h2), .kit .codewin, .contact .direct, .career .jobs, .faq .chat", "rv", true);
+  mark(".head .sub, .say .statement, .services .sv-left .sub, .services .acc, .about .txt > *:not(h2), .kit .ptw, .contact .direct, .career .jobs, .faq .chat", "rv", true);
   mark(".about .portrait", "rvp");
   const mk = () => $$("#stack .proj").forEach(c => { if (c.dataset.mo) return; c.dataset.mo = 1; if (below(c)) { c.classList.add("rvw"); io.observe(c); } });
 
