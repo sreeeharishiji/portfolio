@@ -595,3 +595,9 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 /* toolkit: same width as the build stepper above, so the edges line up */
 .codewin{max-width:1100px}
 .kit .panel{padding-left:max(var(--gl),calc((100vw - 1100px)/2));padding-right:max(var(--gr),calc((100vw - 1100px)/2))}
+
+.proj .visit{color:inherit;text-decoration:underline;text-underline-offset:3px;word-break:break-all}
+.more-sites{max-width:1100px;margin:6vh auto 0;padding:0 var(--pad,24px);font-size:16px;line-height:2;opacity:.9}
+.more-sites b{margin-right:6px}
+.more-sites a{display:inline-block;margin-right:16px;text-decoration:underline;text-underline-offset:3px}
+.more-wrap{padding:6vh var(--pad,24px) 8vh}.more-wrap .more-sites{margin:0 auto}
