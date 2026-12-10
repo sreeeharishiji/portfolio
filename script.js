@@ -9,12 +9,12 @@ const SERVICES = [
   ["QA, deployment and hardening", "Test plans, smooth releases and security hardening before you go live, and care after.", "QA, deploy, secure"]
 ];
 const PROJECTS = [
-  { n: "Bakery POS and ERP", k: "Ongoing", d: "Point of sale and back office in one login, running in 3 branches, with Flutter POS and Driver apps.", f: "Point of sale, Inventory, Driver app", part: "Multi-module development" },
-  { n: "Kidsbrainy", k: "Live site", d: "Chess academy website and portal with separate Admin, Coach and Student areas, used by about 150 students.", f: "Admin area, Coach area, Student area", part: "Full-stack development", u: "https://www.kidsbrainy.com", s: "kidsbrainy" },
-  { n: "Mazayatrips", k: "Live site", d: "Travel website with flight booking through Sabre.", f: "Flight booking, Sabre integration", part: "Back-end development and Sabre integration", u: "https://www.mazayatrips.com" },
-  { n: "Sharetheload", k: "Live site", d: "Peer-to-peer parcel delivery platform.", f: "Parcel delivery, Peer-to-peer", part: "Back-end development", u: "https://sharetheload.com", s: "sharetheload" },
-  { n: "Octopus Group", k: "Live site", d: "Surveys and rewards platform for Australia and New Zealand.", f: "Surveys, Rewards", part: "Back-end development", u: "https://octopusgroup.com.au" },
-  { n: "Fortress Minerals", k: "Live site", d: "Investor-relations website for Fortress Minerals Limited.", f: "Investor relations, Company content", part: "Back-end development", u: "https://fortress.sg", s: "fortress" }
+  { n: "Bakery POS and ERP", w: "Freelance", k: "Ongoing", d: "Point of sale and back office in one login, running in 3 branches, with Flutter POS and Driver apps.", f: "Point of sale, Inventory, Driver app", part: "Multi-module development" },
+  { n: "gopaddi.com", w: "Voyatek", bg: "#2a35f5", fg: "#f1f2f9", k: "Live site", d: "AI-powered platform built by a 10-person team under Voyatek Group, through Sysitco, from January to September 2024.", f: "React.js, Laravel, REST API", part: "Senior back-end developer and team lead", u: "https://www.gopaddi.com" },
+  { n: "Kidsbrainy", w: "Freelance", k: "Live site", d: "Chess academy website and portal with separate Admin, Coach and Student areas, used by about 150 students.", f: "Admin area, Coach area, Student area", part: "Full-stack development", u: "https://www.kidsbrainy.com", s: "kidsbrainy" },
+  { n: "Sharetheload", w: "Sysitco", k: "Live site", d: "Peer-to-peer parcel delivery platform.", f: "Parcel delivery, Peer-to-peer", part: "Back-end development", u: "https://sharetheload.com", s: "sharetheload" },
+  { n: "Octopus Group", w: "Sysitco", bg: "#ff6a3d", fg: "#0c0e1f", k: "Live site", d: "Surveys and rewards platform for Australia and New Zealand.", f: "Surveys, Rewards", part: "Back-end development", u: "https://octopusgroup.com.au" },
+  { n: "Fortress Minerals", w: "Sysitco", k: "Live site", d: "Investor-relations website for Fortress Minerals Limited.", f: "Investor relations, Company content", part: "Back-end development", u: "https://fortress.sg", s: "fortress" }
 ];
 const LEGS = [
   ["Brief", "You tell me what you need and by when. I come back with questions and a plan."],
@@ -70,7 +70,13 @@ function art(i, t) {
 }
 
 /* render */
-$("#stack").innerHTML = PROJECTS.slice(0, 6).map((p, i) => { const t = THEMES[i]; return `<article class="proj" style="--i:${i};--bg:${t[0]};--fg:${t[1]};--ab:${t[2]}"><div class="txt"><span class="kind">${esc(p.k)}</span><h3>${esc(p.n)}</h3><p class="d">${esc(p.d)}</p><dl><div><dt>Features</dt><dd class="ft">${p.f.split(", ").map(x => `<span>${esc(x)}</span>`).join("")}</dd></div><div><dt>My part</dt><dd>${esc(p.part)}</dd></div>${p.u ? `<div><dt>Visit</dt><dd><a class="visit" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.u.replace(/^https?:\/\/(www\.)?/, ""))}</a></dd></div>` : ""}</dl></div>${p.s ? `<div class="art shot"><div class="bar"><i></i><i></i><i></i><span>${esc(p.u.replace(/^https?:\/\/(www\.)?/, ""))}</span></div><img src="shots/${esc(p.s)}.jpg" width="1264" height="800" loading="lazy" decoding="async" alt="Homepage of ${esc(p.n)}"><a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">Visit site <b aria-hidden="true">↗</b></a></div>` : `<div class="art">${art(i, t)}</div>`}</article>`; }).join("");
+const PL = PROJECTS.slice(0, 6), host = u => u.replace(/^https?:\/\/(www\.)?/, "");
+$("#stack").innerHTML = `<div class="sc">${PL.map((p, i) => { const t = THEMES[i], cb = p.bg || t[2], cf = p.fg || t[1]; return `<article class="sp" id="sp${i}" role="tabpanel" aria-labelledby="st${i}"${i ? " hidden" : ""} style="--bg:${t[0]};--ab:${cb};--fg:${cf}"><div class="sm">${p.s ? `<img src="shots/${esc(p.s)}.jpg" width="1264" height="800" alt="Homepage of ${esc(p.n)}"${i ? ' loading="lazy"' : ""} decoding="async">` : p.u ? `<div class="ph" aria-hidden="true">${esc(host(p.u))}</div>` : art(i, t)}</div><div class="si"><div class="tags"><span class="kind">${esc(p.k)}</span>${p.w ? `<span class="kind at">${esc(p.w)}</span>` : ""}</div><h3>${esc(p.n)}</h3><p class="d">${esc(p.d)}</p><p class="role"><b>My role</b>${esc(p.part)}</p><div class="ft">${p.f.split(", ").map(x => `<span>${esc(x)}</span>`).join("")}</div></div>${p.u ? `<a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">Visit site <b aria-hidden="true">↗</b><span class="sr-only"> ${esc(host(p.u))}</span></a>` : `<span class="go priv">Private system</span>`}</article>`; }).join("")}<div class="rl" role="tablist" aria-label="Projects">${PL.map((p, i) => { const t = THEMES[i]; return `<button type="button" class="st" role="tab" id="st${i}" aria-controls="sp${i}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}><span class="th" style="--bg:${p.bg || t[2]};--fg:${p.fg || t[1]}">${p.s ? `<img src="shots/${esc(p.s)}.jpg" width="1264" height="800" alt="" loading="lazy" decoding="async">` : `<em>${esc(p.n)}</em>`}</span><span class="nm">${esc(p.n)}</span></button>`; }).join("")}</div></div>`;
+(() => {
+  const tabs = $$("#stack .st"), panels = $$("#stack .sp");
+  const pick = (n, focus) => { tabs.forEach((b, i) => { const on = i === n; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; panels[i].hidden = !on; }); if (focus) tabs[n].focus(); };
+  tabs.forEach((b, i) => { b.addEventListener("click", () => pick(i)); b.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } else if (e.key === "Home") { e.preventDefault(); pick(0, true); } else if (e.key === "End") { e.preventDefault(); pick(tabs.length - 1, true); } }); });
+})();
 $("#kit").innerHTML = `<div class="hd" aria-hidden="true"><i></i><i></i><i></i><span>stack.js</span></div><pre><span class="k">const</span> toolkit = {\n${BINS.map(b => `  <span class="p">${esc(b[0].toLowerCase().replace(/ /g, "_"))}</span>: [${b[1].map(x => `<span class="s">"${esc(x)}"</span>`).join(", ")}],`).join("\n")}\n};<span class="cur" aria-hidden="true"></span></pre>`;
 $("#track").innerHTML = [...SKILLS, ...SKILLS].map(s => `<span>${esc(s)}</span>`).join("");
 $("#yr").textContent = new Date().getFullYear();
@@ -336,53 +342,6 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
   };
   const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); req();
-})();
-
-/* work: pinned stack, each card slides in from the right and overlaps the last */
-(() => {
-  const work = $("#work"), stack = $("#stack"), head = work && $(".head", work);
-  if (!work || !stack || !head || RM) return;
-  const mq = matchMedia("(min-width:901px) and (orientation:landscape) and (min-height:620px)");
-  let pin = null;
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const cards = () => $$(".proj", stack);
-  const step = () => innerHeight * .9;
-  const measure = () => {
-    if (!pin) return;
-    work.style.height = (innerHeight + (cards().length - 1) * step() + innerHeight * .45) + "px";
-  };
-  const draw = () => {
-    if (!pin) return;
-    const cs = cards(), n = cs.length; if (!n) return;
-    const t = clamp(-work.getBoundingClientRect().top / step(), 0, n - 1);
-    pin.style.setProperty("--hp", n > 1 ? (t / (n - 1)).toFixed(3) : 1);
-    cs.forEach((c, i) => {
-      const enter = i === 0 ? 1 : clamp(t - (i - 1), 0, 1), e = 1 - Math.pow(1 - enter, 3);
-      const cover = i < n - 1 ? clamp(t - i, 0, 1) : 0;
-      c.style.zIndex = i + 1;
-      c.style.setProperty("--x", ((1 - e) * 110).toFixed(2) + "%");
-      c.style.setProperty("--sc", (1 - cover * .07).toFixed(4));
-      c.style.setProperty("--dim", cover.toFixed(3));
-    });
-  };
-  const on = () => {
-    if (pin) return;
-    pin = document.createElement("div"); pin.className = "hzpin";
-    const bar = document.createElement("div"); bar.className = "hzbar"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = "<i></i>";
-    work.append(pin); pin.append(head, stack, bar); work.classList.add("hz");
-    measure(); draw(); setTimeout(() => { measure(); draw(); }, 500);
-  };
-  const off = () => {
-    if (!pin) return;
-    work.append(head, stack); pin.remove(); pin = null; work.classList.remove("hz");
-    work.style.height = "";
-    cards().forEach(c => { ["--x", "--sc", "--dim"].forEach(k => c.style.removeProperty(k)); c.style.zIndex = ""; });
-  };
-  const sync = () => (mq.matches ? on() : off());
-  sync(); mq.addEventListener("change", sync);
-  addEventListener("resize", () => { measure(); draw(); });
-  addEventListener("load", () => { measure(); draw(); });
-  addEventListener("scroll", () => requestAnimationFrame(draw), { passive: true });
 })();
 
 /* place the surname right under the name, whatever the breakpoint */
