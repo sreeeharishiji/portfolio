@@ -2,7 +2,7 @@
 const EMAIL = "sreeeharishiji@gmail.com";
 const SERVICES = [
   ["Custom web apps and portals", "Business apps, client portals and admin systems in Laravel or CodeIgniter, written so the next developer can read them.", "Laravel, CodeIgniter, MySQL"],
-  ["Mobile apps for Android and iOS", "One Flutter codebase for both stores, or native Android and iOS when the project calls for it.", "Flutter, Android, iOS"],
+  ["Flutter mobile apps", "Cross-platform mobile apps built with Flutter, from a single codebase.", "Flutter"],
   ["API and integrations", "Connect your product to payments, messaging and the systems your business already runs on.", "REST APIs"],
   ["AI-assisted delivery", "AI tools help me design, build, optimise and maintain faster. I review everything and test every release.", "Design, build, upkeep"],
   ["Legacy PHP rescue", "Take over a stalled PHP or CodeIgniter project, stabilise it, then extend it.", "Refactor, upgrade"],
@@ -23,23 +23,25 @@ const LEGS = [
 const BINS = [
   ["Back end", ["PHP", "Laravel", "CodeIgniter 3", "MySQL", "REST APIs"]],
   ["Front end", ["HTML5 and CSS3", "JavaScript", "jQuery", "Bootstrap", "Tailwind CSS"]],
-  ["Mobile", ["Flutter", "Android", "iOS"]],
+  ["Mobile", ["Flutter"]],
   ["Practice", ["QA and release testing", "Deployment", "Security hardening", "AI-assisted development"]]
 ];
 const JOBS = [
-  ["2018 to 2026", "Senior Web Developer", "Sysitco Technologies Pvt Ltd, remote, Kochi", "Built and maintained client web applications end to end in PHP (CodeIgniter 3, Laravel): POS and ERP modules, company sites, portals and e-commerce. REST API integrations, QA, deployment and security hardening."],
-  ["2016 to 2018", "Junior Web Developer", "Shrishti Info Solution Pvt Ltd, on-site, Kochi", "Developed and maintained back-end features for client websites."]
+  ["Sep 2026 to present", "Freelance Full-Stack Developer", "Self-employed, remote, Kochi", "Web applications, portals, REST APIs and Flutter mobile apps for clients, including the Kidsbrainy website and portal. Every release tested, deployed and security-hardened."],
+  ["2018 to 2026", "Senior Web Developer", "Sysitco Technologies Pvt Ltd, remote, Kochi", "Built and maintained client web applications end to end in PHP (CodeIgniter 3, Laravel): POS and ERP modules, company sites, portals and e-commerce, with REST API and Sabre flight-booking integrations. In 2024, senior back-end developer and team lead of a 10-person team on gopaddi.com, through Sysitco's collaboration with Voyatek Group."],
+  ["2016 to 2018", "Junior Web Developer", "Shrishti Info Solution Pvt Ltd, on-site, Kochi", "PHP (Yii2 and Laravel) and MySQL back-end development with the on-site team."],
+  ["2016", "Professional Intern, PHP", "Molecule Technologies Pvt. Ltd., on-site, Kochi", "Six-month hands-on PHP training covering Yii2, CodeIgniter and Laravel."]
 ];
 const FAQ = [
   ["What work are you open to?", "Freelance projects, contract work, and part-time or full-time roles. Remote only, I do not take on-site or hybrid work."],
   ["Can you take over an existing PHP project?", "Yes. Stalled or inherited PHP and CodeIgniter projects are a regular kind of job for me: stabilise first, then extend."],
-  ["Do you build mobile apps?", "Yes. Flutter for Android and iOS from one codebase, or native when the project needs it."],
+  ["Do you build mobile apps?", "Yes. I build cross-platform mobile apps with Flutter, from a single codebase."],
   ["How do you use AI?", "AI tools help me design, build, optimise and maintain faster. I review everything myself and test every release before it reaches you."],
   ["Which timezone do you work in?", "India Standard Time (UTC+5:30), from Kochi. I work with clients remotely."],
   ["How do we start?", "Send a short brief with the form on the last page or email me. Tell me what you are building and when you need it."]
 ];
 
-const SKILLS = ["PHP","Laravel","CodeIgniter","Flutter","Android","iOS","MySQL","REST APIs","JavaScript","Tailwind CSS","QA and testing","Deployment"];
+const SKILLS = ["PHP","Laravel","CodeIgniter","Flutter","MySQL","REST APIs","JavaScript","Tailwind CSS","QA and testing","Deployment"];
 /* card themes: background, text, art background, art ink, art accent */
 const THEMES = [
   ["#0c0e1f", "#f1f2f9", "#171fb8", "#d6fb4b", "#f1f2f9"],
