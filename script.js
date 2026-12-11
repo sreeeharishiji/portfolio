@@ -113,7 +113,7 @@ $("#yr").textContent = new Date().getFullYear();
 $("#nm").innerHTML = '<span class="clipw">' + [..."sreehari"].map((c, i) => `<span class="l" style="--d:${i}">${c}</span>` + (i === 3 ? '<br class="mbr">' : "")).join("") + '</span>';
 $("#sn").innerHTML = '<span class="clipw">' + [..."shiji"].map((c, i) => `<span class="l" style="--d:${i + 8}">${c}</span>`).join("") + '</span>';
 const hero = $(".hero");
-(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => requestAnimationFrame(() => hero.classList.add("go")), !RM && $("#ld") && !document.documentElement.classList.contains("noload") ? 1650 : 0));
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => requestAnimationFrame(() => hero.classList.add("go")), 0));
 if (RM) { $$(".name .l").forEach(l => { l.style.opacity = 1; l.style.transform = "none"; }); $(".me").style.opacity = 1; }
 
 /* depth: name and portrait drift opposite ways with the pointer */

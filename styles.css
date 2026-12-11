@@ -828,14 +828,6 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 }
 
 /* loader: the name in sliced strips, once per visit */
-#ld{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:var(--lime);pointer-events:none;animation:ldUp 2.3s cubic-bezier(.76,0,.24,1) forwards}
-.ldw{font:800 min(15vw,104px)/1 Bric,sans-serif;font-stretch:80%;color:var(--ink);white-space:nowrap}
-.ldw span{display:inline-block;clip-path:inset(0 100% 0 0);animation:ldDots .9s steps(4) infinite}
-@keyframes ldDots{to{clip-path:inset(0 0 0 0)}}
-@keyframes ldUp{0%,74%{transform:none;visibility:visible}100%{transform:translateY(-101%);visibility:hidden}}
-html.noload #ld{display:none}
-@media (prefers-reduced-motion:reduce){#ld{display:none}}
-
 /* work: every screen shares one cell, so the laptop keeps one height and the keys never move */
 .sc{display:grid;grid-template-columns:minmax(0,1fr);gap:0;perspective:2200px;perspective-origin:50% 35%;--lid:0}
 .sc.shut{--lid:1!important}
