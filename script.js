@@ -311,15 +311,23 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
 /* scroll motion: reveals and the work stack */
 (() => {
   if (RM || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); o.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  /* every reveal replays: it resets once fully off-screen (on the side it left by) and plays again on the way back */
+  const tg = new Map();
+  const hide = el => {
+    if (!el.classList.contains("in")) return;
+    const p = el.parentElement.getBoundingClientRect(), r = el.getBoundingClientRect();
+    el.style.transition = "none"; el.classList.remove("in"); el.classList.toggle("ft", (r.height ? r.bottom : p.bottom) < 0);
+    void el.offsetWidth; el.style.transition = "";
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) (tg.get(e.target) || []).forEach(k => k.classList.add("in")); }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+  const xio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) (tg.get(e.target) || []).forEach(hide); }), { threshold: 0 });
   const below = el => el.getBoundingClientRect().top > innerHeight * .9;
-  /* clipped targets never report as visible, so watch their parent instead */
-  const kids = new Map();
-  const pio = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { (kids.get(e.target) || []).forEach(k => k.classList.add("in")); o.unobserve(e.target); } }), { threshold: 0, rootMargin: "0px 0px -16% 0px" });
+  const watch = (t, el) => { tg.set(t, [...(tg.get(t) || []), el]); io.observe(t); xio.observe(t); };
   const mark = (sel, cls, stagger) => $$(sel).forEach((el, i) => {
-    if (!below(el)) return;
+    if (!el.getClientRects().length) return;
     el.classList.add(cls); if (stagger) el.style.setProperty("--d", (i % 6) * .08 + "s");
-    if (cls === "rvh" || cls === "rvp") { const p = el.parentElement; kids.set(p, [...(kids.get(p) || []), el]); pio.observe(p); } else io.observe(el);
+    if (!below(el)) el.classList.add("in");
+    watch(cls === "rvh" || cls === "rvp" ? el.parentElement : el, el);
   });
   mark("h2.big, h2.huge", "rvh");
   mark(".head .sub, .say .statement, .services .sv-left .sub, .services .acc, .about .txt > *:not(h2), .kit .ptw, .contact .direct, .career .blocks, .faq .chat", "rv", true);
@@ -373,22 +381,33 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     [".flow .stepper > *", "", .08],
     [".foot .fmeta > *", "", .1]
   ];
-  const CL = ["cv", "cv-l", "cv-r", "cv-s", "cv-p", "in"];
-  const pending = new Set();
-  const reveal = vis => vis.sort((a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1).forEach((el, i) => {
-    if (!pending.delete(el)) return;
-    io.unobserve(el);
-    const d = Math.min(i * (parseFloat(el.dataset.st) || .08), .55);
+  const CL = ["cv", "cv-l", "cv-r", "cv-s", "cv-p", "ft", "in"];
+  const pending = new Set(), info = new WeakMap(), timers = new WeakMap();
+  /* settled elements drop their classes so hover transitions behave as before; leaving the screen arms them again */
+  const reveal = vis => vis.filter(el => pending.has(el)).sort((a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1).forEach((el, i) => {
+    pending.delete(el); clearTimeout(timers.get(el));
+    const d = Math.min(i * info.get(el).st, .55);
     el.style.setProperty("--d", d + "s");
     el.classList.add("in");
-    setTimeout(() => { el.classList.remove(...CL); el.style.removeProperty("--d"); el.removeAttribute("data-st"); }, (d + 1.9) * 1000);
+    timers.set(el, setTimeout(() => { el.classList.remove(...CL); el.style.removeProperty("--d"); }, (d + 1.9) * 1000));
   });
+  const hide = el => {
+    if (pending.has(el)) return;
+    clearTimeout(timers.get(el));
+    const up = el.getBoundingClientRect().bottom < 0;
+    el.style.transition = "none"; el.style.setProperty("--d", "0s");
+    el.classList.remove("in"); el.classList.add("cv", info.get(el).v); el.classList.toggle("ft", up);
+    void el.offsetWidth; el.style.transition = "";
+    pending.add(el);
+  };
   const io = new IntersectionObserver(es => reveal(es.filter(e => e.isIntersecting).map(e => e.target)), { threshold: .15, rootMargin: "0px 0px -8% 0px" });
+  const xio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) hide(e.target); }), { threshold: 0 });
   G.forEach(([sel, v, st]) => $$(sel).forEach((el, i) => {
     if (el.matches(".trio > div") && getComputedStyle(el.parentElement).overflowX !== "visible") return;
-    if (!below(el) || !el.getClientRects().length) return;
-    el.classList.add("cv", v === "alt" ? (i % 2 ? "cv-r" : "cv-l") : v ? "cv-" + v : "cv");
-    el.dataset.st = st; pending.add(el); io.observe(el);
+    if (!el.getClientRects().length) return;
+    info.set(el, { v: v === "alt" ? (i % 2 ? "cv-r" : "cv-l") : v ? "cv-" + v : "cv", st: st || .08 });
+    if (below(el)) { el.classList.add("cv", info.get(el).v); pending.add(el); }
+    io.observe(el); xio.observe(el);
   }));
   /* the very end of the page can never reach the inset trigger line, so flush what is left in view there */
   let fr = 0;
