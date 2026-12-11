@@ -378,7 +378,11 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     [".foot .fbar > span:first-child", "l", 0],
     [".foot .fup", "p", 0],
     [".about .links li", "s", .1],
+    [".work .sc > .sp", "", 0],
+    [".work .st", "s", .05],
     [".flow .stepper > *", "", .08],
+    [".flow .seg button", "s", .07],
+    [".flow .scard > *", "l", .1],
     [".foot .fmeta > *", "", .1]
   ];
   const CL = ["cv", "cv-l", "cv-r", "cv-s", "cv-p", "ft", "in"];
@@ -417,6 +421,19 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     reveal([...pending].filter(el => el.parentElement.getBoundingClientRect().top < innerHeight));
   };
   addEventListener("scroll", () => { if (!fr) fr = requestAnimationFrame(flush); }, { passive: true });
+})();
+
+/* hero: layers drift at different speeds as it scrolls away, and its entrance plays again on the way back */
+(() => {
+  const hero = $(".hero"); if (RM || !hero) return;
+  let raf = 0;
+  const run = () => { raf = 0; hero.style.setProperty("--hp", Math.max(0, Math.min(1, scrollY / hero.offsetHeight)).toFixed(3)); };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); run();
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => {
+    if (!hero.classList.contains("go")) return;
+    if (!e.isIntersecting) { hero.classList.remove("go"); hero.classList.add("re"); }
+  }, { threshold: 0 }).observe(hero);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && hero.classList.contains("re")) { void hero.offsetWidth; hero.classList.add("go"); } }, { threshold: .02 }).observe(hero);
 })();
 
 /* section headings drift sideways against the scroll: centred when mid-screen */

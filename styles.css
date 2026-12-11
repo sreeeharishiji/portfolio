@@ -776,3 +776,37 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 .rv.ft:not(.in){transform:translateY(-46px) scale(.985)}
 .rvh.ft:not(.in){clip-path:inset(105% 0 0 0);transform:translateY(-64px)}
 .about .portrait.rvp.ft:not(.in){clip-path:inset(0 0 100% 0 round 28px)}
+
+/* keys keep their cinematic reveal (their own press transition would otherwise win) */
+.st.cv{transition:opacity 1s cubic-bezier(.33,1,.68,1) var(--d,0s),translate 1.35s cubic-bezier(.22,1,.36,1) var(--d,0s),scale 1.35s cubic-bezier(.22,1,.36,1) var(--d,0s)}
+.st.cv.in{transition:opacity 1s cubic-bezier(.33,1,.68,1) var(--d,0s),translate 1.35s cubic-bezier(.22,1,.36,1) var(--d,0s),scale 1.35s cubic-bezier(.22,1,.36,1) var(--d,0s),transform .12s ease,box-shadow .12s ease}
+
+/* hero: scroll parallax (individual transform properties, so the entrance animations are untouched) */
+@media (prefers-reduced-motion:no-preference){
+.hero .name,.hero .sur{translate:0 calc(var(--hp,0)*-90px)}
+.hero .me{translate:0 calc(var(--hp,0)*70px);scale:calc(1 + var(--hp,0)*.06)}
+.hero .intro{translate:0 calc(var(--hp,0)*-46px)}
+.hero .facts{translate:0 calc(var(--hp,0)*-24px)}
+.hero .badge{rotate:calc(var(--hp,0)*80deg);translate:0 calc(var(--hp,0)*-30px)}
+}
+@media (max-width:700px){
+.hero .name,.hero .sur{translate:0 calc(var(--hp,0)*-40px)}
+.hero .me{translate:0 calc(var(--hp,0)*36px)}
+.hero .intro{translate:0 calc(var(--hp,0)*-24px)}
+.hero .facts{translate:0 calc(var(--hp,0)*-12px)}
+.hero .badge{translate:0 calc(var(--hp,0)*-16px)}
+}
+/* replayed hero entrance runs quicker */
+.hero.re.go .name .l,.hero.re.go .sur .l{animation-delay:calc(var(--d)*45ms)}
+.hero.re.go .me{animation-delay:.15s}
+.hero.re.go .intro,.hero.re.go .badge,.hero.re.go .facts,.hero.re.go .bar{animation-delay:.5s}
+
+/* service cards: smooth open and close, content settles in piece by piece */
+@media (prefers-reduced-motion:no-preference){
+.it{interpolate-size:allow-keywords}
+.it::details-content{block-size:0;overflow:hidden;transition:block-size .6s cubic-bezier(.22,1,.36,1),content-visibility .6s allow-discrete}
+.it[open]::details-content{block-size:auto}
+.it[open] .body>*{animation:itIn .9s cubic-bezier(.22,1,.36,1) both}
+.it[open] .body>:nth-child(1){animation-delay:.12s}.it[open] .body>:nth-child(2){animation-delay:.22s}.it[open] .body>:nth-child(3){animation-delay:.32s}
+}
+@keyframes itIn{from{opacity:0;translate:0 26px;scale:.94;filter:blur(5px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
