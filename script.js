@@ -446,8 +446,35 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
 /* hero: layers drift at different speeds as it scrolls away, and its entrance plays again on the way back */
 (() => {
   const hero = $(".hero"); if (RM || !hero) return;
-  let raf = 0;
-  const run = () => { raf = 0; hero.style.setProperty("--hp", Math.max(0, Math.min(1, scrollY / hero.offsetHeight)).toFixed(3)); };
+  let raf = 0, tz = 0, cz = 0, zr = 0;
+  /* the portrait plays the reference clip (cut-out frames) scrubbed by scroll, forward and back; at rest the original image shows */
+  const cv = $(".meseq"), ctx = cv && cv.getContext("2d"), N = 81, fr = new Array(N); let ready = 0, shown = -1;
+  const draw = () => {
+    const f = cz * (N - 1), i = Math.floor(f), t = f - i, A = fr[i], B = fr[Math.min(N - 1, i + 1)];
+    if (!A) return;
+    ctx.clearRect(0, 0, 640, 640); ctx.globalAlpha = 1; ctx.drawImage(A, 0, 0, 640, 640);
+    if (B && t > .02 && B !== A) { ctx.globalAlpha = t; ctx.drawImage(B, 0, 0, 640, 640); ctx.globalAlpha = 1; }
+    /* where the raised forearm leaves the clip frame it would end in a hard vertical line: dissolve both frame edges, easing in from rest so the seam with the still image is invisible */
+    const k = Math.min(1, cz / .1);
+    if (k > 0) { ctx.globalCompositeOperation = "destination-out";
+      for (const [x0, x1, a0, a1] of [[0, 112, 1, 0], [640, 528, 1, 0]]) { const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "rgba(0,0,0," + k * a0 + ")"); g.addColorStop(1, "rgba(0,0,0," + a1 + ")"); ctx.fillStyle = g; ctx.fillRect(Math.min(x0, x1), 0, 112, 640); }
+      ctx.globalCompositeOperation = "source-over"; }
+  };
+  const load = () => { for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = "async"; im.onload = () => { fr[i] = im; if (++ready === N) { hero.classList.add("ready"); zoom(); } }; im.src = "img/seq/" + String(i).padStart(2, "0") + ".webp"; } };
+  if (cv) { if (document.readyState === "complete") setTimeout(load, 400); else addEventListener("load", () => setTimeout(load, 400)); }
+  const zoom = () => {
+    zr = 0; cz += (tz - cz) * .2; if (Math.abs(tz - cz) < .0006) cz = tz;
+    if (hero.classList.contains("ready")) { const on = cz > .004; hero.classList.toggle("seq", on); if (on) draw(); }
+    if (cz !== tz) zr = requestAnimationFrame(zoom);
+  };
+  const wrap = hero.parentElement;
+  const run = () => {
+    raf = 0; const pin = parseFloat(getComputedStyle(wrap, '::after').height) || 1, y = scrollY - wrap.offsetTop;
+    /* the hero stays pinned while the clip plays; the old exit drift starts only once it lets go */
+    hero.style.setProperty("--hp", Math.max(0, Math.min(1, (y - pin) / hero.offsetHeight)).toFixed(3));
+    tz = Math.max(0, Math.min(1, y / pin));
+    if (!zr) zr = requestAnimationFrame(zoom);
+  };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); run();
   if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => {
     if (!hero.classList.contains("go")) return;
