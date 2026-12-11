@@ -81,17 +81,14 @@ $("#stack").innerHTML = `<div class="sc">${PL.map((p, i) => { const t = THEMES[i
 (() => {
   const sc = $("#stack .sc"), tabs = $$("#stack .st"), panels = $$("#stack .sp");
   const phone = matchMedia("(max-width:900px)");
-  let tk = 0, busy = false;
-  const show = n => panels.forEach((p, i) => { p.hidden = i !== n; });
-  /* tabs update at once; the screen closes (laptop lid, or phone folding in half), swaps while shut, then opens again */
+    const show = n => panels.forEach((p, i) => { p.hidden = i !== n; });
+  /* tabs and screen swap at once; the lid and fold follow scroll only */
   const pick = (n, focus) => {
     tabs.forEach((b, i) => { const on = i === n; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
     if (focus) tabs[n].focus();
     const cur = panels.findIndex(p => !p.hidden);
-    if (n === cur && !busy) return;
-    if (RM || !sc) { show(n); return; }
-    const t = ++tk; busy = true; sc.classList.add("sw", "shut");
-    setTimeout(() => { if (t !== tk) return; show(n); void sc.offsetWidth; busy = false; sc.classList.remove("shut"); setTimeout(() => { if (t === tk) sc.classList.remove("sw"); }, 900); }, phone.matches ? 520 : 400);
+    if (n === cur) return;
+    show(n);
   };
   tabs.forEach((b, i) => { b.addEventListener("click", () => pick(i)); b.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } else if (e.key === "Home") { e.preventDefault(); pick(0, true); } else if (e.key === "End") { e.preventDefault(); pick(tabs.length - 1, true); } }); });
   /* scroll drives the lid: shut while the device is still below, opening as it arrives, folding up progressively as it scrolls away */
