@@ -482,7 +482,9 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     const h = hero.getBoundingClientRect(), n = nm.getBoundingClientRect(), fs = parseFloat(getComputedStyle($(".name")).fontSize);
     const k = innerWidth < 701 ? 1 : 1.3;
     sn.style.fontSize = (fs * k) + "px";
-    sn.style.top = (n.bottom - h.top - fs * .06) + "px";
+    /* the scroll parallax shifts .name with the individual `translate` property: measure without it, or a resize/late font load while scrolled misplaces the surname */
+    const tr = getComputedStyle($(".name")).translate, ty = tr && tr !== "none" ? (parseFloat(tr.split(" ")[1]) || 0) : 0;
+    sn.style.top = (n.bottom - h.top - ty - fs * .06) + "px";
   };
   place(); addEventListener("resize", place); addEventListener("load", place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
