@@ -821,17 +821,8 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 .about .portrait{--c:60px;width:min(78vw,340px)}
 }
 
-/* work: shortcut keys (each key carries a command number; picked key turns cobalt and is pressed in) */
-.sc .rl{background:linear-gradient(#d3d7ee,#bcc2e0);border:1.5px solid var(--ink);border-top:0;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),0 12px 0 -6px rgba(12,14,31,.1)}
-.st{gap:6px;padding:7px 7px 8px;border-radius:10px;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink);transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease,background .12s ease,color .12s ease}
-.st:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
-.st:active,.st[aria-selected=true]{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
-.st[aria-selected=true]{background:var(--cobalt);color:var(--paper)}
-.st:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 5px 0 var(--ink)}
-.st .kb{align-self:flex-start;padding:1px 6px;border-radius:4px;background:var(--mist);color:var(--ink);font:700 10px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.02em}
-.st[aria-selected=true] .kb{background:var(--lime)}
-.st .th,.st[aria-selected=true] .th{border:1.5px solid var(--ink);border-radius:6px}
+/* work: keycaps on a silver deck; on phones and tablets they form a 3-wide keypad */
 @media (max-width:900px){
-.sc .rl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;overflow:visible;padding:16px 14px 20px;margin:0}
+.sc .rl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;overflow:visible;padding:16px 14px 22px;margin:0}
 .st{width:auto;max-width:none}
 }
