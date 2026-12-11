@@ -386,7 +386,7 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
   /* settled elements drop their classes so hover transitions behave as before; leaving the screen arms them again */
   const reveal = vis => vis.filter(el => pending.has(el)).sort((a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1).forEach((el, i) => {
     pending.delete(el); clearTimeout(timers.get(el));
-    const d = Math.min(i * info.get(el).st, .55);
+    const d = Math.min(i * info.get(el).st, .42);
     el.style.setProperty("--d", d + "s");
     el.classList.add("in");
     timers.set(el, setTimeout(() => { el.classList.remove(...CL); el.style.removeProperty("--d"); }, (d + 1.9) * 1000));
@@ -426,7 +426,7 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
   let raf = 0;
   const run = () => {
     raf = 0;
-    const amp = innerWidth < 701 ? 16 : innerWidth < 1025 ? 40 : 90;
+    const amp = innerWidth < 701 ? 8 : innerWidth < 1025 ? 22 : 48;
     hs.forEach((h, i) => {
       const r = h.getBoundingClientRect();
       if (r.bottom < -200 || r.top > innerHeight + 200) return;
