@@ -138,7 +138,7 @@ addEventListener("scroll", lit, { passive: true }); addEventListener("resize", l
 /* dock: appears after the hero, marks the section in view */
 const dock = $("#dock"), links = $$("a:not(.go)", dock);
 new IntersectionObserver(([e]) => dock.classList.toggle("show", !e.isIntersecting), { threshold: .35 }).observe(hero);
-const secs = links.map(a => $(a.getAttribute("href")));
+const secs = links.map(a => $("#" + a.dataset.go));
 const sIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach((a, i) => a.classList.toggle("on", secs[i] === e.target)); }), { rootMargin: "-45% 0px -50% 0px" });
 secs.forEach(s => s && sIO.observe(s));
 
@@ -528,3 +528,14 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
   });
   if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(); } }, { rootMargin: "600px 0px" }).observe(card);
 })();
+
+/* in-page links carry no # in the address bar: they scroll by name and leave the URL alone */
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[data-go]");
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const id = a.dataset.go, t = id === "top" ? null : document.getElementById(id);
+  if (id !== "top" && !t) return;
+  if (t) t.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); else scrollTo({ top: 0, behavior: RM ? "auto" : "smooth" });
+  if (id === "main" && t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+});
