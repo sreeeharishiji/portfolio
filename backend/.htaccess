@@ -1,5 +1,0 @@
-# Keep secrets and server files out of the browser
-<FilesMatch "^(config(\.sample)?\.php|mail\.log|SETUP\.md|composer\.json)$">
-  Require all denied
-</FilesMatch>
-Options -Indexes
