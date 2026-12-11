@@ -226,7 +226,7 @@ img{display:block;max-width:100%}
 .bcard .btn{padding:6px 6px 6px 22px;font-size:15px}.bcard .btn i{width:38px;height:38px}
 .btn.dk{background:var(--ink);color:var(--lime)}
 .btn.out{background:none;box-shadow:inset 0 0 0 2px var(--ink);padding:14px 22px}
-.fwrap{background:var(--ink);padding-bottom:18px}.foot{background:var(--paper);border-radius:0 0 clamp(24px,2.4vw,32px) clamp(24px,2.4vw,32px);overflow:hidden;font-size:15px}
+.fwrap{background:var(--ink);padding-bottom:0}.foot{background:var(--paper);border-radius:0 0 clamp(28px,3vw,40px) clamp(28px,3vw,40px);overflow:hidden;font-size:15px}
 
 /* dock */
 .dock{position:fixed;left:50%;bottom:18px;z-index:50;display:flex;gap:2px;align-items:center;padding:6px;border-radius:99px;background:var(--ink);color:var(--paper);box-shadow:0 14px 40px rgba(12,14,31,.35);transform:translate(-50%,160%);transition:transform .6s var(--ease)}
