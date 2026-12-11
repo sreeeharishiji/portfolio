@@ -446,38 +446,8 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
 /* hero: layers drift at different speeds as it scrolls away, and its entrance plays again on the way back */
 (() => {
   const hero = $(".hero"); if (RM || !hero) return;
-  let raf = 0, tz = 0, cz = 0, zr = 0;
-  /* the portrait plays the reference clip (cut-out frames) scrubbed by scroll, forward and back; at rest the original image shows */
-  const cv = $(".meseq"), ctx = cv && cv.getContext("2d"), N = 51, fr = new Array(N); let ready = 0, shown = -1;
-  const MOV = [0.27,0.41,0.57,0.88,1.11,1.45,1.17,1.65,1.86,2.0,1.61,3.39,5.78,6.8,4.82,5.27,4.63,4.26,3.06,3.07,2.58,2.28,1.57,1.7,1.63,1.36,0.96,1.03,1.15,1.16,0.69,1.11,0.77,0.99,1.0,1.21,1.24,1.37,1.22,1.64,1.6,1.54,1.13,1.12,0.84,0.82,0.66,0.57,0.26,0.25];
-  const CUM = [0]; { const m = MOV.reduce((a, b) => a + b) / MOV.length; let tot = 0; const w = MOV.map(v => .35 * v / m + .65); w.forEach(v => tot += v); w.forEach(v => CUM.push(CUM[CUM.length - 1] + v / tot)); }
-  const draw = () => {
-    /* scroll progress -> frame: spend the scroll where the clip actually moves, not on its still stretches */
-    let j = 1; while (j < N - 1 && CUM[j] < cz) j++;
-    const f = Math.min(N - 1, (j - 1) + (cz - CUM[j - 1]) / ((CUM[j] - CUM[j - 1]) || 1)), A = fr[Math.min(N - 1, Math.round(f))];
-    if (!A) return;
-    ctx.imageSmoothingQuality = "high"; ctx.clearRect(0, 0, 768, 768); ctx.drawImage(A, 0, 0, 768, 768);   /* one whole frame, never a blend of two */
-    /* where the raised forearm leaves the clip frame it would end in a hard vertical line: dissolve both frame edges, easing in from rest so the seam with the still image is invisible */
-    const k = Math.min(1, cz / .1);
-    if (k > 0) { ctx.globalCompositeOperation = "destination-out";
-      for (const [x0, x1, a0, a1] of [[0, 134, 1, 0], [768, 634, 1, 0]]) { const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "rgba(0,0,0," + k * a0 + ")"); g.addColorStop(1, "rgba(0,0,0," + a1 + ")"); ctx.fillStyle = g; ctx.fillRect(Math.min(x0, x1), 0, 134, 768); }
-      ctx.globalCompositeOperation = "source-over"; }
-  };
-  const load = () => { for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = "async"; im.onload = () => { fr[i] = im; if (++ready === N) { hero.classList.add("ready"); zoom(); } }; im.src = "img/seq/" + String(i).padStart(2, "0") + ".webp"; } };
-  if (cv) { requestAnimationFrame(() => setTimeout(load, 150)); }
-  const zoom = () => {
-    zr = 0; cz += (tz - cz) * .2; if (Math.abs(tz - cz) < .0006) cz = tz;
-    if (hero.classList.contains("ready")) { const on = cz > .004; hero.classList.toggle("seq", on); if (on) draw(); }
-    if (cz !== tz) zr = requestAnimationFrame(zoom);
-  };
-  const wrap = hero.parentElement;
-  const run = () => {
-    raf = 0; const pin = parseFloat(getComputedStyle(wrap, '::after').height) || 1, y = scrollY - wrap.offsetTop;
-    /* the hero stays pinned while the clip plays; the old exit drift starts only once it lets go */
-    hero.style.setProperty("--hp", Math.max(0, Math.min(1, (y - pin) / hero.offsetHeight)).toFixed(3));
-    tz = Math.max(0, Math.min(1, y / pin));
-    if (!zr) zr = requestAnimationFrame(zoom);
-  };
+  let raf = 0;
+  const run = () => { raf = 0; hero.style.setProperty("--hp", Math.max(0, Math.min(1, scrollY / hero.offsetHeight)).toFixed(3)); };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); run();
   if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => {
     if (!hero.classList.contains("go")) return;
@@ -527,4 +497,34 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     const k = Math.min(dots.length - 1, Math.max(0, Math.round(rail.scrollLeft / (c.offsetWidth + 14))));
     dots.forEach((d, j) => d.classList.toggle("on", j === k));
   }, { passive: true });
+})();
+
+/* business card: the portrait plays the clip while a contact button is hovered or focused, and rewinds when the pointer leaves */
+(() => {
+  const card = $(".bcard"), cv = card && $(".bseq", card); if (!cv || RM) return;
+  const ctx = cv.getContext("2d"), N = 51, fr = new Array(N);
+  const MOV = [0.27,0.41,0.57,0.88,1.11,1.45,1.17,1.65,1.86,2.0,1.61,3.39,5.78,6.8,4.82,5.27,4.63,4.26,3.06,3.07,2.58,2.28,1.57,1.7,1.63,1.36,0.96,1.03,1.15,1.16,0.69,1.11,0.77,0.99,1.0,1.21,1.24,1.37,1.22,1.64,1.6,1.54,1.13,1.12,0.84,0.82,0.66,0.57,0.26,0.25];
+  const CUM = [0]; { const m = MOV.reduce((a, b) => a + b) / MOV.length; let tot = 0; const w = MOV.map(v => .35 * v / m + .65); w.forEach(v => tot += v); w.forEach(v => CUM.push(CUM[CUM.length - 1] + v / tot)); }
+  let tz = 0, cz = 0, raf = 0, loaded = 0, started = false;
+  const draw = () => {
+    let j = 1; while (j < N - 1 && CUM[j] < cz) j++;
+    const f = (j - 1) + (cz - CUM[j - 1]) / ((CUM[j] - CUM[j - 1]) || 1), A = fr[Math.min(N - 1, Math.max(0, Math.round(f)))];
+    if (A) { ctx.imageSmoothingQuality = "high"; ctx.drawImage(A, 0, 0, 192, 192); }
+  };
+  const step = () => {
+    raf = 0; if (loaded < N) { if (tz !== cz) raf = requestAnimationFrame(step); return; }   /* hold at rest until every frame is in, then play */
+    cz += (tz - cz) * (tz > cz ? .085 : .12); if (Math.abs(tz - cz) < .002) cz = tz;
+    card.classList.toggle("on", cz > .004); if (cz > .004) draw();
+    if (cz !== tz) raf = requestAnimationFrame(step);
+  };
+  const go = v => { tz = v; if (!raf) raf = requestAnimationFrame(step); };
+  const load = () => { if (started) return; started = true; for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = "async"; im.onload = () => { fr[i] = im; if (++loaded === N && cz !== tz) go(tz); }; im.src = "img/card/" + String(i).padStart(2, "0") + ".webp"; } };
+  const btns = $$(".contact .send .btn, .bcard .acts .btn");
+  btns.forEach(b => {
+    b.addEventListener("pointerenter", () => { load(); go(1); });
+    b.addEventListener("pointerleave", () => { if (!b.matches(":focus-visible")) go(0); });
+    b.addEventListener("focus", () => { if (b.matches(":focus-visible")) { load(); go(1); } });
+    b.addEventListener("blur", () => go(0));
+  });
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(); } }, { rootMargin: "600px 0px" }).observe(card);
 })();
