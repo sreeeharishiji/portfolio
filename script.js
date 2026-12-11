@@ -79,9 +79,28 @@ function art(i, t) {
 const PL = PROJECTS, host = u => u.replace(/^https?:\/\/(www\.)?/, "");
 $("#stack").innerHTML = `<div class="sc">${PL.map((p, i) => { const t = THEMES[i % THEMES.length], cb = p.bg || t[2], cf = p.fg || t[1]; return `<article class="sp" id="sp${i}" role="tabpanel" aria-labelledby="st${i}"${i ? " hidden" : ""} style="--bg:${t[0]};--ab:${cb};--fg:${cf}"><div class="sm">${p.s ? `<img src="shots/${esc(p.s)}.jpg" width="1264" height="800" alt="Homepage of ${esc(p.n)}"${i ? ' loading="lazy"' : ""} decoding="async">` : p.u ? `<div class="ph" aria-hidden="true">${esc(host(p.u))}</div>` : art(i, t)}</div><div class="si"><div class="tags"><span class="kind">${esc(p.k)}</span>${p.w ? `<span class="kind at">${esc(p.w)}</span>` : ""}</div><h3>${esc(p.n)}</h3><p class="d">${esc(p.d)}</p><p class="role"><b>My role</b>${esc(p.part)}</p><div class="ft">${p.f.split(", ").map(x => `<span>${esc(x)}</span>`).join("")}</div></div>${p.u ? `<a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">Visit site <b aria-hidden="true">↗</b><span class="sr-only"> ${esc(host(p.u))}</span></a>` : `<span class="go priv">Private system</span>`}</article>`; }).join("")}<div class="rl" role="tablist" aria-label="Projects">${PL.map((p, i) => { const t = THEMES[i % THEMES.length]; return `<button type="button" class="st" role="tab" id="st${i}" aria-controls="sp${i}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}><span class="th" style="--bg:${p.bg || t[2]};--fg:${p.fg || t[1]}">${p.s ? `<img src="shots/${esc(p.s)}.jpg" width="1264" height="800" alt="" loading="lazy" decoding="async">` : `<em>${esc(p.n)}</em>`}</span><span class="nm">${esc(p.n)}</span></button>`; }).join("")}</div></div>`;
 (() => {
-  const tabs = $$("#stack .st"), panels = $$("#stack .sp");
-  const pick = (n, focus) => { tabs.forEach((b, i) => { const on = i === n; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; panels[i].hidden = !on; }); if (focus) tabs[n].focus(); };
+  const sc = $("#stack .sc"), tabs = $$("#stack .st"), panels = $$("#stack .sp");
+  const phone = matchMedia("(max-width:900px)");
+  let tk = 0, busy = false;
+  const show = n => panels.forEach((p, i) => { p.hidden = i !== n; });
+  /* tabs update at once; the screen closes (laptop lid, or phone folding in half), swaps while shut, then opens again */
+  const pick = (n, focus) => {
+    tabs.forEach((b, i) => { const on = i === n; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    if (focus) tabs[n].focus();
+    const cur = panels.findIndex(p => !p.hidden);
+    if (n === cur && !busy) return;
+    if (RM || !sc || sc.classList.contains("shut") && !busy) { show(n); return; }
+    const t = ++tk; busy = true; sc.classList.add("shut");
+    setTimeout(() => { if (t !== tk) return; show(n); void sc.offsetWidth; busy = false; sc.classList.remove("shut"); }, phone.matches ? 520 : 400);
+  };
   tabs.forEach((b, i) => { b.addEventListener("click", () => pick(i)); b.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } else if (e.key === "Home") { e.preventDefault(); pick(0, true); } else if (e.key === "End") { e.preventDefault(); pick(tabs.length - 1, true); } }); });
+  /* the screen starts shut, opens as the section scrolls in, and shuts again once it has left */
+  if (!RM && sc && "IntersectionObserver" in window) {
+    const snap = on => { sc.classList.add("nt"); sc.classList.toggle("shut", on); void sc.offsetWidth; sc.classList.remove("nt"); };
+    snap(true);
+    new IntersectionObserver(es => es.forEach(e => { if (busy) return; if (e.isIntersecting) sc.classList.remove("shut"); }), { threshold: .3 }).observe(sc);
+    new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !busy) snap(true); }), { threshold: 0 }).observe(sc);
+  }
 })();
 const SYM = { "PHP": "Ph", "Laravel": "Lv", "CodeIgniter 3": "Ci", "MySQL": "My", "REST APIs": "Rs", "HTML5 and CSS3": "Hc", "JavaScript": "Js", "jQuery": "jQ", "Bootstrap": "Bs", "Tailwind CSS": "Tw", "Flutter": "Fl", "QA and release testing": "Qa", "Deployment": "Dp", "Security hardening": "Sc", "AI-assisted development": "Ai" };
 { let n = 0; $("#kit").innerHTML = `<div class="plg" aria-hidden="true">${BINS.map((b, c) => `<span class="c${c}"><i></i>${esc(b[0])}</span>`).join("")}</div><ul class="ptb">${BINS.map((b, c) => b[1].map(t => `<li class="pt c${c}"><span class="n" aria-hidden="true">${++n}</span><span class="sy" aria-hidden="true">${esc(SYM[t] || t.slice(0, 2))}</span><span class="nm"><span class="sr-only">${esc(b[0])}: </span>${esc(t)}</span></li>`).join("")).join("")}</ul>`; }
@@ -92,7 +111,7 @@ $("#yr").textContent = new Date().getFullYear();
 $("#nm").innerHTML = '<span class="clipw">' + [..."sreehari"].map((c, i) => `<span class="l" style="--d:${i}">${c}</span>` + (i === 3 ? '<br class="mbr">' : "")).join("") + '</span>';
 $("#sn").innerHTML = '<span class="clipw">' + [..."shiji"].map((c, i) => `<span class="l" style="--d:${i + 8}">${c}</span>`).join("") + '</span>';
 const hero = $(".hero");
-(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => hero.classList.add("go")));
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => requestAnimationFrame(() => hero.classList.add("go")), !RM && $("#ld") && !document.documentElement.classList.contains("noload") ? 1650 : 0));
 if (RM) { $$(".name .l").forEach(l => { l.style.opacity = 1; l.style.transform = "none"; }); $(".me").style.opacity = 1; }
 
 /* depth: name and portrait drift opposite ways with the pointer */
@@ -378,7 +397,6 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     [".foot .fbar > span:first-child", "l", 0],
     [".foot .fup", "p", 0],
     [".about .links li", "s", .1],
-    [".work .sc > .sp", "", 0],
     [".work .st", "s", .05],
     [".flow .stepper > *", "", .08],
     [".flow .seg button", "s", .07],
