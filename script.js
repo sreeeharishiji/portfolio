@@ -448,20 +448,23 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
   const hero = $(".hero"); if (RM || !hero) return;
   let raf = 0, tz = 0, cz = 0, zr = 0;
   /* the portrait plays the reference clip (cut-out frames) scrubbed by scroll, forward and back; at rest the original image shows */
-  const cv = $(".meseq"), ctx = cv && cv.getContext("2d"), N = 81, fr = new Array(N); let ready = 0, shown = -1;
+  const cv = $(".meseq"), ctx = cv && cv.getContext("2d"), N = 51, fr = new Array(N); let ready = 0, shown = -1;
+  const MOV = [0.27,0.41,0.57,0.88,1.11,1.45,1.17,1.65,1.86,2.0,1.61,3.39,5.78,6.8,4.82,5.27,4.63,4.26,3.06,3.07,2.58,2.28,1.57,1.7,1.63,1.36,0.96,1.03,1.15,1.16,0.69,1.11,0.77,0.99,1.0,1.21,1.24,1.37,1.22,1.64,1.6,1.54,1.13,1.12,0.84,0.82,0.66,0.57,0.26,0.25];
+  const CUM = [0]; { const m = MOV.reduce((a, b) => a + b) / MOV.length; let tot = 0; const w = MOV.map(v => .35 * v / m + .65); w.forEach(v => tot += v); w.forEach(v => CUM.push(CUM[CUM.length - 1] + v / tot)); }
   const draw = () => {
-    const f = cz * (N - 1), i = Math.floor(f), t = f - i, A = fr[i], B = fr[Math.min(N - 1, i + 1)];
+    /* scroll progress -> frame: spend the scroll where the clip actually moves, not on its still stretches */
+    let j = 1; while (j < N - 1 && CUM[j] < cz) j++;
+    const f = Math.min(N - 1, (j - 1) + (cz - CUM[j - 1]) / ((CUM[j] - CUM[j - 1]) || 1)), A = fr[Math.min(N - 1, Math.round(f))];
     if (!A) return;
-    ctx.clearRect(0, 0, 640, 640); ctx.globalAlpha = 1; ctx.drawImage(A, 0, 0, 640, 640);
-    if (B && t > .02 && B !== A) { ctx.globalAlpha = t; ctx.drawImage(B, 0, 0, 640, 640); ctx.globalAlpha = 1; }
+    ctx.imageSmoothingQuality = "high"; ctx.clearRect(0, 0, 768, 768); ctx.drawImage(A, 0, 0, 768, 768);   /* one whole frame, never a blend of two */
     /* where the raised forearm leaves the clip frame it would end in a hard vertical line: dissolve both frame edges, easing in from rest so the seam with the still image is invisible */
     const k = Math.min(1, cz / .1);
     if (k > 0) { ctx.globalCompositeOperation = "destination-out";
-      for (const [x0, x1, a0, a1] of [[0, 112, 1, 0], [640, 528, 1, 0]]) { const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "rgba(0,0,0," + k * a0 + ")"); g.addColorStop(1, "rgba(0,0,0," + a1 + ")"); ctx.fillStyle = g; ctx.fillRect(Math.min(x0, x1), 0, 112, 640); }
+      for (const [x0, x1, a0, a1] of [[0, 134, 1, 0], [768, 634, 1, 0]]) { const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "rgba(0,0,0," + k * a0 + ")"); g.addColorStop(1, "rgba(0,0,0," + a1 + ")"); ctx.fillStyle = g; ctx.fillRect(Math.min(x0, x1), 0, 134, 768); }
       ctx.globalCompositeOperation = "source-over"; }
   };
   const load = () => { for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = "async"; im.onload = () => { fr[i] = im; if (++ready === N) { hero.classList.add("ready"); zoom(); } }; im.src = "img/seq/" + String(i).padStart(2, "0") + ".webp"; } };
-  if (cv) { if (document.readyState === "complete") setTimeout(load, 400); else addEventListener("load", () => setTimeout(load, 400)); }
+  if (cv) { requestAnimationFrame(() => setTimeout(load, 150)); }
   const zoom = () => {
     zr = 0; cz += (tz - cz) * .2; if (Math.abs(tz - cz) < .0006) cz = tz;
     if (hero.classList.contains("ready")) { const on = cz > .004; hero.classList.toggle("seq", on); if (on) draw(); }
