@@ -89,17 +89,22 @@ $("#stack").innerHTML = `<div class="sc">${PL.map((p, i) => { const t = THEMES[i
     if (focus) tabs[n].focus();
     const cur = panels.findIndex(p => !p.hidden);
     if (n === cur && !busy) return;
-    if (RM || !sc || sc.classList.contains("shut") && !busy) { show(n); return; }
-    const t = ++tk; busy = true; sc.classList.add("shut");
-    setTimeout(() => { if (t !== tk) return; show(n); void sc.offsetWidth; busy = false; sc.classList.remove("shut"); }, phone.matches ? 520 : 400);
+    if (RM || !sc) { show(n); return; }
+    const t = ++tk; busy = true; sc.classList.add("sw", "shut");
+    setTimeout(() => { if (t !== tk) return; show(n); void sc.offsetWidth; busy = false; sc.classList.remove("shut"); setTimeout(() => { if (t === tk) sc.classList.remove("sw"); }, 900); }, phone.matches ? 520 : 400);
   };
   tabs.forEach((b, i) => { b.addEventListener("click", () => pick(i)); b.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } else if (e.key === "Home") { e.preventDefault(); pick(0, true); } else if (e.key === "End") { e.preventDefault(); pick(tabs.length - 1, true); } }); });
-  /* the screen starts shut, opens as the section scrolls in, and shuts again once it has left */
-  if (!RM && sc && "IntersectionObserver" in window) {
-    const snap = on => { sc.classList.add("nt"); sc.classList.toggle("shut", on); void sc.offsetWidth; sc.classList.remove("nt"); };
-    snap(true);
-    new IntersectionObserver(es => es.forEach(e => { if (busy) return; if (e.isIntersecting) sc.classList.remove("shut"); }), { threshold: .3 }).observe(sc);
-    new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && !busy) snap(true); }), { threshold: 0 }).observe(sc);
+  /* scroll drives the lid: shut while the device is still below, opening as it arrives, folding up progressively as it scrolls away */
+  if (!RM && sc) {
+    let raf = 0;
+    const cl = v => Math.max(0, Math.min(1, v));
+    const upd = () => {
+      raf = 0;
+      const h = innerHeight, top = sc.getBoundingClientRect().top, p = $("#stack .sp:not([hidden])"), hb = p ? p.getBoundingClientRect().bottom : top + h * .6;
+      sc.style.setProperty("--lid", Math.max(cl((top - h * .5) / (h * .45)), cl((h * .3 - hb) / (h * .3))).toFixed(3));
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); upd();
   }
 })();
 const SYM = { "PHP": "Ph", "Laravel": "Lv", "CodeIgniter 3": "Ci", "MySQL": "My", "REST APIs": "Rs", "HTML5 and CSS3": "Hc", "JavaScript": "Js", "jQuery": "jQ", "Bootstrap": "Bs", "Tailwind CSS": "Tw", "Flutter": "Fl", "QA and release testing": "Qa", "Deployment": "Dp", "Security hardening": "Sc", "AI-assisted development": "Ai" };
