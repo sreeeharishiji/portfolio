@@ -878,3 +878,12 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
   .hero{height:auto;min-height:0;box-shadow:none}
   *{animation:none!important}
 }
+
+/* work caption: one tidy row on wide screens (name, description, chips and link side by side, centred) */
+@media (min-width:1181px){
+  .wb-cap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) auto;align-items:center;gap:12px 32px}
+  .wb-cl{flex-direction:row;align-items:center;gap:20px;flex-wrap:nowrap}
+  .wb-cl ul{flex-wrap:nowrap}
+  .wb-cl li{white-space:nowrap}
+  .wb-cl a{flex:none;white-space:nowrap}
+}
