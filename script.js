@@ -75,34 +75,78 @@ function art(i, t) {
   return `<svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="${id}g" cx="50%" cy="52%" r="55%"><stop offset="0" stop-color="#5967ff" stop-opacity=".5"/><stop offset="1" stop-color="#5967ff" stop-opacity="0"/></radialGradient><linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${L}" stop-opacity=".75"/><stop offset="1" stop-color="${L}" stop-opacity=".1"/></linearGradient><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L}" stop-opacity=".12"/><stop offset="1" stop-color="${L}" stop-opacity=".02"/></linearGradient></defs><rect width="520" height="320" fill="${t[2]}"/><rect width="520" height="320" fill="url(#${id}g)"/><rect x="${x0 + 22}" y="${y0 - 14}" width="${W}" height="${H}" rx="22" fill="none" stroke="${L}" stroke-opacity=".12"/><rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="22" fill="url(#${id}f)" stroke="url(#${id}s)" stroke-width="1.5"/><path d="M${x0} ${y0 + 36}H${x0 + W}" stroke="${L}" stroke-opacity=".16"/>` + [0, 1, 2].map(k => `<circle cx="${x0 + 22 + k * 14}" cy="${y0 + 18}" r="3.5" fill="${L}" fill-opacity=".35"/>`).join("") + g + `<ellipse cx="260" cy="286" rx="140" ry="9" fill="${L}" fill-opacity=".07"/><circle cx="${x0 + W - 8}" cy="${y0 + H - 6}" r="46" fill="${LIME}" fill-opacity=".16"/><circle cx="${x0 + W - 8}" cy="${y0 + H - 6}" r="32" fill="${LIME}"/><path d="M${x0 + W - 22} ${y0 + H - 5}l10 10 18-20" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
-/* render */
+/* render: projects as browser tabs (Mac screen on laptops and tablets, Safari on iPhone on phones) */
 const PL = PROJECTS, host = u => u.replace(/^https?:\/\/(www\.)?/, "");
-$("#stack").innerHTML = `<div class="sc">${PL.map((p, i) => { const t = THEMES[i % THEMES.length], cb = p.bg || t[2], cf = p.fg || t[1]; return `<div class="sp" id="sp${i}" role="tabpanel" aria-labelledby="st${i}"${i ? " hidden" : ""} style="--bg:${t[0]};--ab:${cb};--fg:${cf}"><div class="sm">${p.s ? `<img src="shots/${esc(p.s)}.webp" width="1264" height="800" alt="Homepage of ${esc(p.n)}"${i ? ' loading="lazy"' : ""} decoding="async">` : p.u ? `<div class="ph" aria-hidden="true">${esc(host(p.u))}</div>` : art(i, t)}</div><div class="si"><div class="tags"><span class="kind">${esc(p.k)}</span>${p.w ? `<span class="kind at">${esc(p.w)}</span>` : ""}</div><h3>${esc(p.n)}</h3><p class="d">${esc(p.d)}</p><p class="role"><b>My role</b>${esc(p.part)}</p><div class="ft">${p.f.split(", ").map(x => `<span>${esc(x)}</span>`).join("")}</div></div>${p.u ? `<a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">Visit site <b aria-hidden="true">↗</b><span class="sr-only"> ${esc(host(p.u))}</span></a>` : `<span class="go priv">Private system</span>`}</div>`; }).join("")}<div class="rl" role="tablist" aria-label="Projects">${PL.map((p, i) => { const t = THEMES[i % THEMES.length]; return `<button type="button" class="st" role="tab" id="st${i}" aria-controls="sp${i}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}><span class="th" style="--bg:${p.bg || t[2]};--fg:${p.fg || t[1]}">${p.s ? `<img src="shots/t/${esc(p.s)}.webp" width="288" height="182" alt="" loading="lazy" decoding="async">` : `<em>${esc(p.n)}</em>`}</span><span class="nm">${esc(p.n)}</span></button>`; }).join("")}</div></div>`;
+const MSHOT = new Set(["birdview", "kidsbrainy", "sharetheload", "fortress", "baileypark", "quadrant", "trustedpaws", "glacier", "trekblog", "travelnrelax"]);
+const dsh = p => `shots/${esc(p.s)}.webp`, msh = p => MSHOT.has(p.s) ? `shots/m/${esc(p.s)}.webp` : dsh(p);
+const ico = (d, w = 22) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC = {
+  back: ico('<path d="M15 5l-7 7 7 7"/>'), fwd: ico('<path d="M9 5l7 7-7 7"/>'),
+  share: ico('<path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/>', 18),
+  book: ico('<path d="M12 6c-2-1.5-5-2-8-1.6v13c3-.4 6 .1 8 1.6 2-1.5 5-2 8-1.6v-13c-3-.4-6 .1-8 1.6zM12 6v13"/>'),
+  tabs: ico('<rect x="8" y="3" width="13" height="13" rx="3"/><path d="M5.5 7.5A3 3 0 0 0 3 10.5v7A3.5 3.5 0 0 0 6.5 21h7a3 3 0 0 0 3-2.5"/>', 18),
+  plus: ico('<path d="M12 5v14M5 12h14"/>', 18),
+  lock: '<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg>',
+  go: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14L14 6M7 6h7v7"/></svg>'
+};
+const pill = (p, id) => `<a class="wb-u"${id ? ` id="${id}"` : ""} href="${esc(p.u)}" target="_blank" rel="noopener">${IC.lock}<span class="wb-uh">${esc(host(p.u))}</span><b aria-hidden="true">${IC.go}</b><span class="sr-only">Visit ${esc(p.n)}, opens in a new tab</span></a>`;
+const cards = (ph) => PL.map((p, i) => `<button type="button" class="wb-oc" data-i="${i}"><span class="wb-pv"><img data-src="${ph ? msh(p) : dsh(p)}" width="${ph && MSHOT.has(p.s) ? 485 : 1264}" height="${ph && MSHOT.has(p.s) ? 835 : 800}" alt="" decoding="async"></span><span class="wb-on">${esc(p.n)}</span></button>`).join("");
+$("#stack").innerHTML = `<div class="wb">
+<ul class="sr-only">${PL.map(p => `<li><a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.n)}</a>. ${esc(p.d)} My role: ${esc(p.part)}. ${esc(p.f)}.</li>`).join("")}</ul>
+<div class="wb-mac"><div class="wb-lid"><div class="wb-bz"><div class="wb-scr">
+<div class="wb-tl"><span class="wb-lt" aria-hidden="true"><s style="background:#ff5f57"></s><s style="background:#febc2e"></s><s style="background:#28c840"></s></span><span class="wb-nv" aria-hidden="true">${IC.back.replace('width="22" height="22"', 'width="18" height="18"')}${IC.fwd.replace('width="22" height="22"', 'width="18" height="18"')}</span>${pill(PL[0], "wbu")}<span class="wb-ic" aria-hidden="true">${IC.share}</span><span class="wb-ic" aria-hidden="true">${IC.plus}</span><button type="button" class="wb-ic" id="wbt" aria-expanded="false" aria-controls="wbo" aria-label="Show all projects">${IC.tabs}</button></div>
+<div class="wb-tb" role="tablist" aria-label="Projects">${PL.map((p, i) => `<button type="button" class="wb-tab" role="tab" id="wbtab${i}" aria-controls="wbp${i}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}><i aria-hidden="true"></i><span>${esc(p.n)}</span></button>`).join("")}</div>
+<div class="wb-vw">${PL.map((p, i) => `<div role="tabpanel" id="wbp${i}" aria-labelledby="wbtab${i}"${i ? " hidden" : ""}><img src="${dsh(p)}" width="1264" height="800" alt="Homepage of ${esc(p.n)}" loading="lazy" decoding="async"></div>`).join("")}</div>
+<div class="wb-ovl" id="wbo" role="region" aria-label="All projects" inert><div class="wb-og">${cards(false)}</div><div class="wb-ob">${PL.length} tabs<button type="button">Done</button></div></div>
+</div></div></div></div>
+<div class="wb-ph"><div class="wb-ip"><div class="wb-ps"><div class="wb-is" aria-hidden="true"></div>
+<div class="wb-sb" aria-hidden="true"><span>9:41</span><span><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="19" height="8" rx="2.2" fill="currentColor"/><path d="M24 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg></span></div>
+<div class="wb-trk" id="wbtrk" role="region" aria-roledescription="carousel" aria-label="Projects, swipe sideways" tabindex="0">${PL.map((p, i) => `<section class="wb-sl" aria-roledescription="slide" aria-label="${esc(p.n)}, ${i + 1} of ${PL.length}"><div class="wb-pv"><img src="${msh(p)}" width="${MSHOT.has(p.s) ? 485 : 1264}" height="${MSHOT.has(p.s) ? 835 : 800}" alt="Homepage of ${esc(p.n)}" loading="lazy" decoding="async"><button type="button" class="wb-pn l" data-d="-1" aria-label="Previous project">${IC.back}</button><button type="button" class="wb-pn r" data-d="1" aria-label="Next project">${IC.fwd}</button></div><div class="wb-ad">${pill(p)}</div></section>`).join("")}</div>
+<div class="wb-bar"><span class="off" aria-hidden="true">${IC.back}</span><span class="off" aria-hidden="true">${IC.fwd}</span><span aria-hidden="true">${IC.share.replace('width="18" height="18"', 'width="22" height="22"')}</span><span aria-hidden="true">${IC.book}</span><button type="button" id="wbpt" aria-expanded="false" aria-controls="wbpo" aria-label="Show all projects">${IC.tabs.replace('width="18" height="18"', 'width="22" height="22"')}</button></div>
+<div class="wb-hb"><i></i></div>
+<div class="wb-ovl" id="wbpo" role="region" aria-label="All projects" inert><div class="wb-og">${cards(true)}</div><div class="wb-pb"><span class="pl" aria-hidden="true">${IC.plus.replace('width="18" height="18"', 'width="22" height="22"')}</span><span>${PL.length} Tabs</span><button type="button">Done</button></div><div class="wb-hb o"><i></i></div></div>
+</div></div><p class="wb-hint">Swipe the page sideways to glide between sites. Tap the tabs button for all ${PL.length}.</p></div></div>`;
 (() => {
-  const sc = $("#stack .sc"), tabs = $$("#stack .st"), panels = $$("#stack .sp");
-  const phone = matchMedia("(max-width:900px)");
-    const show = n => panels.forEach((p, i) => { p.hidden = i !== n; });
-  /* tabs and screen swap at once; the lid and fold follow scroll only */
-  const pick = (n, focus) => {
-    tabs.forEach((b, i) => { const on = i === n; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
-    if (focus) tabs[n].focus();
-    const cur = panels.findIndex(p => !p.hidden);
-    if (n === cur) return;
-    show(n);
-  };
-  tabs.forEach((b, i) => { b.addEventListener("click", () => pick(i)); b.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } else if (e.key === "Home") { e.preventDefault(); pick(0, true); } else if (e.key === "End") { e.preventDefault(); pick(tabs.length - 1, true); } }); });
-  /* scroll drives the lid: shut while the device is still below, opening as it arrives, folding up progressively as it scrolls away */
-  if (!RM && sc) {
-    let raf = 0;
-    const cl = v => Math.max(0, Math.min(1, v));
-    const upd = () => {
-      raf = 0;
-      const h = innerHeight, top = sc.getBoundingClientRect().top, p = $("#stack .sp:not([hidden])"), hb = p ? p.getBoundingClientRect().bottom : top + h * .6;
-      sc.style.setProperty("--lid", Math.max(cl((top - h * .5) / (h * .45)), cl((h * .3 - hb) / (h * .3))).toFixed(3));
+  const behavior = RM ? "auto" : "smooth";
+  /* overview grid: shared by both devices */
+  const overview = (btn, ovl, onPick, current) => {
+    const done = $("button", $(".wb-ob, .wb-pb", ovl));
+    let loaded = false;
+    const set = on => {
+      if (on && !loaded) { loaded = true; $$("img[data-src]", ovl).forEach(im => { im.src = im.dataset.src; }); }
+      ovl.classList.toggle("open", on); ovl.inert = !on; btn.setAttribute("aria-expanded", on);
+      if (on) { const cs = $$(".wb-oc", ovl), c = current(); cs.forEach((b, i) => { if (i === c) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); (cs[c] || cs[0]).focus({ preventScroll: true }); }
     };
-    const req = () => { if (!raf) raf = requestAnimationFrame(upd); };
-    addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); upd();
-  }
+    btn.addEventListener("click", () => { const on = !ovl.classList.contains("open"); set(on); if (!on) btn.focus(); });
+    done.addEventListener("click", () => { set(false); btn.focus(); });
+    ovl.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); set(false); btn.focus(); } });
+    $$(".wb-oc", ovl).forEach(b => b.addEventListener("click", () => { onPick(+b.dataset.i); set(false); btn.focus(); }));
+    return set;
+  };
+  /* Mac: tabs along the top */
+  const tabs = $$(".wb-tab"), panels = $$(".wb-vw > div"), tb = $(".wb-tb"), u = $("#wbu");
+  let cur = 0;
+  const pick = (n, focus) => {
+    cur = n;
+    tabs.forEach((b, i) => { const on = i === n; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    panels.forEach((p, i) => { p.hidden = i !== n; });
+    const p = PL[n]; u.href = p.u; $(".wb-uh", u).textContent = host(p.u); $(".sr-only", u).textContent = `Visit ${p.n}, opens in a new tab`;
+    const t = tabs[n];
+    if (t.offsetLeft < tb.scrollLeft || t.offsetLeft + t.offsetWidth > tb.scrollLeft + tb.clientWidth) tb.scrollTo({ left: t.offsetLeft - (tb.clientWidth - t.offsetWidth) / 2, behavior });
+    if (focus) t.focus();
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => pick(i));
+    b.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } else if (e.key === "Home") { e.preventDefault(); pick(0, true); } else if (e.key === "End") { e.preventDefault(); pick(tabs.length - 1, true); } });
+  });
+  overview($("#wbt"), $("#wbo"), n => pick(n), () => cur);
+  /* iPhone: pages glide sideways and snap */
+  const trk = $("#wbtrk"), slide = () => Math.max(0, Math.min(PL.length - 1, Math.round(trk.scrollLeft / (trk.clientWidth || 1))));
+  const go = n => trk.scrollTo({ left: n * trk.clientWidth, behavior });
+  $$(".wb-pn", trk).forEach(b => b.addEventListener("click", () => go((slide() + +b.dataset.d + PL.length) % PL.length)));
+  overview($("#wbpt"), $("#wbpo"), go, slide);
+  const po = $("#wbpo");
+  new MutationObserver(() => { trk.inert = po.classList.contains("open"); }).observe(po, { attributes: true, attributeFilter: ["class"] });
 })();
 const SYM = { "PHP": "Ph", "Laravel": "Lv", "CodeIgniter 3": "Ci", "MySQL": "My", "REST APIs": "Rs", "HTML5 and CSS3": "Hc", "JavaScript": "Js", "jQuery": "jQ", "Bootstrap": "Bs", "Tailwind CSS": "Tw", "Flutter": "Fl", "QA and release testing": "Qa", "Deployment": "Dp", "Security hardening": "Sc", "AI-assisted development": "Ai" };
 { let n = 0; $("#kit").innerHTML = `<div class="plg" aria-hidden="true">${BINS.map((b, c) => `<span class="c${c}"><i></i>${esc(b[0])}</span>`).join("")}</div><ul class="ptb">${BINS.map((b, c) => b[1].map(t => `<li class="pt c${c}"><span class="n" aria-hidden="true">${++n}</span><span class="sy" aria-hidden="true">${esc(SYM[t] || t.slice(0, 2))}</span><span class="nm"><span class="sr-only">${esc(b[0])}: </span>${esc(t)}</span></li>`).join("")).join("")}</ul>`; }
@@ -399,7 +443,6 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     [".foot .fbar > span:first-child", "l", 0],
     [".foot .fup", "p", 0],
     [".about .links li", "s", .1],
-    [".work .st", "s", .05],
     [".flow .stepper > *", "", .08],
     [".flow .seg button", "s", .07],
     [".flow .scard > *", "l", .1],
