@@ -37,7 +37,7 @@ const BINS = [
 ];
 const JOBS = [
   ["Sep 2026 to present", "Freelance Full-Stack Developer", "Self-employed, remote, Kochi", "Web applications, portals, REST APIs and Flutter mobile apps for clients, including the Kidsbrainy website and portal. Every release tested, deployed and security-hardened."],
-  ["2018 to 2026", "Senior Web Developer", "Sysitco Technologies Pvt Ltd, remote, Kochi", "Built and maintained client web applications end to end in PHP (CodeIgniter 3, Laravel): POS and ERP modules, company sites, portals and e-commerce, with REST API and Sabre flight-booking integrations. In 2024, senior back-end developer and team lead of a 10-person team on gopaddi.com, through Sysitco's collaboration with Voyatek Group."],
+  ["2018 to 2026", "Senior Web Developer", "Sysitco Technologies Pvt Ltd, hybrid, Kochi", "Built and maintained client web applications end to end in PHP (CodeIgniter 3, Laravel): POS and ERP modules, company sites, portals and e-commerce, with REST API and Sabre flight-booking integrations. In 2024, senior back-end developer and team lead of a 10-person team on gopaddi.com, through Sysitco's collaboration with Voyatek Group."],
   ["2016 to 2018", "Junior Web Developer", "Shrishti Info Solution Pvt Ltd, on-site, Kochi", "PHP (Yii2 and Laravel) and MySQL back-end development with the on-site team."],
   ["2016", "Professional Intern, PHP", "Molecule Technologies Pvt. Ltd., on-site, Kochi", "Six-month hands-on PHP training covering Yii2, CodeIgniter and Laravel."]
 ];
