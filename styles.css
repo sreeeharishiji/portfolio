@@ -887,3 +887,14 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
   .wb-cl li{white-space:nowrap}
   .wb-cl a{flex:none;white-space:nowrap}
 }
+
+/* work caption on tablet and phone: chips and link stay on one line, like desktop */
+@media (max-width:1180px){
+  .wb-cl{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:14px;justify-content:space-between;min-width:0}
+  .wb-cl ul{flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);padding-right:14px}
+  .wb-cl ul::-webkit-scrollbar{display:none}
+  .wb-cl li{white-space:nowrap;flex:none}
+  .wb-cl a{flex:none;white-space:nowrap}
+}
+@media (max-width:700px){.wb-cl{grid-column:auto;flex-direction:row;align-items:center;gap:12px}}
+@media (min-width:701px) and (max-width:1180px){.wb-cap{grid-template-columns:1fr 1fr}.wb-cl{grid-column:1/-1}}
