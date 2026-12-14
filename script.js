@@ -94,15 +94,15 @@ const cards = (ph) => PL.map((p, i) => `<button type="button" class="wb-oc" data
 $("#stack").innerHTML = `<div class="wb">
 <ul class="sr-only">${PL.map(p => `<li><a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.n)}</a>. ${esc(p.d)} My role: ${esc(p.part)}. ${esc(p.f)}.</li>`).join("")}</ul>
 <div class="wb-mac"><div class="wb-lid"><div class="wb-bz"><div class="wb-scr">
-<div class="wb-tl"><span class="wb-lt" aria-hidden="true"><s style="background:#ff5f57"></s><s style="background:#febc2e"></s><s style="background:#28c840"></s></span><span class="wb-nv" aria-hidden="true">${IC.back.replace('width="22" height="22"', 'width="18" height="18"')}${IC.fwd.replace('width="22" height="22"', 'width="18" height="18"')}</span>${pill(PL[0], "wbu")}<span class="wb-ic" aria-hidden="true">${IC.share}</span><span class="wb-ic" aria-hidden="true">${IC.plus}</span><button type="button" class="wb-ic" id="wbt" aria-expanded="false" aria-controls="wbo" aria-label="Show all projects">${IC.tabs}</button></div>
+<div class="wb-tl"><span class="wb-lt" aria-hidden="true"><s style="background:#ff5f57"></s><s style="background:#febc2e"></s><s style="background:#28c840"></s></span><span class="wb-nv"><button type="button" id="wbmb" aria-label="Previous project">${IC.back.replace('width="22" height="22"', 'width="18" height="18"')}</button><button type="button" id="wbmf" aria-label="Next project">${IC.fwd.replace('width="22" height="22"', 'width="18" height="18"')}</button></span>${pill(PL[0], "wbu")}<span class="wb-ic" aria-hidden="true">${IC.share}</span><span class="wb-ic" aria-hidden="true">${IC.plus}</span><button type="button" class="wb-ic" id="wbt" aria-expanded="false" aria-controls="wbo" aria-label="Show all projects">${IC.tabs}</button></div>
 <div class="wb-tb" role="tablist" aria-label="Projects">${PL.map((p, i) => `<button type="button" class="wb-tab" role="tab" id="wbtab${i}" aria-controls="wbp${i}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}><i aria-hidden="true"></i><span>${esc(p.n)}</span></button>`).join("")}</div>
 <div class="wb-vw">${PL.map((p, i) => `<div role="tabpanel" id="wbp${i}" aria-labelledby="wbtab${i}"${i ? " hidden" : ""}><img src="${dsh(p)}" width="1280" height="800" alt="Homepage of ${esc(p.n)}" loading="lazy" decoding="async"></div>`).join("")}</div>
 <div class="wb-ovl" id="wbo" role="region" aria-label="All projects" inert><div class="wb-og">${cards(false)}</div><div class="wb-ob">${PL.length} tabs<button type="button">Done</button></div></div>
 </div></div></div></div>
 <div class="wb-ph"><div class="wb-ip"><div class="wb-ps"><div class="wb-is" aria-hidden="true"></div>
 <div class="wb-sb" aria-hidden="true"><span>9:41</span><span><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="19" height="8" rx="2.2" fill="currentColor"/><path d="M24 4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".45"/></svg></span></div>
-<div class="wb-trk" id="wbtrk" role="region" aria-roledescription="carousel" aria-label="Projects, swipe sideways" tabindex="0">${PL.map((p, i) => `<section class="wb-sl" aria-roledescription="slide" aria-label="${esc(p.n)}, ${i + 1} of ${PL.length}"><div class="wb-pv${MSHOT.has(p.s) ? "" : " wb-fit"}"><img src="${msh(p)}" width="${MSHOT.has(p.s) ? 485 : 1280}" height="${MSHOT.has(p.s) ? 835 : 800}" alt="Homepage of ${esc(p.n)}" loading="lazy" decoding="async"><button type="button" class="wb-pn l" data-d="-1" aria-label="Previous project">${IC.back}</button><button type="button" class="wb-pn r" data-d="1" aria-label="Next project">${IC.fwd}</button></div><div class="wb-ad">${pill(p)}</div></section>`).join("")}</div>
-<div class="wb-bar"><span class="off" aria-hidden="true">${IC.back}</span><span class="off" aria-hidden="true">${IC.fwd}</span><span aria-hidden="true">${IC.share.replace('width="18" height="18"', 'width="22" height="22"')}</span><span aria-hidden="true">${IC.book}</span><button type="button" id="wbpt" aria-expanded="false" aria-controls="wbpo" aria-label="Show all projects">${IC.tabs.replace('width="18" height="18"', 'width="22" height="22"')}</button></div>
+<div class="wb-trk" id="wbtrk" role="region" aria-roledescription="carousel" aria-label="Projects, swipe sideways" tabindex="0">${PL.map((p, i) => `<section class="wb-sl" aria-roledescription="slide" aria-label="${esc(p.n)}, ${i + 1} of ${PL.length}"><div class="wb-pv${MSHOT.has(p.s) ? "" : " wb-fit"}"><img src="${msh(p)}" width="${MSHOT.has(p.s) ? 485 : 1280}" height="${MSHOT.has(p.s) ? 835 : 800}" alt="Homepage of ${esc(p.n)}" loading="lazy" decoding="async"></div><div class="wb-ad">${pill(p)}</div></section>`).join("")}</div>
+<div class="wb-bar"><button type="button" id="wbpb" aria-label="Previous project">${IC.back}</button><button type="button" id="wbpf" aria-label="Next project">${IC.fwd}</button><span aria-hidden="true">${IC.share.replace('width="18" height="18"', 'width="22" height="22"')}</span><span aria-hidden="true">${IC.book}</span><button type="button" id="wbpt" aria-expanded="false" aria-controls="wbpo" aria-label="Show all projects">${IC.tabs.replace('width="18" height="18"', 'width="22" height="22"')}</button></div>
 <div class="wb-hb"><i></i></div>
 <div class="wb-ovl" id="wbpo" role="region" aria-label="All projects" inert><div class="wb-og">${cards(true)}</div><div class="wb-pb"><span class="pl" aria-hidden="true">${IC.plus.replace('width="18" height="18"', 'width="22" height="22"')}</span><span>${PL.length} Tabs</span><button type="button">Done</button></div><div class="wb-hb o"><i></i></div></div>
 </div></div><p class="wb-hint">Swipe the page sideways to glide between sites. Tap the tabs button for all ${PL.length}.</p></div></div>`;
@@ -125,6 +125,7 @@ $("#stack").innerHTML = `<div class="wb">
   };
   /* Mac: tabs along the top */
   const tabs = $$(".wb-tab"), panels = $$(".wb-vw > div"), tb = $(".wb-tb"), u = $("#wbu");
+  const mb = $("#wbmb"), mf = $("#wbmf");
   let cur = 0;
   const pick = (n, focus) => {
     cur = n;
@@ -133,17 +134,23 @@ $("#stack").innerHTML = `<div class="wb">
     const p = PL[n]; u.href = p.u; $(".wb-uh", u).textContent = host(p.u); $(".sr-only", u).textContent = `Visit ${p.n}, opens in a new tab`;
     const t = tabs[n];
     if (t.offsetLeft < tb.scrollLeft || t.offsetLeft + t.offsetWidth > tb.scrollLeft + tb.clientWidth) tb.scrollTo({ left: t.offsetLeft - (tb.clientWidth - t.offsetWidth) / 2, behavior });
+    mb.disabled = n === 0; mf.disabled = n === PL.length - 1;
     if (focus) t.focus();
   };
   tabs.forEach((b, i) => {
     b.addEventListener("click", () => pick(i));
     b.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick((i + k + tabs.length) % tabs.length, true); } else if (e.key === "Home") { e.preventDefault(); pick(0, true); } else if (e.key === "End") { e.preventDefault(); pick(tabs.length - 1, true); } });
   });
+  mb.addEventListener("click", () => pick(cur - 1)); mf.addEventListener("click", () => pick(cur + 1));
+  pick(0);
   overview($("#wbt"), $("#wbo"), n => pick(n), () => cur);
   /* iPhone: pages glide sideways and snap */
   const trk = $("#wbtrk"), slide = () => Math.max(0, Math.min(PL.length - 1, Math.round(trk.scrollLeft / (trk.clientWidth || 1))));
   const go = n => trk.scrollTo({ left: n * trk.clientWidth, behavior });
-  $$(".wb-pn", trk).forEach(b => b.addEventListener("click", () => go((slide() + +b.dataset.d + PL.length) % PL.length)));
+  const pb = $("#wbpb"), pf = $("#wbpf");
+  const sync = () => { const n = slide(); pb.disabled = n === 0; pf.disabled = n === PL.length - 1; };
+  pb.addEventListener("click", () => go(slide() - 1)); pf.addEventListener("click", () => go(slide() + 1));
+  trk.addEventListener("scroll", sync, { passive: true }); sync();
   overview($("#wbpt"), $("#wbpo"), go, slide);
   const po = $("#wbpo");
   new MutationObserver(() => { trk.inert = po.classList.contains("open"); }).observe(po, { attributes: true, attributeFilter: ["class"] });
