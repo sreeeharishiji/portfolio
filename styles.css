@@ -854,3 +854,27 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 
 /* small screens: the device edge already provides the curve, so no extra footer curve or dark corner wedges */
 @media (max-width:900px){.fwrap{background:var(--paper)}.foot{border-radius:0}}
+
+/* work: caption under the device (name, role, what it is, plain link) */
+.wb-cap{margin:30px auto 0;padding-top:20px;border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) minmax(0,1fr);gap:12px 36px;align-items:start;color:var(--ink)}
+.wb-cm h3{font:800 clamp(24px,2.3vw,32px)/1.05 Bric,sans-serif;font-stretch:75%;letter-spacing:-.01em;margin:0}
+.wb-cr{margin:8px 0 0;font-size:15px;line-height:1.35;color:#2b2f55;font-weight:600}
+.wb-cd{margin:0;font-size:17px;line-height:1.5;max-width:58ch}
+.wb-cl{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.wb-cl ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.wb-cl li{padding:6px 12px;border-radius:99px;background:var(--mist);font-size:14px;font-weight:600;line-height:1.2}
+.wb-cl a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.wb-cl a svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.wb-cl a:hover svg,.wb-cl a:focus-visible svg{transform:translate(2px,-2px)}
+@media (max-width:1000px){.wb-cap{grid-template-columns:1fr 1fr}.wb-cl{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}}
+@media (max-width:700px){.wb-cap{grid-template-columns:1fr;max-width:440px;margin-top:22px;padding-top:16px;gap:8px}.wb-cd{font-size:16px}.wb-cl{grid-column:auto;flex-direction:column;align-items:flex-start;gap:6px}}
+.wb-tab{font-size:12px}
+.dock{outline:1px solid rgba(241,242,249,.16);outline-offset:-1px}
+
+/* print: show everything, drop the floating chrome and the entry animations */
+@media print{
+  .rv,.rvh,.rvp,.rvw,.rvp img,.rvw .art,.rvw .txt>*{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important;translate:none!important;scale:none!important}
+  .dock,.topnav,.hzbar,.ribbon,.wb-hint{display:none!important}
+  .hero{height:auto;min-height:0;box-shadow:none}
+  *{animation:none!important}
+}

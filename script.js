@@ -95,7 +95,7 @@ $("#stack").innerHTML = `<div class="wb">
 <ul class="sr-only">${PL.map(p => `<li><a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.n)}</a>. ${esc(p.d)} My role: ${esc(p.part)}. ${esc(p.f)}.</li>`).join("")}</ul>
 <div class="wb-mac"><div class="wb-lid"><div class="wb-bz"><div class="wb-scr">
 <div class="wb-tl"><span class="wb-lt" aria-hidden="true"><s style="background:#ff5f57"></s><s style="background:#febc2e"></s><s style="background:#28c840"></s></span><span class="wb-nv"><button type="button" id="wbmb" aria-label="Previous project">${IC.back.replace('width="22" height="22"', 'width="18" height="18"')}</button><button type="button" id="wbmf" aria-label="Next project">${IC.fwd.replace('width="22" height="22"', 'width="18" height="18"')}</button></span>${pill(PL[0], "wbu")}<span class="wb-ic" aria-hidden="true">${IC.share}</span><span class="wb-ic" aria-hidden="true">${IC.plus}</span><button type="button" class="wb-ic" id="wbt" aria-expanded="false" aria-controls="wbo" aria-label="Show all projects">${IC.tabs}</button></div>
-<div class="wb-tb" role="tablist" aria-label="Projects">${PL.map((p, i) => `<button type="button" class="wb-tab" role="tab" id="wbtab${i}" aria-controls="wbp${i}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}><i aria-hidden="true"></i><span>${esc(p.n)}</span></button>`).join("")}</div>
+<div class="wb-tb" role="tablist" aria-label="Projects">${PL.map((p, i) => `<button type="button" class="wb-tab" role="tab" title="${esc(p.n)}" id="wbtab${i}" aria-controls="wbp${i}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}><i aria-hidden="true"></i><span>${esc(p.n)}</span></button>`).join("")}</div>
 <div class="wb-vw">${PL.map((p, i) => `<div role="tabpanel" id="wbp${i}" aria-labelledby="wbtab${i}"${i ? " hidden" : ""}><img src="${dsh(p)}" width="1280" height="800" alt="Homepage of ${esc(p.n)}" loading="lazy" decoding="async"></div>`).join("")}</div>
 <div class="wb-ovl" id="wbo" role="region" aria-label="All projects" inert><div class="wb-og">${cards(false)}</div><div class="wb-ob">${PL.length} tabs<button type="button">Done</button></div></div>
 </div></div></div></div>
@@ -105,9 +105,13 @@ $("#stack").innerHTML = `<div class="wb">
 <div class="wb-bar"><button type="button" id="wbpb" aria-label="Previous project">${IC.back}</button><button type="button" id="wbpf" aria-label="Next project">${IC.fwd}</button><span aria-hidden="true">${IC.share.replace('width="18" height="18"', 'width="22" height="22"')}</span><span aria-hidden="true">${IC.book}</span><button type="button" id="wbpt" aria-expanded="false" aria-controls="wbpo" aria-label="Show all projects">${IC.tabs.replace('width="18" height="18"', 'width="22" height="22"')}</button></div>
 <div class="wb-hb"><i></i></div>
 <div class="wb-ovl" id="wbpo" role="region" aria-label="All projects" inert><div class="wb-og">${cards(true)}</div><div class="wb-pb"><span class="pl" aria-hidden="true">${IC.plus.replace('width="18" height="18"', 'width="22" height="22"')}</span><span>${PL.length} Tabs</span><button type="button">Done</button></div><div class="wb-hb o"><i></i></div></div>
-</div></div><p class="wb-hint">Swipe the page sideways to glide between sites. Tap the tabs button for all ${PL.length}.</p></div></div>`;
+</div></div><p class="wb-hint">Swipe the page sideways to glide between sites. Tap the tabs button for all ${PL.length}.</p></div><div class="wb-cap" id="wbcap" aria-live="polite"></div></div>`;
 (() => {
   const behavior = RM ? "auto" : "smooth";
+  /* caption under the device: which project, what it is, what I did, and a plain link */
+  const capEl = $("#wbcap");
+  const setCap = n => { const p = PL[n]; capEl.innerHTML = `<div class="wb-cm"><h3>${esc(p.n)}</h3><p class="wb-cr">${esc(p.part)} <span aria-hidden="true">·</span> ${esc(p.w)}</p></div><p class="wb-cd">${esc(p.d)}</p><div class="wb-cl"><ul>${p.f.split(", ").map(x => `<li>${esc(x)}</li>`).join("")}</ul><a href="${esc(p.u)}" target="_blank" rel="noopener noreferrer">Visit site${IC.go}<span class="sr-only"> (opens in a new tab)</span></a></div>`; };
+  setCap(0);
   /* overview grid: shared by both devices */
   const overview = (btn, ovl, onPick, current) => {
     const done = $("button", $(".wb-ob, .wb-pb", ovl));
@@ -134,6 +138,7 @@ $("#stack").innerHTML = `<div class="wb">
     const p = PL[n]; u.href = p.u; $(".wb-uh", u).textContent = host(p.u); $(".sr-only", u).textContent = `Visit ${p.n}, opens in a new tab`;
     const t = tabs[n];
     if (t.offsetLeft < tb.scrollLeft || t.offsetLeft + t.offsetWidth > tb.scrollLeft + tb.clientWidth) tb.scrollTo({ left: t.offsetLeft - (tb.clientWidth - t.offsetWidth) / 2, behavior });
+    setCap(n);
     mb.disabled = n === 0; mf.disabled = n === PL.length - 1;
     if (focus) t.focus();
   };
@@ -148,7 +153,8 @@ $("#stack").innerHTML = `<div class="wb">
   const trk = $("#wbtrk"), slide = () => Math.max(0, Math.min(PL.length - 1, Math.round(trk.scrollLeft / (trk.clientWidth || 1))));
   const go = n => trk.scrollTo({ left: n * trk.clientWidth, behavior });
   const pb = $("#wbpb"), pf = $("#wbpf");
-  const sync = () => { const n = slide(); pb.disabled = n === 0; pf.disabled = n === PL.length - 1; };
+  let shown = 0;
+  const sync = () => { const n = slide(); if (n !== shown) { shown = n; setCap(n); } pb.disabled = n === 0; pf.disabled = n === PL.length - 1; };
   pb.addEventListener("click", () => go(slide() - 1)); pf.addEventListener("click", () => go(slide() + 1));
   trk.addEventListener("scroll", sync, { passive: true }); sync();
   overview($("#wbpt"), $("#wbpo"), go, slide);
