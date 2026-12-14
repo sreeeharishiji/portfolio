@@ -651,6 +651,7 @@ button.wb-ic:hover,button.wb-ic:focus-visible,button.wb-ic[aria-expanded=true]{b
 .wb-vw{position:relative;aspect-ratio:16/10;background:var(--deep);overflow:hidden}
 .wb-vw>div{position:absolute;inset:0}.wb-vw>div[hidden]{display:none}
 .wb-vw img,.wb-pv img,.wb-oc img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.wb-pv.wb-fit,.wb-sl .wb-pv.wb-fit{background:#fff}.wb-fit img{object-fit:contain}
 .wb-ovl{position:absolute;left:0;right:0;top:46px;bottom:0;z-index:6;background:#dfe3f4;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .2s,transform .2s,visibility 0s .2s}
 .wb-ovl.open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
 .wb-og{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,14px) clamp(10px,1.4vw,18px);padding:clamp(10px,1.6vw,20px) clamp(14px,2.2vw,28px);align-content:start}
