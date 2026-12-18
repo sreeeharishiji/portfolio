@@ -908,8 +908,10 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 #nm{--st:.022em}#sn{--st:.017em}
 .xl.xb{position:absolute;left:0;top:0;width:100%;text-align:center}
 
-/* hero: first name aligned left, surname aligned right */
+/* hero: first name aligned left, surname aligned right (large screens only; small screens stay centred) */
+@media (min-width:1101px),(min-width:701px) and (orientation:landscape){
 .name{text-align:left;padding-left:var(--hl)}
 .sur{text-align:right;padding-right:max(14px,calc(var(--hr) - 40px))}
 .name .xl.xb{text-align:left}
 .sur .xl.xb{text-align:right;width:calc(100% - max(14px,calc(var(--hr) - 40px)))}
+}
