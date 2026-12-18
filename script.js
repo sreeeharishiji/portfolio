@@ -556,7 +556,7 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
       const f = Math.min(innerWidth * .16, innerHeight * .29);
       sn.style.fontSize = f + "px";
       sn.style.top = (innerHeight * .494 - hero.offsetTop - hero.clientTop) + "px";
-      sn.style.left = (innerWidth * .94 - f * 1.5 - hero.offsetLeft - hero.clientLeft + 7) + "px";
+      sn.style.left = (innerWidth * .94 - f * 1.5 - hero.offsetLeft - hero.clientLeft - 9) + "px";
       sn.style.width = (f * 1.5) + "px";
     } else {
       sn.style.fontSize = fs + "px";
