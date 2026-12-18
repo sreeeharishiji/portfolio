@@ -550,9 +550,19 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
   const sn = $("#sn"), nm = $("#nm"); if (!sn || !nm) return;
   const place = () => {
     const nameEl = $(".name"), fs = parseFloat(getComputedStyle(nameEl).fontSize);
-    const k = 1;
-    sn.style.fontSize = (fs * k) + "px";
-    sn.style.top = (nameEl.offsetTop + nm.offsetTop + nm.offsetHeight + hero.clientTop - fs * .06) + "px";
+    const big = matchMedia("(min-width:1101px),(min-width:701px) and (orientation:landscape)").matches;
+    if (big) {
+      /* large screens: surname sized and placed from the viewport, as in the approved Extrude concept */
+      const f = Math.min(innerWidth * .16, innerHeight * .29);
+      sn.style.fontSize = f + "px";
+      sn.style.top = (innerHeight * .494 - hero.offsetTop - hero.clientTop) + "px";
+      sn.style.left = (innerWidth * .94 - f * 1.5 - hero.offsetLeft - hero.clientLeft + 7) + "px";
+      sn.style.width = (f * 1.5) + "px";
+    } else {
+      sn.style.fontSize = fs + "px";
+      sn.style.top = (nameEl.offsetTop + nm.offsetTop + nm.offsetHeight + hero.clientTop - fs * .06) + "px";
+      sn.style.left = ""; sn.style.width = "";
+    }
   };
   place(); addEventListener("resize", place); addEventListener("load", place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
