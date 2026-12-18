@@ -379,7 +379,7 @@ body.menu-open{overflow:hidden}
 .menu-f{margin-top:18px;text-align:center;font-size:15px}.menu-f a{justify-content:center}
 @media (prefers-reduced-motion:reduce){.menu-in{transition:none}}
 @media (min-width:700px){.menu nav{grid-template-columns:repeat(6,1fr)}}
-@media (min-width:1101px),(min-width:701px) and (orientation:landscape){.badge{top:54%;transform:translateY(-50%)}}
+@media (min-width:1101px),(min-width:701px) and (orientation:landscape){.badge{top:auto;bottom:12px;right:max(14px,calc(var(--hr) - 26px));transform:none;width:clamp(104px,9vw,140px)}}
 /* scroll motion (classes are added by script.js, so no-JS and reduced-motion see static content) */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -907,3 +907,9 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 .xl{display:inline-block;transform:translateZ(calc(var(--k)*var(--st)*-1))}
 #nm{--st:.022em}#sn{--st:.017em}
 .xl.xb{position:absolute;left:0;top:0;width:100%;text-align:center}
+
+/* hero: first name aligned left, surname aligned right */
+.name{text-align:left;padding-left:var(--hl)}
+.sur{text-align:right;padding-right:max(14px,calc(var(--hr) - 40px))}
+.name .xl.xb{text-align:left}
+.sur .xl.xb{text-align:right;width:calc(100% - max(14px,calc(var(--hr) - 40px)))}
