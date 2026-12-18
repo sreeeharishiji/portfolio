@@ -560,7 +560,7 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
       const PR = cx + (me.offsetWidth / 2) * sm, PT = cy + (me.offsetTop - cy) * sm;
       const under = nameEl.offsetTop + nm.offsetTop + nm.offsetHeight + hero.clientTop + fs * .03; /* never tucked into the name */
       const tp0 = Math.max(PT + .4816 * PH, under);
-        const lp = PR - .07 * PW + Math.max(0, tp0 - (PT + .4816 * PH)) * 1.1; /* same spot against the shoulder; lower down the shoulder slopes out, so follow it */
+        const lp = PR - .115 * PW + Math.max(0, tp0 - (PT + .4816 * PH)) * .6; /* same spot against the shoulder; lower down the shoulder slopes out, so follow it */
         const fp = Math.min(.2822 * PW, (hero.clientWidth - 24 - lp) / 1.45); /* narrow windows shrink the word, never shift it onto the shirt */
         const tp = tp0 + (.2822 * PW - fp) * .25;
         sn.style.fontSize = (fp / sz) + "px";
