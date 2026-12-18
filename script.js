@@ -555,7 +555,9 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
       /* large screens: surname sized and placed from the viewport, as in the approved Extrude concept */
       const f = Math.min(innerWidth * .16, innerHeight * .29);
       sn.style.fontSize = f + "px";
-      sn.style.top = (innerHeight * .494 - hero.offsetTop - hero.clientTop) + "px";
+      const wanted = innerHeight * .494 - hero.offsetTop - hero.clientTop;
+      const under = nameEl.offsetTop + nm.offsetTop + nm.offsetHeight + hero.clientTop + fs * .03; /* never tucked into the name */
+      sn.style.top = Math.max(wanted, under) + "px";
       sn.style.left = (innerWidth * .94 - f * 1.5 - hero.offsetLeft - hero.clientLeft - 9) + "px";
       sn.style.width = (f * 1.5) + "px";
     } else {
