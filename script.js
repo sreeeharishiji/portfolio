@@ -552,14 +552,21 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
     const nameEl = $(".name"), fs = parseFloat(getComputedStyle(nameEl).fontSize);
     const big = matchMedia("(min-width:1101px),(min-width:701px) and (orientation:landscape)").matches;
     if (big) {
-      /* large screens: surname sized and placed from the viewport, as in the approved Extrude concept */
-      const f = Math.min(innerWidth * .16, innerHeight * .29);
-      sn.style.fontSize = f + "px";
-      const wanted = innerHeight * .494 - hero.offsetTop - hero.clientTop;
+      /* large screens: the surname is anchored to the portrait, so it lands on the shoulder the same way at every window size
+         (measured on the approved Extrude concept). It sits just behind the portrait (z 60 vs 70), so the shoulder clips its left edge. */
+      const me = $(".me"), Z = 110, P = 1500;
+      const cx = hero.clientWidth / 2, cy = hero.clientHeight / 2, sm = P / (P - 70), sz = P / (P - Z);
+      const PW = me.offsetWidth * sm, PH = me.offsetHeight * sm;
+      const PR = cx + (me.offsetWidth / 2) * sm, PT = cy + (me.offsetTop - cy) * sm;
       const under = nameEl.offsetTop + nm.offsetTop + nm.offsetHeight + hero.clientTop + fs * .03; /* never tucked into the name */
-      sn.style.top = Math.max(wanted, under) + "px";
-      sn.style.left = (innerWidth * .94 - f * 1.5 - hero.offsetLeft - hero.clientLeft - 9) + "px";
-      sn.style.width = (f * 1.5) + "px";
+      const tp0 = Math.max(PT + .4816 * PH, under);
+        const lp = PR - .07 * PW + Math.max(0, tp0 - (PT + .4816 * PH)) * 1.1; /* same spot against the shoulder; lower down the shoulder slopes out, so follow it */
+        const fp = Math.min(.2822 * PW, (hero.clientWidth - 24 - lp) / 1.45); /* narrow windows shrink the word, never shift it onto the shirt */
+        const tp = tp0 + (.2822 * PW - fp) * .25;
+        sn.style.fontSize = (fp / sz) + "px";
+      sn.style.top = (cy + (tp - cy) / sz) + "px";
+      sn.style.left = (cx + (lp - cx) / sz) + "px";
+      sn.style.width = (fp / sz * 1.5) + "px";
     } else {
       sn.style.fontSize = fs + "px";
       sn.style.top = (nameEl.offsetTop + nm.offsetTop + nm.offsetHeight + hero.clientTop - fs * .06) + "px";
