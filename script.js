@@ -167,17 +167,31 @@ $("#track").innerHTML = [...SKILLS, ...SKILLS].map(s => `<span>${esc(s)}</span>`
 $("#yr").textContent = new Date().getFullYear();
 
 /* hero name: letters rise one by one */
-$("#nm").innerHTML = '<span class="clipw">' + [..."sreehari"].map((c, i) => `<span class="l" style="--d:${i}">${c}</span>` + (i === 3 ? '<br class="mbr">' : "")).join("") + '</span>';
-$("#sn").innerHTML = '<span class="clipw">' + [..."shiji"].map((c, i) => `<span class="l" style="--d:${i + 8}">${c}</span>`).join("") + '</span>';
+/* extruded type: the word is stacked as layers that step back in depth and darken towards the back */
+const mixc = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+function extrude(host, word, d0, front, back, n, br) {
+  const inner = '<span class="clipw">' + [...word].map((c, i) => `<span class="l" style="--d:${i + d0}">${c}</span>` + (br && i === 3 ? '<br class="mbr">' : "")).join("") + '</span>';
+  let h = "";
+  for (let k = n; k >= 0; k--) h += `<span class="xl${k ? " xb" : ""}" style="--k:${k};color:rgb(${mixc(front, back, k / n).join(",")})">${inner}</span>`;
+  host.innerHTML = h;
+}
+extrude($("#nm"), "sreehari", 0, [241, 242, 249], [23, 31, 184], 16, true);
+extrude($("#sn"), "shiji", 8, [214, 251, 75], [12, 14, 31], 14, false);
 const hero = $(".hero");
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => requestAnimationFrame(() => hero.classList.add("go")), 0));
 if (RM) { $$(".name .l").forEach(l => { l.style.opacity = 1; l.style.transform = "none"; }); $(".me").style.opacity = 1; }
 
-/* depth: name and portrait drift opposite ways with the pointer */
+/* revolve: the name, surname and portrait turn in 3D with the pointer */
 if (!RM && matchMedia("(hover:hover) and (min-width:901px)").matches) {
-  const nm = $(".name"), me = $(".me"), sn = $("#sn");
-  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5; nm.style.setProperty("--px", (x * -26) + "px"); sn.style.setProperty("--px", (x * -26) + "px"); me.style.setProperty("--mx", (x * 18) + "px"); });
-  hero.addEventListener("pointerleave", () => { nm.style.setProperty("--px", "0px"); sn.style.setProperty("--px", "0px"); me.style.setProperty("--mx", "0px"); });
+  const world = $("#world"); let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+  const step = () => {
+    x += (tx - x) * .08; y += (ty - y) * .08;
+    world.style.setProperty("--rx", x.toFixed(3)); world.style.setProperty("--ry", y.toFixed(3));
+    raf = (Math.abs(tx - x) > .002 || Math.abs(ty - y) > .002) ? requestAnimationFrame(step) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * 2; ty = ((e.clientY - r.top) / r.height - .5) * 2; kick(); });
+  hero.addEventListener("pointerleave", () => { tx = ty = 0; kick(); });
 }
 
 /* statement words light up as you scroll */
@@ -535,12 +549,10 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
 (() => {
   const sn = $("#sn"), nm = $("#nm"); if (!sn || !nm) return;
   const place = () => {
-    const h = hero.getBoundingClientRect(), n = nm.getBoundingClientRect(), fs = parseFloat(getComputedStyle($(".name")).fontSize);
+    const nameEl = $(".name"), fs = parseFloat(getComputedStyle(nameEl).fontSize);
     const k = innerWidth < 701 ? 1 : 1.3;
     sn.style.fontSize = (fs * k) + "px";
-    /* the scroll parallax shifts .name with the individual `translate` property: measure without it, or a resize/late font load while scrolled misplaces the surname */
-    const tr = getComputedStyle($(".name")).translate, ty = tr && tr !== "none" ? (parseFloat(tr.split(" ")[1]) || 0) : 0;
-    sn.style.top = (n.bottom - h.top - ty - fs * .06) + "px";
+    sn.style.top = (nameEl.offsetTop + nm.offsetTop + nm.offsetHeight + hero.clientTop - fs * .06) + "px";
   };
   place(); addEventListener("resize", place); addEventListener("load", place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);

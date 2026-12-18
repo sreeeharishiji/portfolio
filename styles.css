@@ -34,7 +34,7 @@ img{display:block;max-width:100%}
 .mbr{display:none}
 .name .l{display:inline-block;transform:translateY(105%);opacity:0}
 .name .clipw{display:inline-block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em;vertical-align:top}
-.me{position:absolute;z-index:2;left:50%;bottom:0;height:clamp(420px,min(96%,80vw),1100px);width:auto;aspect-ratio:1;transform:translateX(-50%) translate3d(var(--mx,0),0,0);opacity:0;filter:drop-shadow(0 30px 60px rgba(8,10,80,.45));transition:transform .6s var(--ease)}
+.me{position:absolute;z-index:2;left:50%;bottom:0;height:clamp(420px,min(96%,80vw),1100px);width:auto;aspect-ratio:1;transform:translateX(-50%) translate3d(var(--mx,0),0,70px);opacity:0;filter:drop-shadow(0 30px 60px rgba(8,10,80,.45));transition:transform .6s var(--ease)}
 .intro{position:absolute;z-index:4;left:var(--hl);bottom:clamp(28px,5vh,56px);width:min(380px,32vw)}
 .role{font:600 clamp(20px,1.7vw,26px)/1.1 Bric,sans-serif;font-stretch:85%;color:var(--lime);margin-bottom:12px}
 .pitch{margin-bottom:24px;color:color-mix(in srgb,var(--paper) 90%,transparent)}
@@ -898,3 +898,12 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 }
 @media (max-width:700px){.wb-cl{grid-column:auto;flex-direction:row;align-items:center;gap:12px}}
 @media (min-width:701px) and (max-width:1180px){.wb-cap{grid-template-columns:1fr 1fr}.wb-cl{grid-column:1/-1}}
+
+/* hero: the name and surname are extruded 3D type and the whole scene revolves with the pointer */
+.world{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;transform:perspective(1500px) rotateY(calc(var(--rx,0)*12deg)) rotateX(calc(var(--ry,0)*-6deg));pointer-events:none}
+.name,.sur,#nm,#sn{transform-style:preserve-3d}
+#nm,#sn{position:relative}
+#sn{position:absolute}
+.xl{display:inline-block;transform:translateZ(calc(var(--k)*var(--st)*-1))}
+#nm{--st:.022em}#sn{--st:.017em}
+.xl.xb{position:absolute;left:0;top:0;width:100%;text-align:center}
