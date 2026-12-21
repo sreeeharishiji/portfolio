@@ -550,7 +550,7 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
   const sn = $("#sn"), nm = $("#nm"); if (!sn || !nm) return;
   const place = () => {
     const nameEl = $(".name"), fs = parseFloat(getComputedStyle(nameEl).fontSize);
-    const big = matchMedia("(min-width:1101px),(min-width:701px) and (orientation:landscape)").matches;
+    const big = matchMedia("(min-width:701px)").matches;
     if (big) {
       /* large screens: the surname is anchored to the portrait, so it lands on the shoulder the same way at every window size
          (measured on the approved Extrude concept). It sits just behind the portrait (z 60 vs 70), so the shoulder clips its left edge. */
@@ -559,10 +559,16 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
       const PW = me.offsetWidth * sm, PH = me.offsetHeight * sm;
       const PR = cx + (me.offsetWidth / 2) * sm, PT = cy + (me.offsetTop - cy) * sm;
       const under = nameEl.offsetTop + nm.offsetTop + nm.offsetHeight + hero.clientTop + fs * .03; /* never tucked into the name */
-      const tp0 = Math.max(PT + .4816 * PH, under);
-        const lp = PR - .115 * PW + Math.max(0, tp0 - (PT + .4816 * PH)) * .6; /* same spot against the shoulder; lower down the shoulder slopes out, so follow it */
-        const fp = Math.min(.2822 * PW, (hero.clientWidth - 24 - lp) / 1.45); /* narrow windows shrink the word, never shift it onto the shirt */
-        const tp = tp0 + (.2822 * PW - fp) * .25;
+      let tp0 = Math.max(PT + .4816 * PH, under), lp = PR - .115 * PW + Math.max(0, tp0 - (PT + .4816 * PH)) * .6; /* same spot against the shoulder; lower down the shoulder slopes out, so follow it */
+      let fp = Math.min(.2822 * PW, (hero.clientWidth - 24 - lp) / 1.45); /* narrow windows shrink the word, never shift it onto the shirt */
+      let tp = tp0 + (.2822 * PW - fp) * .25;
+      if (matchMedia("(max-width:1100px) and (orientation:portrait)").matches) {
+        /* portrait tablets: the free pocket right of the shoulder, between the name and the badge; the word is as large as that pocket allows */
+        const W = hero.clientWidth, bd = $(".badge");
+        lp = .655 * W; const rp = W - 22;
+        tp = under + fs * .02; const bm = (bd ? bd.offsetTop : hero.clientHeight) - 8;
+        fp = Math.max(40, Math.min((rp - lp) / 1.5, (bm - tp) / .92)); tp0 = tp;
+      }
         sn.style.fontSize = (fp / sz) + "px";
       sn.style.top = (cy + (tp - cy) / sz) + "px";
       sn.style.left = (cx + (lp - cx) / sz) + "px";
