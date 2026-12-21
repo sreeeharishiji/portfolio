@@ -920,3 +920,37 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 .name{top:calc(max(86px,11svh) - 14px);font-size:min(28vw,50svh);padding-right:16px}
 .world{transform:perspective(1500px) rotateY(calc(var(--rx,0)*13deg)) rotateX(calc(var(--ry,0)*-7deg))}
 }
+
+/* hero, phones and portrait tablets: bento (framed card with the name, tiles below). Landscape tablets and desktop keep the wide hero. */
+@media (max-width:700px),(min-width:701px) and (max-width:1100px) and (orientation:portrait){
+.hero{--ol:rgba(241,242,249,.28);height:auto;min-height:100svh;padding:70px 12px 14px;display:grid;grid-template-columns:minmax(0,1fr) 118px;grid-template-rows:minmax(92vw,1fr) auto auto auto;gap:10px;background:var(--ink);overflow:hidden}
+.hero:after{display:none}
+.hero .bar{padding:12px 16px}
+.hero .logo{min-height:44px;display:inline-flex;align-items:center}
+.hero .world{position:relative;inset:auto;grid-column:1/-1;border:3px solid var(--ink);box-shadow:0 0 0 1.5px rgba(241,242,249,.55);border-radius:26px;margin:3px;overflow:hidden;container-type:size;transform:none;background:radial-gradient(70% 55% at 50% 42%,rgba(58,70,255,.95),rgba(42,53,245,.35) 60%,transparent),var(--ink)}
+.hero .name{top:14px;font-size:29vw;padding:0;translate:none;transform:none;letter-spacing:-.045em}
+.hero #nm .xl{transform:translate(calc(var(--k)*.0025em),calc(var(--k)*.0048em))}
+.hero .world{--pt:11cqh;--mw:max(min(118cqw,140cqh),93cqh)}
+.hero .me{width:var(--mw);height:var(--mw);max-width:none;top:var(--pt);bottom:auto;translate:none}
+.hero .sur{left:50%!important;right:auto;top:calc(14px + 29vw*.8 + 4.5vw)!important;bottom:auto;width:auto!important;font-size:58.2vw!important;rotate:none;translate:-50% 0;transform:none;z-index:1;text-align:left}
+.hero #sn .xl{transform:translate(calc(var(--k)*.0016em),calc(var(--k)*.0042em))}
+.hero #sn .xl.xb{text-align:left}
+.hero .intro{display:contents}
+.hero .role,.hero .pitch{grid-column:1/-1;margin:0;max-width:none;text-align:left;text-shadow:none;border:1px solid var(--ol)}
+.hero .role{font-size:clamp(18px,5.2vw,21px);padding:16px 16px 0;border-bottom:0;border-radius:22px 22px 0 0}
+.hero .pitch{font-size:15px;line-height:1.45;padding:6px 16px 16px;margin-top:-10px;border-top:0;border-radius:0 0 22px 22px;color:var(--paper)}
+.hero .cta{grid-column:1;flex-direction:column;justify-content:center;gap:12px;padding:10px 8px;border:1px solid var(--ol);border-radius:22px}
+.hero .cta .btn{min-height:52px;font-size:14px;padding:6px 6px 6px 14px;gap:8px}
+.hero .cta .btn i{width:38px;height:38px}
+.hero .cta .plain{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+.hero .badge{position:relative;grid-column:2;right:auto;top:auto;bottom:auto;width:auto;aspect-ratio:auto;min-height:116px;border-radius:22px;border:1px solid var(--ol);background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;translate:none;rotate:none}
+.hero .badge svg{inset:auto;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px}
+.hero .badge b{font-size:30px}
+}
+
+/* portrait tablets: the card is wider than on a phone, so the portrait is a little smaller to keep "shiji" readable beside the head */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+.hero .world{--mw:max(min(95cqw,140cqh),91cqh)}
+.hero .role{font-size:24px}
+.hero .pitch{font-size:17px}
+}
