@@ -921,7 +921,7 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 .hero .sur{left:50%!important;right:auto;top:calc(var(--u)*148)!important;bottom:auto;width:auto!important;font-size:calc(var(--u)*104)!important;rotate:none;translate:-50% 0;transform:none;z-index:1;text-align:left}
 .hero #sn .xl{transform:translate(calc(var(--k)*.0016em),calc(var(--k)*.0042em))}
 .hero #sn .xl.xb{text-align:left}
-.hero .me{width:calc(var(--u)*520);height:calc(var(--u)*520);max-width:none;top:calc(var(--u)*248);bottom:auto;left:50%;translate:none}
+.hero .me{width:calc(var(--u)*520);height:calc(var(--u)*520);max-width:none;top:calc(var(--u)*248);bottom:auto;left:calc(50% + var(--u)*18);translate:none}
 .hero .intro{display:block;position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);bottom:calc(var(--u)*22);width:auto;text-align:left;translate:none;z-index:4}
 .hero .sc{display:block;margin:0;padding:0;background:none;border-radius:0}
 .hero .role{font-size:calc(var(--u)*25);line-height:1.1;margin:0;text-align:left}
