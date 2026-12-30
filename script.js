@@ -178,7 +178,7 @@ function extrude(host, word, d0, front, back, n, br) {
 extrude($("#nm"), "sreehari", 0, [241, 242, 249], [23, 31, 184], 16, true);
 extrude($("#sn"), "shiji", 8, [214, 251, 75], [12, 14, 31], 14, false);
 const hero = $(".hero");
-(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => requestAnimationFrame(() => hero.classList.add("go")), 0));
+/* the entrance itself is started by the "canvas build" block below */
 if (RM) { $$(".name .l").forEach(l => { l.style.opacity = 1; l.style.transform = "none"; }); $(".me").style.opacity = 1; }
 
 /* revolve: the name, surname and portrait turn in 3D with the pointer */
@@ -400,117 +400,222 @@ $$(".q").forEach(q => q.addEventListener("click", () => {
   matchMedia("(min-width:1241px)").addEventListener("change", e => { if (e.matches && menu.classList.contains("open")) close(false); });
 })();
 
-/* scroll motion: reveals and the work stack */
+/* ===== Canvas build: the site opens as a blank sheet and is designed in front of you =====
+   1. Opening: white sheet, message, then one cursor drags out the hero frame, pours the colour and places each layer.
+   2. Sections: a frame is drawn around each section as it arrives, and its parts are sketched, then filled in.
+   Everything is decoration over real content: it is skipped on any input, off for reduced motion, and never blocks reading. */
 (() => {
-  if (RM || !("IntersectionObserver" in window)) return;
-  /* every reveal replays: it resets once fully off-screen (on the side it left by) and plays again on the way back */
-  const tg = new Map();
-  const hide = el => {
-    if (!el.classList.contains("in")) return;
-    const p = el.parentElement.getBoundingClientRect(), r = el.getBoundingClientRect();
-    el.style.transition = "none"; el.classList.remove("in"); el.classList.toggle("ft", (r.height ? r.bottom : p.bottom) < 0);
-    void el.offsetWidth; el.style.transition = "";
+  const root = document.documentElement, sheet = $("#sheet");
+  const open = () => root.classList.add("open");
+  if (RM || !("IntersectionObserver" in window) || !document.body.animate) { open(); hero.classList.add("go"); return; }
+
+  const OUT = "cubic-bezier(.2,.8,.2,1)", SEL = "#2a35f5", LIME = "#d6fb4b";
+  const phone = () => innerWidth < 701;
+  const mk = (cls, parent, html = "") => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; parent.appendChild(e); return e; };
+  const layer = mk("cv-layer", document.body); layer.setAttribute("aria-hidden", "true");
+  const box = el => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; };
+  /* boxes hug the words, not the full-width block they sit in */
+  const snug = (el, k) => {
+    if (k !== "type" && k !== "text") return box(el.matches(".qitem") ? $(".q", el) : el);
+    const g = document.createRange(); g.selectNodeContents(el); const t = g.getBoundingClientRect();
+    return t.width ? { x: t.left + scrollX, y: t.top + scrollY, w: t.width, h: t.height } : box(el);
   };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) (tg.get(e.target) || []).forEach(k => k.classList.add("in")); }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
-  const xio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) (tg.get(e.target) || []).forEach(hide); }), { threshold: 0 });
-  const below = el => el.getBoundingClientRect().top > innerHeight * .9;
-  const watch = (t, el) => { tg.set(t, [...(tg.get(t) || []), el]); io.observe(t); xio.observe(t); };
-  const mark = (sel, cls, stagger) => $$(sel).forEach((el, i) => {
-    if (!el.getClientRects().length) return;
-    el.classList.add(cls); if (stagger) el.style.setProperty("--d", (i % 6) * .08 + "s");
-    if (!below(el)) el.classList.add("in");
-    watch(cls === "rvh" || cls === "rvp" ? el.parentElement : el, el);
-  });
-  mark("h2.big, h2.huge", "rvh");
-  mark(".head .sub, .say .statement, .services .sv-left .sub, .services .acc, .about .txt > *:not(h2), .kit .ptw, .contact .direct, .career .blocks, .faq .chat", "rv", true);
-  mark(".about .portrait", "rvp");
-  const mk = () => $$("#stack .proj").forEach(c => { if (c.dataset.mo) return; c.dataset.mo = 1; if (below(c)) { c.classList.add("rvw"); io.observe(c); } });
+  const play = (el, kf, o) => el.animate(kf, { easing: OUT, fill: "backwards", ...o });
 
-
-  let raf = 0;
-  const tick = () => {
-    raf = 0;
-    const cards = $$("#stack .proj");
-    cards.forEach((c, i) => {
-      const st = parseFloat(getComputedStyle(c).top) || 0;
-      const q = Math.max(0, Math.min(1, (c.getBoundingClientRect().top - st) / (innerHeight * .85)));
-      c.style.setProperty("--s", i % 2 ? 1 : -1);
-      c.style.setProperty("--q", Math.pow(q, 1.4).toFixed(3));
-      c.style.setProperty("--tx", innerWidth < 700 ? "14vw" : "26vw");
-      c.style.setProperty("--tr", innerWidth < 700 ? "4deg" : "7deg");
-      const n = cards[i + 1]; if (!n) { c.style.setProperty("--p", 0); return; }
-      const d = n.getBoundingClientRect().top - c.getBoundingClientRect().top;
-      const p = Math.max(0, Math.min(1, 1 - d / (c.offsetHeight * .95)));
-      c.style.setProperty("--p", p.toFixed(3));
-    });
+  /* a selection box: drawn from its top left corner, held while the layer lands, then let go */
+  const wire = (b, { delay = 0, hold = 420, color = SEL, img = false, pad = 5 } = {}) => {
+    const e = mk("cv-wire" + (img ? " img" : ""), layer);
+    e.style.cssText = `left:${b.x - pad}px;top:${b.y - pad}px;width:${b.w + pad * 2}px;height:${b.h + pad * 2}px;--c:${color}`;
+    play(e, [{ width: "0px", height: "0px", opacity: 0 }, { opacity: 1, offset: .2 }, { width: b.w + pad * 2 + "px", height: b.h + pad * 2 + "px", opacity: 1 }], { duration: 380, delay });
+    e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, delay: delay + 380 + hold, fill: "forwards" }).finished.then(() => e.remove(), () => e.remove());
+    return e;
   };
-  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); req();
-})();
+  /* an alignment guide, the line a design tool shows when two layers share an edge */
+  const guide = (x, y, len, vertical, delay = 0) => {
+    const e = mk("cv-guide", layer);
+    e.style.cssText = vertical ? `left:${x}px;top:${y}px;width:1.5px;height:${len}px;transform-origin:50% 0` : `left:${x}px;top:${y}px;width:${len}px;height:1.5px;transform-origin:0 50%`;
+    const s = vertical ? "scaleY" : "scaleX";
+    play(e, [{ transform: s + "(0)", opacity: 1 }, { transform: s + "(1)", opacity: 1, offset: .4 }, { transform: s + "(1)", opacity: 1, offset: .72 }, { transform: s + "(1)", opacity: 0 }], { duration: 900, delay, fill: "both" }).finished.then(() => e.remove(), () => e.remove());
+  };
 
-/* cinematic reveals: every card, tile, step and bubble enters on its own, in order.
-   Uses the independent translate/scale properties, so no element's own transform is touched,
-   and strips its classes once settled so hover transitions behave as before. */
-(() => {
-  if (RM || !("IntersectionObserver" in window)) return;
-  const below = el => el.getBoundingClientRect().top > innerHeight * .92;
-  const G = [
-    [".say .trio > div", "", .12],
-    [".services .acc .it", "", .08],
-    [".flow .leg", "alt", .1],
-    [".kit .plg span", "s", .06],
-    [".kit .pt", "s", .035],
-    [".career .lhd .note", "", 0],
-    [".career .bk", "alt", .12],
-    [".faq .qitem", "l", .07],
-    [".faq .chat > .a.done", "l", 0],
-    [".contact .sent", "", 0],
-    [".contact .send", "", 0],
-    [".contact .fine", "", 0],
-    [".foot .fbar > span:first-child", "l", 0],
-    [".foot .fup", "p", 0],
-    [".about .links li", "s", .1],
-    [".flow .stepper > *", "", .08],
-    [".flow .seg button", "s", .07],
-    [".flow .scard > *", "l", .1],
-    [".foot .fmeta > *", "", .1]
+  /* the one cursor: whoever is building this page */
+  const cur = mk("cv-cur", layer, '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 2.5 20 11l-7 2.2L9.6 20z" fill="#0c0e1f" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Sreehari</b>');
+  let cx = 0, cy = 0, moves = [], idle = 0;
+  const put = (x, y) => { cx = x; cy = y; cur.style.transform = `translate(${x}px,${y}px)`; };
+  const glide = (pts, each = 340, delay = 0) => {
+    moves.forEach(clearTimeout); clearTimeout(idle); moves = [];
+    if (!cur.classList.contains("on")) { put(pts[0][0] + 90, pts[0][1] + 110); void cur.offsetWidth; cur.classList.add("on"); }
+    cur.style.transition = `transform ${each}ms cubic-bezier(.45,.05,.2,1),opacity .25s`;
+    pts.forEach((p, i) => moves.push(setTimeout(() => put(p[0], p[1]), delay + i * (each + 40))));
+    idle = setTimeout(() => cur.classList.remove("on"), delay + pts.length * (each + 40) + 700);
+  };
+
+  /* ---------- sections ---------- */
+  const FRAMES = { say: "Approach", services: "Services", work: "Work", process: "Process", "kit-sec": "Toolkit", about: "About", career: "Career", faq: "FAQ", contact: "Contact" };
+  /* selector, how it lands: type (text box), text (paragraph), card (dropped in place), img (placeholder first), panel (drawn shape), dup (duplicated along) */
+  const PARTS = [
+    ["h2.big, h2.huge", "type"],
+    [".say .statement, .head .sub, .services .sv-left .sub, .career .lhd .note, .about .txt > p, .contact .sent, .contact .fine", "text"],
+    [".say .trio > div, .services .acc .it, .flow .leg, .flow .stepper > *, .career .bk, .faq .chat > .a.done, .faq .qitem, .contact .send, .contact .direct, .foot .fbar > span, .foot .fmeta > *", "card"],
+    [".work .wb-mac, .work .wb-ph, .about .portrait", "img"],
+    [".work .wb-cap", "text"],
+    [".kit .panel, .career .ledger, .contact .shell", "panel"],
+    [".kit .plg span, .kit .pt, .about .links li", "dup"]
   ];
-  const CL = ["cv", "cv-l", "cv-r", "cv-s", "cv-p", "ft", "in"];
-  const pending = new Set(), info = new WeakMap(), timers = new WeakMap();
-  /* settled elements drop their classes so hover transitions behave as before; leaving the screen arms them again */
-  const reveal = vis => vis.filter(el => pending.has(el)).sort((a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1).forEach((el, i) => {
-    pending.delete(el); clearTimeout(timers.get(el));
-    const d = Math.min(i * info.get(el).st, .42);
-    el.style.setProperty("--d", d + "s");
-    el.classList.add("in");
-    timers.set(el, setTimeout(() => { el.classList.remove(...CL); el.style.removeProperty("--d"); }, (d + 1.9) * 1000));
-  });
-  const hide = el => {
-    if (pending.has(el)) return;
-    clearTimeout(timers.get(el));
-    const up = el.getBoundingClientRect().bottom < 0;
-    el.style.transition = "none"; el.style.setProperty("--d", "0s");
-    el.classList.remove("in"); el.classList.add("cv", info.get(el).v); el.classList.toggle("ft", up);
-    void el.offsetWidth; el.style.transition = "";
-    pending.add(el);
-  };
-  const io = new IntersectionObserver(es => reveal(es.filter(e => e.isIntersecting).map(e => e.target)), { threshold: .15, rootMargin: "0px 0px -8% 0px" });
-  const xio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) hide(e.target); }), { threshold: 0 });
-  G.forEach(([sel, v, st]) => $$(sel).forEach((el, i) => {
-    if (el.matches(".trio > div") && getComputedStyle(el.parentElement).overflowX !== "visible") return;
+  const kind = new Map();
+  PARTS.forEach(([sel, k]) => $$(sel).forEach(el => {
     if (!el.getClientRects().length) return;
-    info.set(el, { v: v === "alt" ? (i % 2 ? "cv-r" : "cv-l") : v ? "cv-" + v : "cv", st: st || .08 });
-    if (below(el)) { el.classList.add("cv", info.get(el).v); pending.add(el); }
-    io.observe(el); xio.observe(el);
+    if (el.matches(".trio > div") && getComputedStyle(el.parentElement).overflowX !== "visible") el = el.parentElement;  /* swipe rail on phones: one part */
+    if (!kind.has(el)) { kind.set(el, k); el.classList.add("cv-wait"); }
   }));
-  /* the very end of the page can never reach the inset trigger line, so flush what is left in view there */
-  let fr = 0;
-  const flush = () => {
-    fr = 0;
-    if (!pending.size || innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
-    reveal([...pending].filter(el => el.parentElement.getBoundingClientRect().top < innerHeight));
+  const dark = el => { const p = el.closest(".panel, .ledger, .shell, .foot"); if (!p || p === el) return false; const m = getComputedStyle(p).backgroundColor.match(/[\d.]+/g) || [255, 255, 255]; if (m[3] !== undefined && +m[3] < .5) return false; return +m[0] * .3 + +m[1] * .59 + +m[2] * .11 < 130; };
+  const LAND = {
+    type: [{ clipPath: "inset(-12% 100% -12% -2%)" }, { clipPath: "inset(-12% -2% -12% -2%)" }],
+    text: [{ clipPath: "inset(0 0 100% 0)", opacity: .2 }, { clipPath: "inset(0 0 -4% 0)", opacity: 1 }],
+    card: [{ opacity: 0, translate: "22px 26px", scale: .965 }, { opacity: 1, offset: .45 }, { opacity: 1, translate: "0 0", scale: 1 }],
+    img: [{ opacity: 0, scale: .985 }, { opacity: 1, scale: 1 }],
+    panel: [{ clipPath: "inset(0 100% 100% 0 round 22px)" }, { clipPath: "inset(-14px -14px -14px -14px round 22px)" }]
   };
-  addEventListener("scroll", () => { if (!fr) fr = requestAnimationFrame(flush); }, { passive: true });
+  const TIME = { type: 620, text: 620, card: 560, img: 620, panel: 720, dup: 420 };
+  const show = el => { kind.delete(el); el.classList.remove("cv-wait"); io.unobserve(el); };
+  const order = (a, b) => (a.compareDocumentPosition(b) & 4) ? -1 : 1;
+
+  function build(els) {
+    const fresh = els.filter(el => kind.has(el)).sort(order);
+    if (!fresh.length) return;
+    const stops = []; let t = 0, prev = null, wires = 0, dups = [];
+    fresh.forEach(el => {
+      const k = kind.get(el), b = snug(el, k), y = b.y - scrollY;
+      show(el);
+      if (y + b.h < 0 || y > innerHeight * 1.5) return;                       /* already passed: just be there */
+      const color = dark(el) ? LIME : SEL;
+      if (k === "dup") {
+        const p = prev && prev.k === "dup" && prev.par === el.parentElement ? prev.b : b;
+        play(el, [{ opacity: 0, translate: `${p.x - b.x}px ${p.y - b.y}px` }, { opacity: 1, offset: .3 }, { opacity: 1, translate: "0 0" }], { duration: TIME.dup, delay: t + 120 });
+        dups.push(b); t = Math.min(t + 38, 900);
+      } else {
+        const land = k === "panel" ? 40 : 230;
+        if (wires++ < 9) wire(b, { delay: t, hold: k === "img" ? 420 : 260, color, img: k === "img", pad: k === "panel" ? 0 : 5 });
+        play(el, LAND[k], { duration: TIME[k], delay: t + land });
+        if (k === "type") { const c = mk("cv-caret", layer); c.style.cssText = `left:${b.x}px;top:${b.y}px;height:${b.h}px;--c:${color}`; play(c, [{ transform: "none", opacity: 1 }, { transform: `translateX(${b.w}px)`, opacity: 1, offset: .92 }, { transform: `translateX(${b.w}px)`, opacity: 0 }], { duration: TIME.type + 60, delay: t + land, fill: "both" }).finished.then(() => c.remove(), () => c.remove()); }
+        if (stops.length < 4) stops.push([Math.min(b.x + b.w, scrollX + innerWidth - 90), Math.min(b.y + b.h, scrollY + innerHeight - 60)]);
+        t = Math.min(t + (k === "panel" ? 260 : 95), 900);
+      }
+      prev = { k, b, par: el.parentElement };
+    });
+    if (dups.length > 2) {
+      const x = Math.min(...dups.map(b => b.x)), y = Math.min(...dups.map(b => b.y)), r = Math.max(...dups.map(b => b.x + b.w)), m = Math.max(...dups.map(b => b.y + b.h));
+      wire({ x, y, w: r - x, h: m - y }, { hold: t + 200, color: dark(fresh[fresh.length - 1]) ? LIME : SEL });
+      if (stops.length < 4) stops.push([Math.min(r, scrollX + innerWidth - 90), Math.min(m, scrollY + innerHeight - 60)]);
+    }
+    /* guide along whatever edge the parts really share */
+    const cards = fresh.filter(el => el.isConnected).map(box);
+    if (cards.length > 1 && !dups.length) {
+      const a = cards[cards.length - 2], z = cards[cards.length - 1];
+      if (Math.abs(a.y - z.y) < 2) guide(Math.min(a.x, z.x) - 30, a.y - 5, Math.abs(a.x - z.x) + z.w + 60, false, 260);
+      else if (Math.abs(a.x - z.x) < 2) guide(a.x - 5, a.y - 24, z.y + z.h - a.y + 48, true, 260);
+    }
+    if (stops.length) glide(stops, 280);
+  }
+  const io = new IntersectionObserver(es => build(es.filter(e => e.isIntersecting).map(e => e.target)), { rootMargin: "0px 0px -17% 0px" });
+
+  const drawFrame = sec => {
+    const b = box(sec), w = Math.round(b.w), h = Math.round(b.h), g = phone() ? 3 : 7;
+    const e = mk("cv-frame", layer, `<span><b>${FRAMES[sec.id]}</b> ${w} × ${h}</span>`);
+    e.style.cssText = `left:${b.x + g}px;top:${b.y + 2}px;width:${b.w - g * 2}px;height:${b.h - 4}px`;
+    play(e, [{ width: "0px", height: "0px" }, { width: b.w - g * 2 + "px", height: b.h - 4 + "px" }], { duration: 800 });
+    e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 1900, fill: "forwards" }).finished.then(() => e.remove(), () => e.remove());
+  };
+  const fio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    fio.unobserve(e.target); if (e.boundingClientRect.bottom > innerHeight * .3) drawFrame(e.target);
+  }), { rootMargin: "0px 0px -18% 0px" });
+
+  /* keyboard focus, printing and the very end of the page never wait for a trigger line */
+  document.addEventListener("focusin", e => { [...kind.keys()].filter(el => el.contains(e.target)).forEach(show); });
+  addEventListener("beforeprint", () => [...kind.keys()].forEach(show));
+  let fr = 0;
+  addEventListener("scroll", () => { if (!fr && kind.size) fr = requestAnimationFrame(() => { fr = 0; if (innerHeight + scrollY > root.scrollHeight - 6) build([...kind.keys()].filter(el => el.getBoundingClientRect().top < innerHeight)); }); }, { passive: true });
+
+  const startSections = () => { kind.forEach((k, el) => io.observe(el)); Object.keys(FRAMES).forEach(id => { const s = document.getElementById(id); if (s) fio.observe(s); }); };
+
+  /* ---------- opening ---------- */
+  const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  const back = (nav && nav.type === "back_forward") || /\/(privacy|terms)(\.html)?$/.test(document.referrer.split(/[?#]/)[0]) && document.referrer.startsWith(location.origin);
+  let over = false, wake = [], pour = null, frame = null;
+  const EV = ["wheel", "touchmove", "keydown", "pointerdown"];
+  const rest = ms => over ? Promise.resolve() : new Promise(r => { const t = setTimeout(r, ms); wake.push(() => { clearTimeout(t); r(); }); });
+  const finish = () => {
+    if (over) return; over = true;
+    EV.forEach(n => removeEventListener(n, finish));
+    wake.forEach(f => f()); wake = [];
+    hero.style.clipPath = ""; hero.classList.add("poured", "go");
+    if (frame) { const f = frame; f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }).finished.then(() => f.remove(), () => f.remove()); }
+    open(); if (pour) pour.remove();
+    startSections();
+  };
+  if (back || scrollY > 60 || document.hidden || performance.now() > 8000) { root.classList.add("quick"); finish(); return; }
+  EV.forEach(n => addEventListener(n, finish, { passive: true }));
+
+  (async () => {
+    const t0 = performance.now(), me = $(".me");
+    /* the message stays only as long as the fonts and the portrait need, within limits */
+    await Promise.race([Promise.all([document.fonts ? document.fonts.ready : 0, me.decode ? me.decode().catch(() => 0) : 0]), rest(3000)]);
+    await rest(Math.max(0, 1050 - (performance.now() - t0)));
+    if (over) return;
+    sheet.classList.add("grid");
+    await rest(380); if (over) return;
+
+    /* drag out the hero frame */
+    const b = box(hero);
+    frame = mk("cv-frame hero-f", layer, "<span><b>Home</b> <i></i></span>");
+    frame.style.cssText = `left:${b.x}px;top:${b.y}px;width:0;height:0`;
+    const size = $("i", frame);
+    clearTimeout(idle); cur.style.transition = "opacity .25s"; put(b.x + 2, b.y + 2); cur.classList.add("on");
+    await rest(160);
+    await new Promise(done => {
+      const s = performance.now(), D = 820;
+      const step = now => {
+        if (over) return done();
+        const q = Math.min(1, Math.max(0, (now - s) / D)), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, ey = Math.pow(e, 1.18);
+        const w = b.w * e, h = b.h * ey;
+        frame.style.width = w + "px"; frame.style.height = h + "px";
+        hero.style.clipPath = `inset(0 ${b.w - w}px ${b.h - h}px 0 round 22px)`;
+        size.textContent = `${Math.round(w)} × ${Math.round(h)}`;
+        size.parentElement.style.opacity = w > 130 ? 1 : 0;
+        put(Math.min(b.x + w, scrollX + innerWidth - 20), Math.min(b.y + h, scrollY + innerHeight - 24));
+        q < 1 ? requestAnimationFrame(step) : done();
+      };
+      requestAnimationFrame(step);
+    });
+    if (over) return;
+    await rest(120); if (over) return;
+
+    /* pour the colour in from where the cursor let go */
+    hero.style.clipPath = "none"; hero.classList.add("draft");
+    pour = mk("pour", hero);
+    const R = Math.hypot(b.w, b.h) + 40;
+    pour.animate([{ clipPath: "circle(0px at 100% 100%)" }, { clipPath: `circle(${R}px at 100% 100%)` }], { duration: 760, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" });
+    await rest(420); if (over) return;
+    hero.classList.add("poured");
+    $("span", frame).classList.add("off");
+
+    /* place the layers: boxes run just ahead of the entrance each layer already has */
+    hero.classList.add("go");
+    const ph = phone(), q = s => box($(s)), at = (s, ms, o) => { const r = q(s); wire(r, { delay: ms, color: LIME, hold: 420, ...o }); return [Math.min(r.x + r.w, b.x + b.w - 100), Math.min(r.y + r.h, b.y + b.h - 40, innerHeight - 40)]; };
+    const mb = q(".me"), mv = { x: Math.max(mb.x, b.x + 14), y: mb.y, w: 0, h: 0 };
+    mv.w = Math.min(mb.x + mb.w, b.x + b.w - 14) - mv.x; mv.h = Math.min(mb.y + mb.h, b.y + b.h - 14) - mv.y;
+    const pts = [at("#nm .xl:not(.xb) .clipw", 0)];
+    wire(mv, { delay: 330, color: LIME, img: true, hold: 460 });
+    guide(b.x + b.w / 2, b.y, b.h, true, 200);
+    pts.push([mv.x + mv.w * .8, mv.y + mv.h * .5], at("#sn .xl:not(.xb) .clipw", 640, { hold: 460 }));
+    pts.push(at(".hero .badge", 1050));
+    at(".hero .bar", 880, { pad: ph ? -4 : -10 });
+    pts.push(at(".hero .cta .btn", 1380)); at(".hero .sc", 1180);
+    glide(pts, 330, 60);
+    await rest(1850); if (over) return;
+    finish();
+  })();
 })();
 
 /* hero: layers drift at different speeds as it scrolls away, and its entrance plays again on the way back */

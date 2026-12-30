@@ -947,3 +947,54 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 .name{top:6vw}
 .intro{width:min(420px,47vw)}
 }
+
+/* ===== canvas build: the blank sheet opening and the design-tool layers drawn by script.js =====
+   Until html gets .open the page is the sheet. No script or reduced motion: none of this applies.
+   If the script never arrives, the 9 s fallback shows the page as normal. */
+.sheet{display:none}
+.cv-layer{position:absolute;left:0;top:0;width:100%;height:0;z-index:45;pointer-events:none}
+.cv-wait{opacity:0!important}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+.sheet{display:block;position:fixed;inset:0;z-index:-1;background:#fff;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;pointer-events:none}
+.sheet:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#c9cee6 1.1px,transparent 1.6px) 0 0/24px 24px;opacity:0;transition:opacity .5s ease}
+.sheet.grid:before{opacity:1}
+.sheet p{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:14px;font:500 17px/1 Inst,system-ui,sans-serif;color:var(--ink);white-space:nowrap;transition:opacity .3s,scale .3s}
+.sheet.grid p{opacity:0;scale:.97}
+.sheet svg{fill:none;stroke:var(--cobalt);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+.sheet path{stroke-dasharray:1;animation:sheetline 1s cubic-bezier(.5,0,.2,1) both}
+.sheet path+path{animation-delay:.45s;animation-duration:.5s}
+html:not(.open) .sheet{opacity:1;visibility:visible;transition:none;animation:sheetoff 0s 9s forwards}
+html:not(.open) .hero{clip-path:inset(0 100% 100% 0);background:#fff;animation:sheethero 0s 9s forwards}
+html:not(.open) .hero:not(.go) :is(.bar,.intro,.badge){opacity:0;animation:sheeton 0s 9s forwards}
+html:not(.open) .hero:not(.poured):after{opacity:0}
+.hero:after{transition:opacity .5s ease}
+#main,.fwrap{transition:opacity .6s ease}
+html:not(.open) :is(#main,.fwrap){opacity:0;animation:sheeton 0s 9s forwards}
+html.quick :is(.sheet,#main,.fwrap){transition:none}
+html:not(.open) .dock{visibility:hidden}
+.pour{position:absolute;inset:0;z-index:0;background:radial-gradient(60% 70% at 50% 62%,#5967ff 0%,var(--cobalt) 55%,var(--deep) 100%)}
+.hero.draft:not(.re).go .bar{animation-delay:1.1s}
+.hero.draft:not(.re).go .intro{animation-delay:1.45s}
+.hero.draft:not(.re).go .badge{animation-delay:1.3s}
+}
+@keyframes sheetline{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sheetoff{to{opacity:0;visibility:hidden}}
+@keyframes sheeton{to{opacity:1}}
+@keyframes sheethero{to{clip-path:none;background:var(--cobalt)}}
+.cv-wire,.cv-frame,.cv-guide,.cv-caret{position:absolute;pointer-events:none}
+.cv-wire{border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.cv-wire.img{background:linear-gradient(to top right,transparent calc(50% - .8px),var(--c) calc(50% - .8px) calc(50% + .8px),transparent calc(50% + .8px)),linear-gradient(to bottom right,transparent calc(50% - .8px),var(--c) calc(50% - .8px) calc(50% + .8px),transparent calc(50% + .8px)),color-mix(in srgb,var(--c) 9%,transparent)}
+.cv-wire:after,.cv-frame:after{content:"";position:absolute;inset:-5px;--h:linear-gradient(#fff 0 0);--o:linear-gradient(var(--c) 0 0);background:var(--h) 1.5px 1.5px/6px 6px,var(--h) calc(100% - 1.5px) 1.5px/6px 6px,var(--h) 1.5px calc(100% - 1.5px)/6px 6px,var(--h) calc(100% - 1.5px) calc(100% - 1.5px)/6px 6px,var(--o) 0 0/9px 9px,var(--o) 100% 0/9px 9px,var(--o) 0 100%/9px 9px,var(--o) 100% 100%/9px 9px;background-repeat:no-repeat}
+.cv-frame{--c:var(--cobalt);border:1.5px solid var(--c)}
+.cv-frame span{position:absolute;left:-1.5px;top:-1.5px;padding:5px 9px;background:var(--cobalt);color:#fff;font:500 12px/1.2 Inst,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;border-radius:0 0 7px 0}
+.cv-frame b{font-weight:700;margin-right:5px}.cv-frame i{font-style:normal}
+.cv-frame.hero-f{border-radius:22px}
+.cv-frame span.off{opacity:0!important;transition:opacity .25s}
+.cv-frame.hero-f span{left:auto;right:14px;top:auto;bottom:14px;border-radius:7px}
+.cv-guide{background:var(--ember)}
+.cv-caret{width:3px;background:var(--c)}
+.cv-cur{position:absolute;left:0;top:0;z-index:3;opacity:0;transition:opacity .25s;will-change:transform}
+.cv-cur.on{opacity:1}
+.cv-cur svg{display:block;margin:-3px 0 0 -4px}
+.cv-cur b{position:absolute;left:17px;top:18px;padding:5px 10px;border-radius:3px 99px 99px 99px;background:var(--lime);color:var(--ink);font:700 12px/1 Inst,sans-serif;box-shadow:0 0 0 1.5px var(--ink)}
+@media print{.sheet,.cv-layer{display:none!important}.cv-wait{opacity:1!important}}
