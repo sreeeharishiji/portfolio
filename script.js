@@ -820,13 +820,13 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
     nameEl.style.fontSize = sn.style.fontSize = "100px";
     const w1 = $(".xl:not(.xb) .clipw", nm).offsetWidth / 100, w2 = $(".xl:not(.xb) .clipw", sn).offsetWidth / 100;
     const CAP = .747, tall = CAP / w1 + (CAP - .03) / w2;                       /* block height down to the last baseline, per px of width */
-    const x = big ? parseFloat(getComputedStyle($(".bar")).paddingLeft) : u * 18, top = big ? Math.max(70, H * .1) : u * 50;
+    const x = big ? parseFloat(getComputedStyle($(".bar")).paddingLeft) : u * 18, top = big ? Math.max(70, H * .1) : u * 47;
     const room = intro.offsetTop - top, hr = hero.getBoundingClientRect(), span = el => { const g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect(); };
-    let bw = big ? Math.min(W * .46, (room - 22) / tall) : u * 232;
+    let bw = big ? Math.min(W * .46, (room - 22) / tall) : u * 188;
     /* the tail of the j hangs from two thirds along. If the job title reaches under it, set the title a touch smaller;
        if that would shrink it too much, make the block smaller and leave room for the tail instead */
     /* phones: on short screens the portrait moves up, so the name shrinks with the space above it and the hair never covers the letters */
-    if (!big) { const m = $(".me"); m.style.cssText = ""; bw = Math.min(bw, bw * (m.offsetTop - top) / (u * 134)); }
+    if (!big) { const m = $(".me"); m.style.cssText = ""; bw = Math.min(bw, bw * (m.offsetTop - top) / (u * 145)); }
     const role = $(".role", intro); role.style.fontSize = "";
     let nameTop = top, full = 0;
     const Q = 1500 / 1430, text = Math.max(span($(".pitch", intro)).right, $(".cta .plain", intro).getBoundingClientRect().right) - hr.left - hero.clientLeft;
