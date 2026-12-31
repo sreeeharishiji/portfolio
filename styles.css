@@ -918,7 +918,7 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 .hero .world{position:absolute;inset:0;margin:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible;transform:none}
 .hero .name{top:calc(var(--u)*58);left:0;right:0;font-size:calc(var(--u)*112);line-height:.9;letter-spacing:-.045em;padding:0;translate:none;transform:none}
 .hero #nm .xl{transform:translate(calc(var(--k)*.0025em),calc(var(--k)*.0048em))}
-.hero .sur{left:50%!important;right:auto;top:calc(var(--u)*148)!important;bottom:auto;width:auto!important;font-size:calc(var(--u)*104)!important;rotate:none;translate:-50% 0;transform:none;z-index:1;text-align:left}
+.hero:not(.line) .sur{left:50%!important;right:auto;top:calc(var(--u)*148)!important;bottom:auto;width:auto!important;font-size:calc(var(--u)*104)!important;rotate:none;translate:-50% 0;transform:none;z-index:1;text-align:left}
 .hero #sn .xl{transform:translate(calc(var(--k)*.0016em),calc(var(--k)*.0042em))}
 .hero #sn .xl.xb{text-align:left}
 .hero .me{width:calc(var(--u)*520);height:calc(var(--u)*520);max-width:none;top:calc(var(--u)*248);bottom:auto;left:calc(50% + var(--u)*18);translate:none}
@@ -998,3 +998,22 @@ html:not(.open) .dock{visibility:hidden}
 .cv-cur svg{display:block;margin:-3px 0 0 -4px}
 .cv-cur b{position:absolute;left:17px;top:18px;padding:5px 10px;border-radius:3px 99px 99px 99px;background:var(--lime);color:var(--ink);font:700 12px/1 Inst,sans-serif;box-shadow:0 0 0 1.5px var(--ink)}
 @media print{.sheet,.cv-layer{display:none!important}.cv-wait{opacity:1!important}}
+
+/* ===== hero, one-line version: "sreehari shiji" on a single line from edge to edge (sizes set in script.js) ===== */
+.hero.line :is(.name,.sur){right:auto;width:auto!important;padding:0;text-align:left;line-height:.8;rotate:none;transform:none}
+.hero.line .xl.xb{text-align:left}
+.hero.line .me{bottom:auto}
+@media (min-width:701px){
+.hero.line :is(#nm,#sn){--st:.024em}
+.hero.line .world{transform:perspective(1500px) rotateY(calc(var(--rx,0)*3deg)) rotateX(calc(var(--ry,0)*-4deg))}
+}
+@media (max-width:700px){
+.hero.line :is(.name,.sur){line-height:.9}
+.hero.line .sur{left:auto;top:auto;font-size:inherit;translate:none}
+.hero.line :is(#nm,#sn) .xl{transform:translate(calc(var(--k)*.002em),calc(var(--k)*.0044em))}
+.hero.line .me{width:calc(var(--u)*640);height:calc(var(--u)*640)}
+}
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+.hero.line{height:98vw}
+.hero.line .me{height:86vw}
+}

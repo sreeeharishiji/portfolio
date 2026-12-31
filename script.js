@@ -793,7 +793,21 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
 /* place the surname right under the name, whatever the breakpoint */
 (() => {
   const sn = $("#sn"), nm = $("#nm"); if (!sn || !nm) return;
+  /* one-line hero: both words share a line that runs from edge to edge, with the hair just crossing its lower edge */
+  const line = () => {
+    const nameEl = $(".name"), me = $(".me"), W = hero.clientWidth, H = hero.clientHeight, big = innerWidth > 700, GAP = .17;
+    nameEl.style.fontSize = sn.style.fontSize = "100px";
+    const w1 = $(".xl:not(.xb) .clipw", nm).offsetWidth, w2 = $(".xl:not(.xb) .clipw", sn).offsetWidth;
+    /* .022 is the first letter's own side bearing: taken off so both sides end up with the same gap */
+    const side = W * (big ? .012 : .02), fs = (W - side * 2) / ((w1 + w2) / 100 + GAP - .022), left = side - fs * .022;
+    const top = !big ? W * .172 : innerWidth < 1101 ? 88 : Math.max(70, H * .1);
+    nameEl.style.fontSize = sn.style.fontSize = fs + "px";
+    nameEl.style.top = sn.style.top = top + "px";
+    nameEl.style.left = left + "px"; sn.style.left = left + fs * (w1 / 100 + GAP) + "px"; sn.style.width = "";
+    me.style.top = top + fs * (big ? .6 : .66) + "px";
+  };
   const place = () => {
+    if (hero.classList.contains("line")) return line();
     const nameEl = $(".name"), fs = parseFloat(getComputedStyle(nameEl).fontSize);
     const big = matchMedia("(min-width:701px)").matches;
     if (big) {
