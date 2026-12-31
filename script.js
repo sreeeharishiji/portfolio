@@ -747,7 +747,7 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
     mv.w = Math.min(mb.x + mb.w, b.x + b.w - 14) - mv.x; mv.h = Math.min(mb.y + mb.h, b.y + b.h - 14) - mv.y;
     const pts = [at("#nm .xl:not(.xb) .clipw", 0)];
     wire(mv, { delay: 330, color: LIME, img: true, hold: 460 });
-    guide(b.x + b.w / 2, b.y, b.h, true, 200);
+    guide(mv.x + mv.w / 2, b.y, b.h, true, 200);
     pts.push([mv.x + mv.w * .8, mv.y + mv.h * .5], at("#sn .xl:not(.xb) .clipw", 640, { hold: 460 }));
     pts.push(at(".hero .badge", 1050));
     at(".hero .bar", 880, { pad: ph ? -4 : -10 });
@@ -792,21 +792,25 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
 
 /* place the surname right under the name, whatever the breakpoint */
 (() => {
-  const sn = $("#sn"), nm = $("#nm"); if (!sn || !nm) return;
-  /* one-line hero: both words share a line that runs from edge to edge. The portrait keeps its own place: on large screens the line passes behind it, on phones it sits in the space above the head */
-  const line = () => {
-    const nameEl = $(".name"), W = hero.clientWidth, H = hero.clientHeight, big = innerWidth > 700, GAP = .17;
+  const sn = $("#sn"), nm = $("#nm"), intro = $(".hero .intro"); if (!sn || !nm) return;
+  /* lockup: both words set to one width and stacked as a block on the left, the portrait stands on the right.
+     The block takes the height the intro leaves free, so it is as large as the window allows without touching either. */
+  const lockup = () => {
+    const nameEl = $(".name"), W = hero.clientWidth, H = hero.clientHeight, big = innerWidth > 700, u = W / 354;
     nameEl.style.fontSize = sn.style.fontSize = "100px";
-    const w1 = $(".xl:not(.xb) .clipw", nm).offsetWidth, w2 = $(".xl:not(.xb) .clipw", sn).offsetWidth;
-    /* .022 is the first letter's own side bearing: taken off so both sides end up with the same gap */
-    const side = W * (big ? .012 : .02), fs = (W - side * 2) / ((w1 + w2) / 100 + GAP - .022), left = side - fs * .022;
-    const top = big ? Math.max(92, H * .155) : W * .345;
-    nameEl.style.fontSize = sn.style.fontSize = fs + "px";
-    nameEl.style.top = sn.style.top = top + "px";
-    nameEl.style.left = left + "px"; sn.style.left = left + fs * (w1 / 100 + GAP) + "px"; sn.style.width = "";
+    const w1 = $(".xl:not(.xb) .clipw", nm).offsetWidth / 100, w2 = $(".xl:not(.xb) .clipw", sn).offsetWidth / 100;
+    const CAP = .747, tall = CAP / w1 + (CAP - .03) / w2;                       /* block height down to the last baseline, per px of width */
+    const x = big ? parseFloat(getComputedStyle($(".bar")).paddingLeft) : u * 18, top = big ? Math.max(70, H * .1) : u * 50;
+    const room = intro.offsetTop - top, role = document.createRange(); role.selectNodeContents($(".role", intro));
+    let bw = big ? Math.min(W * .46, (room - 26) / tall) : u * 232;
+    /* the tail of the j hangs from two thirds along: if the job title reaches under it, leave room for the tail as well */
+    if (big && role.getBoundingClientRect().width > bw * .64) bw = Math.min(bw, (room - 14) / (tall + .18 / w2));
+    const f1 = bw / w1, f2 = bw / w2;
+    nameEl.style.fontSize = f1 + "px"; nameEl.style.left = x - f1 * .022 + "px"; nameEl.style.top = top + "px";
+    sn.style.fontSize = f2 + "px"; sn.style.left = x - f2 * .022 + "px"; sn.style.top = top + f1 * CAP - f2 * .03 + "px"; sn.style.width = "";
   };
   const place = () => {
-    if (hero.classList.contains("line")) return line();
+    if (hero.classList.contains("lockup")) return lockup();
     const nameEl = $(".name"), fs = parseFloat(getComputedStyle(nameEl).fontSize);
     const big = matchMedia("(min-width:701px)").matches;
     if (big) {
