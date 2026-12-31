@@ -826,25 +826,29 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
     /* the tail of the j hangs from two thirds along. If the job title reaches under it, set the title a touch smaller;
        if that would shrink it too much, make the block smaller and leave room for the tail instead */
     const role = $(".role", intro); role.style.fontSize = "";
+    let nameTop = top, full = 0;
     if (big) {
       const fit = bw * .65 / span(role).width;
       if (fit < 1 && fit > .85) role.style.fontSize = parseFloat(getComputedStyle(role).fontSize) * fit + "px";
       else if (fit < 1) bw = Math.min(bw, (room - 12) / (tall + .18 / w2));
+      /* wide windows: the name steps back so the portrait and the bubble get their share; it sits just above the job title */
+      if (W > 1100) { role.style.fontSize = ""; full = bw; bw *= .82; nameTop = Math.max(top, intro.offsetTop - 14 - bw * (tall + .18 / w2)); nameTop -= (nameTop - top) * .35; }
     }
     const f1 = bw / w1, f2 = bw / w2;
-    nameEl.style.fontSize = f1 + "px"; nameEl.style.left = x - f1 * .022 + "px"; nameEl.style.top = top + "px";
-    sn.style.fontSize = f2 + "px"; sn.style.left = x - f2 * .022 + "px"; sn.style.top = top + f1 * CAP - f2 * .03 + "px"; sn.style.width = "";
+    nameEl.style.fontSize = f1 + "px"; nameEl.style.left = x - f1 * .022 + "px"; nameEl.style.top = nameTop + "px";
+    sn.style.fontSize = f2 + "px"; sn.style.left = x - f2 * .022 + "px"; sn.style.top = nameTop + f1 * CAP - f2 * .03 + "px"; sn.style.width = "";
     /* the portrait stands right beside the block, as large as the space to its right allows, hair level with the menu, or under it where the links would touch it.
        .227 and .47 are half the width of the hair and of the shoulders; Q is how much its depth (70 of 1500) enlarges it. */
     const me = $(".me");
+    const badge = $(".hero .badge"); badge.style.cssText = "";
     if (!big) { me.style.cssText = ""; if (ask) ask.classList.remove("on"); return; }
     const Q = 1500 / 1430, text = Math.max(span($(".pitch", intro)).right, $(".cta .plain", intro).getBoundingClientRect().right) - hr.left - hero.clientLeft;
     /* the whole portrait shows, hair to shirt pocket: its height is what is left between the menu line and the bottom edge */
-    const nav = $(".topnav"), near = x + bw + W * .022, room2 = Math.min((W - text) / .93, (W * .765 - x - bw) / .452);
+    const nav = $(".topnav"), near = x + bw + W * (full ? .032 : .022), room2 = Math.min((W - text) / .93, (W * .765 - x - (full || bw)) / .452);
     let head = nav.offsetWidth ? 46 : 26, pw = Math.min(H - head, room2);
     if (nav.offsetWidth && nav.getBoundingClientRect().left - hr.left - hero.clientLeft - 14 < near + pw * .307) { head = 86; pw = Math.min(H - head, room2); }
     head = H - pw;
-    const mid = Math.max(near + pw * .227, text - 40 + pw * .47);
+    const mid = Math.max(near + pw * .227, text - (W > 1100 ? 2 : 40) + pw * .47);
     me.style.height = pw / Q + "px"; me.style.bottom = "auto";
     me.style.left = W / 2 + (mid - W / 2) / Q + "px"; me.style.top = H / 2 + (head - H / 2) / Q + "px";
     /* speech bubble: fills the space right of the hair, its tail at the height of the mouth; it grows upwards, the questions stay put */
@@ -852,6 +856,11 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
     const ax = mid + pw * .235 + 34, aw = Math.min(505, W - ax - Math.max(24, W * .028));
     ask.classList.toggle("on", aw >= 168);
     ask.style.cssText = `left:${ax}px;width:${aw}px;top:${head + pw * .43}px;--f:${Math.max(17, Math.min(38, aw * .088))}px`;
+    /* badge: large, in the open corner under the questions, between the shoulder and the right edge */
+    if (aw < 168) return;
+    const under = ask.offsetTop + $(".ask-q", ask).offsetTop + $(".ask-q", ask).offsetHeight, sh = mid + pw * .5;
+    const bs = Math.min(W * .16, 300, H - under - 38, W - sh - 34);
+    if (bs > 104) badge.style.cssText = `width:${bs}px;top:auto;right:auto;bottom:18px;left:${Math.max(sh + 10, Math.min(W * .855 - bs / 2, W - bs - 24))}px`;
   };
   const place = () => {
     if (hero.classList.contains("lockup")) return lockup();
