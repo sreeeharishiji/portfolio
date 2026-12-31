@@ -814,15 +814,15 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
     const f1 = bw / w1, f2 = bw / w2;
     nameEl.style.fontSize = f1 + "px"; nameEl.style.left = x - f1 * .022 + "px"; nameEl.style.top = top + "px";
     sn.style.fontSize = f2 + "px"; sn.style.left = x - f2 * .022 + "px"; sn.style.top = top + f1 * CAP - f2 * .03 + "px"; sn.style.width = "";
-    /* the portrait stands right beside the block, as large as the space to its right allows, hair just under the menu.
+    /* the portrait stands right beside the block, as large as the space to its right allows, hair level with the menu, or under it where the links would touch it.
        .227 and .47 are half the width of the hair and of the shoulders; Q is how much its depth (70 of 1500) enlarges it. */
     const me = $(".me");
     if (!big) { me.style.cssText = ""; return; }
     const Q = 1500 / 1430, text = Math.max(span($(".pitch", intro)).right, $(".cta .plain", intro).getBoundingClientRect().right) - hr.left - hero.clientLeft;
-    const pw = Math.max(H * .8, Math.min(H * 1.16, (W - text) / .93));
-    let mid = Math.max(x + bw + W * .014 + pw * .227, text - 14 + pw * .47);
-    mid += Math.max(0, W - mid - pw * .49) * .14;   /* very wide windows: share what is left over between both sides */
-    const head = Math.max($(".topnav").offsetWidth ? 88 : 26, H - pw * .985);   /* and the shirt always reaches the bottom edge */
+    const pw = Math.max(H * .8, Math.min(H * 1.33, (W - text) / .93, (W * .765 - x - bw) / .452));   /* and keeps about a fifth of the width free on the right */
+    const mid = Math.max(x + bw + W * .012 + pw * .227, text - 40 + pw * .47);
+    const nav = $(".topnav"), clear = nav.offsetWidth && nav.getBoundingClientRect().left - hr.left - hero.clientLeft - 14 < mid + pw * .08;
+    const head = Math.max(clear ? 88 : nav.offsetWidth ? 54 : 26, H - pw * .985);   /* and the shirt always reaches the bottom edge */
     me.style.height = pw / Q + "px"; me.style.bottom = "auto";
     me.style.left = W / 2 + (mid - W / 2) / Q + "px"; me.style.top = H / 2 + (head - H / 2) / Q + "px";
   };
