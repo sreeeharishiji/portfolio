@@ -981,7 +981,7 @@ html:not(.open) .dock{visibility:hidden}
 @keyframes sheetoff{to{opacity:0;visibility:hidden}}
 @keyframes sheeton{to{opacity:1}}
 @keyframes sheethero{to{clip-path:none;background:var(--cobalt)}}
-.cv-wire,.cv-frame,.cv-guide,.cv-caret{position:absolute;pointer-events:none}
+.cv-wire,.cv-frame,.cv-guide{position:absolute;pointer-events:none}
 .cv-wire{border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
 .cv-wire.img{background:linear-gradient(to top right,transparent calc(50% - .8px),var(--c) calc(50% - .8px) calc(50% + .8px),transparent calc(50% + .8px)),linear-gradient(to bottom right,transparent calc(50% - .8px),var(--c) calc(50% - .8px) calc(50% + .8px),transparent calc(50% + .8px)),color-mix(in srgb,var(--c) 9%,transparent)}
 .cv-wire:after,.cv-frame:after{content:"";position:absolute;inset:-5px;--h:linear-gradient(#fff 0 0);--o:linear-gradient(var(--c) 0 0);background:var(--h) 1.5px 1.5px/6px 6px,var(--h) calc(100% - 1.5px) 1.5px/6px 6px,var(--h) 1.5px calc(100% - 1.5px)/6px 6px,var(--h) calc(100% - 1.5px) calc(100% - 1.5px)/6px 6px,var(--o) 0 0/9px 9px,var(--o) 100% 0/9px 9px,var(--o) 0 100%/9px 9px,var(--o) 100% 100%/9px 9px;background-repeat:no-repeat}
@@ -992,7 +992,6 @@ html:not(.open) .dock{visibility:hidden}
 .cv-frame span.off{opacity:0!important;transition:opacity .25s}
 .cv-frame.hero-f span{left:auto;right:14px;top:auto;bottom:14px;border-radius:7px}
 .cv-guide{background:var(--ember)}
-.cv-caret{width:3px;background:var(--c)}
 .cv-cur{position:absolute;left:0;top:0;z-index:3;opacity:0;transition:opacity .25s;will-change:transform}
 .cv-cur.on{opacity:1}
 .cv-cur svg{display:block;margin:-3px 0 0 -4px}
