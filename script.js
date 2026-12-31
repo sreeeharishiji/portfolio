@@ -790,9 +790,29 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); run();
 })();
 
+/* speech bubble in the hero: three questions, the answer types itself out. The full answer always holds its space, so nothing jumps. */
+(() => {
+  const ask = $("#ask"); if (!ask) return;
+  const out = $(".ask-b p", ask), live = $(".sr-only", ask), qs = $$("button", ask);
+  let t = 0;
+  const say = (b, announce) => {
+    clearInterval(t);
+    const txt = b.dataset.a; qs.forEach(q => q.setAttribute("aria-pressed", q === b));
+    if (announce) live.textContent = txt;
+    if (RM) { out.textContent = txt; return; }
+    out.innerHTML = "<span></span><i></i>"; const on = out.firstChild, off = out.lastChild; let n = 0; off.textContent = txt;
+    t = setInterval(() => { n += 2; on.textContent = txt.slice(0, n); off.textContent = txt.slice(n); if (n >= txt.length) clearInterval(t); }, 32);
+  };
+  qs.forEach(b => b.addEventListener("click", () => say(b, true)));
+  /* speaks first once the opening is over and the bubble is on screen */
+  const root = document.documentElement, first = () => setTimeout(() => say(qs[0], false), 700);
+  if (root.classList.contains("open")) first();
+  else { const mo = new MutationObserver(() => { if (root.classList.contains("open")) { mo.disconnect(); first(); } }); mo.observe(root, { attributes: true, attributeFilter: ["class"] }); }
+})();
+
 /* place the surname right under the name, whatever the breakpoint */
 (() => {
-  const sn = $("#sn"), nm = $("#nm"), intro = $(".hero .intro"); if (!sn || !nm) return;
+  const sn = $("#sn"), nm = $("#nm"), intro = $(".hero .intro"), ask = $("#ask"); if (!sn || !nm) return;
   /* lockup: both words set to one width and stacked as a block on the left, the portrait stands on the right.
      The block takes the height the intro leaves free, so it is as large as the window allows without touching either. */
   const lockup = () => {
@@ -817,14 +837,21 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
     /* the portrait stands right beside the block, as large as the space to its right allows, hair level with the menu, or under it where the links would touch it.
        .227 and .47 are half the width of the hair and of the shoulders; Q is how much its depth (70 of 1500) enlarges it. */
     const me = $(".me");
-    if (!big) { me.style.cssText = ""; return; }
+    if (!big) { me.style.cssText = ""; if (ask) ask.classList.remove("on"); return; }
     const Q = 1500 / 1430, text = Math.max(span($(".pitch", intro)).right, $(".cta .plain", intro).getBoundingClientRect().right) - hr.left - hero.clientLeft;
-    const pw = Math.max(H * .8, Math.min(H * 1.33, (W - text) / .93, (W * .765 - x - bw) / .452));   /* and keeps about a fifth of the width free on the right */
-    const mid = Math.max(x + bw + W * .012 + pw * .227, text - 40 + pw * .47);
-    const nav = $(".topnav"), clear = nav.offsetWidth && nav.getBoundingClientRect().left - hr.left - hero.clientLeft - 14 < mid + pw * .08;
-    const head = Math.max(clear ? 88 : nav.offsetWidth ? 54 : 26, H - pw * .985);   /* and the shirt always reaches the bottom edge */
+    /* the whole portrait shows, hair to shirt pocket: its height is what is left between the menu line and the bottom edge */
+    const nav = $(".topnav"), near = x + bw + W * .022, room2 = Math.min((W - text) / .93, (W * .765 - x - bw) / .452);
+    let head = nav.offsetWidth ? 46 : 26, pw = Math.min(H - head, room2);
+    if (nav.offsetWidth && nav.getBoundingClientRect().left - hr.left - hero.clientLeft - 14 < near + pw * .307) { head = 86; pw = Math.min(H - head, room2); }
+    head = H - pw;
+    const mid = Math.max(near + pw * .227, text - 40 + pw * .47);
     me.style.height = pw / Q + "px"; me.style.bottom = "auto";
     me.style.left = W / 2 + (mid - W / 2) / Q + "px"; me.style.top = H / 2 + (head - H / 2) / Q + "px";
+    /* speech bubble: fills the space right of the hair, its tail at the height of the mouth; it grows upwards, the questions stay put */
+    if (!ask) return;
+    const ax = mid + pw * .235 + 34, aw = Math.min(505, W - ax - Math.max(24, W * .028));
+    ask.classList.toggle("on", aw >= 168);
+    ask.style.cssText = `left:${ax}px;width:${aw}px;top:${head + pw * .43}px;--f:${Math.max(17, Math.min(38, aw * .088))}px`;
   };
   const place = () => {
     if (hero.classList.contains("lockup")) return lockup();
