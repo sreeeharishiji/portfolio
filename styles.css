@@ -1062,8 +1062,8 @@ html.open .hero.go .ask-b{animation:askpop .55s cubic-bezier(.2,1.3,.4,1) .35s b
 .contact .sent{font-size:clamp(23px,3.1vw,32px)}
 }
 
-/* upright tablets: every section is as wide as the card row above it */
-@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+/* tablets, upright and sideways: every section is as wide as the card row above it (large tablets are told from laptops by touch) */
+@media (min-width:701px) and (max-width:1240px),(min-width:1241px) and (max-width:1400px) and (pointer:coarse){
 .services,.work,.flow,.faq,.panel,.ledger,.contact{padding-left:var(--gl);padding-right:var(--gr)}
 .foot .fbar,.foot .fmeta{padding-left:var(--gl);padding-right:var(--gr)}
 .kit .panel{padding-left:var(--gl);padding-right:var(--gr)}
@@ -1100,4 +1100,8 @@ html.open .hero.go .ask-b{animation:askpop .55s cubic-bezier(.2,1.3,.4,1) .35s b
 .contact .bcard .btn{flex:auto;justify-content:center;height:max(48px,calc(var(--b)*58));min-height:0;padding:0 calc(var(--b)*14);font-size:calc(var(--b)*16);white-space:nowrap}
 .contact .bcard .btn.dk{justify-content:space-between;gap:calc(var(--b)*8);padding:0 calc(var(--b)*6) 0 calc(var(--b)*18)}
 .contact .bcard .btn i{flex:none;width:calc(var(--b)*46);height:calc(var(--b)*46)}
+}
+/* sideways tablets: headings start at the edge of a slim margin, so their drift while scrolling is kept inside it */
+@media (min-width:701px) and (max-width:1240px) and (orientation:landscape),(min-width:1241px) and (max-width:1400px) and (pointer:coarse) and (orientation:landscape){
+h2.big,h2.huge{translate:calc(var(--hx,0px)*.3) 0}
 }
