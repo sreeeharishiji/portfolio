@@ -801,13 +801,30 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
     const w1 = $(".xl:not(.xb) .clipw", nm).offsetWidth / 100, w2 = $(".xl:not(.xb) .clipw", sn).offsetWidth / 100;
     const CAP = .747, tall = CAP / w1 + (CAP - .03) / w2;                       /* block height down to the last baseline, per px of width */
     const x = big ? parseFloat(getComputedStyle($(".bar")).paddingLeft) : u * 18, top = big ? Math.max(70, H * .1) : u * 50;
-    const room = intro.offsetTop - top, role = document.createRange(); role.selectNodeContents($(".role", intro));
-    let bw = big ? Math.min(W * .46, (room - 26) / tall) : u * 232;
-    /* the tail of the j hangs from two thirds along: if the job title reaches under it, leave room for the tail as well */
-    if (big && role.getBoundingClientRect().width > bw * .64) bw = Math.min(bw, (room - 14) / (tall + .18 / w2));
+    const room = intro.offsetTop - top, hr = hero.getBoundingClientRect(), span = el => { const g = document.createRange(); g.selectNodeContents(el); return g.getBoundingClientRect(); };
+    let bw = big ? Math.min(W * .46, (room - 22) / tall) : u * 232;
+    /* the tail of the j hangs from two thirds along. If the job title reaches under it, set the title a touch smaller;
+       if that would shrink it too much, make the block smaller and leave room for the tail instead */
+    const role = $(".role", intro); role.style.fontSize = "";
+    if (big) {
+      const fit = bw * .65 / span(role).width;
+      if (fit < 1 && fit > .85) role.style.fontSize = parseFloat(getComputedStyle(role).fontSize) * fit + "px";
+      else if (fit < 1) bw = Math.min(bw, (room - 12) / (tall + .18 / w2));
+    }
     const f1 = bw / w1, f2 = bw / w2;
     nameEl.style.fontSize = f1 + "px"; nameEl.style.left = x - f1 * .022 + "px"; nameEl.style.top = top + "px";
     sn.style.fontSize = f2 + "px"; sn.style.left = x - f2 * .022 + "px"; sn.style.top = top + f1 * CAP - f2 * .03 + "px"; sn.style.width = "";
+    /* the portrait stands right beside the block, as large as the space to its right allows, hair just under the menu.
+       .227 and .47 are half the width of the hair and of the shoulders; Q is how much its depth (70 of 1500) enlarges it. */
+    const me = $(".me");
+    if (!big) { me.style.cssText = ""; return; }
+    const Q = 1500 / 1430, text = Math.max(span($(".pitch", intro)).right, $(".cta .plain", intro).getBoundingClientRect().right) - hr.left - hero.clientLeft;
+    const pw = Math.max(H * .8, Math.min(H * 1.16, (W - text) / .93));
+    let mid = Math.max(x + bw + W * .014 + pw * .227, text - 14 + pw * .47);
+    mid += Math.max(0, W - mid - pw * .49) * .14;   /* very wide windows: share what is left over between both sides */
+    const head = Math.max($(".topnav").offsetWidth ? 88 : 26, H - pw * .985);   /* and the shirt always reaches the bottom edge */
+    me.style.height = pw / Q + "px"; me.style.bottom = "auto";
+    me.style.left = W / 2 + (mid - W / 2) / Q + "px"; me.style.top = H / 2 + (head - H / 2) / Q + "px";
   };
   const place = () => {
     if (hero.classList.contains("lockup")) return lockup();
