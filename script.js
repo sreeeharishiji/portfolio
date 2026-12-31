@@ -852,8 +852,11 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
     let head = nav.offsetWidth ? 46 : 26, pw = Math.min(H - head, room2);
     if (nav.offsetWidth && nav.getBoundingClientRect().left - hr.left - hero.clientLeft - 14 < near + pw * .307) { head = 86; pw = Math.min(H - head, room2); }
     if (centre) pw = cw;
+    /* upright tablets: the portrait takes nine tenths of the frame height and stands to the right, both shoulders inside */
+    const tab = W <= 1100 && matchMedia("(orientation:portrait)").matches;
+    if (tab) pw = Math.min(H * .895, W * .66);
     head = centre ? Math.max(2, H - pw) : H - pw;
-    const mid = centre ? W / 2 : Math.max(near + pw * .227, text - (W > 1100 ? 2 : 40) + pw * .47);
+    const mid = centre ? W / 2 : tab ? W - pw * .478 : Math.max(near + pw * .227, text - (W > 1100 ? 2 : 40) + pw * .47);
     me.style.height = pw / Q + "px"; me.style.bottom = "auto";
     me.style.left = W / 2 + (mid - W / 2) / Q + "px"; me.style.top = H / 2 + (head - H / 2) / Q + "px";
     /* speech bubble: fills the space right of the hair, its tail at the height of the mouth; it grows upwards, the questions stay put */
