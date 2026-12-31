@@ -948,11 +948,12 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 .intro{width:min(420px,47vw)}
 }
 
-/* ===== the blank sheet opening, drawn by script.js on page load only =====
+/* ===== canvas build: the blank sheet opening and the design-tool layers drawn by script.js =====
    Until html gets .open the page is the sheet. No script or reduced motion: none of this applies.
    If the script never arrives, the 9 s fallback shows the page as normal. */
 .sheet{display:none}
 .cv-layer{position:absolute;left:0;top:0;width:100%;height:0;z-index:45;pointer-events:none}
+.cv-wait{opacity:0!important}
 @media (scripting:enabled) and (prefers-reduced-motion:no-preference){
 .sheet{display:block;position:fixed;inset:0;z-index:-1;background:#fff;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;pointer-events:none}
 .sheet:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#c9cee6 1.1px,transparent 1.6px) 0 0/24px 24px;opacity:0;transition:opacity .5s ease}
@@ -980,7 +981,7 @@ html:not(.open) .dock{visibility:hidden}
 @keyframes sheetoff{to{opacity:0;visibility:hidden}}
 @keyframes sheeton{to{opacity:1}}
 @keyframes sheethero{to{clip-path:none;background:var(--cobalt)}}
-.cv-wire,.cv-frame,.cv-guide{position:absolute;pointer-events:none}
+.cv-wire,.cv-frame,.cv-guide,.cv-caret{position:absolute;pointer-events:none}
 .cv-wire{border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
 .cv-wire.img{background:linear-gradient(to top right,transparent calc(50% - .8px),var(--c) calc(50% - .8px) calc(50% + .8px),transparent calc(50% + .8px)),linear-gradient(to bottom right,transparent calc(50% - .8px),var(--c) calc(50% - .8px) calc(50% + .8px),transparent calc(50% + .8px)),color-mix(in srgb,var(--c) 9%,transparent)}
 .cv-wire:after,.cv-frame:after{content:"";position:absolute;inset:-5px;--h:linear-gradient(#fff 0 0);--o:linear-gradient(var(--c) 0 0);background:var(--h) 1.5px 1.5px/6px 6px,var(--h) calc(100% - 1.5px) 1.5px/6px 6px,var(--h) 1.5px calc(100% - 1.5px)/6px 6px,var(--h) calc(100% - 1.5px) calc(100% - 1.5px)/6px 6px,var(--o) 0 0/9px 9px,var(--o) 100% 0/9px 9px,var(--o) 0 100%/9px 9px,var(--o) 100% 100%/9px 9px;background-repeat:no-repeat}
@@ -991,8 +992,9 @@ html:not(.open) .dock{visibility:hidden}
 .cv-frame span.off{opacity:0!important;transition:opacity .25s}
 .cv-frame.hero-f span{left:auto;right:14px;top:auto;bottom:14px;border-radius:7px}
 .cv-guide{background:var(--ember)}
+.cv-caret{width:3px;background:var(--c)}
 .cv-cur{position:absolute;left:0;top:0;z-index:3;opacity:0;transition:opacity .25s;will-change:transform}
 .cv-cur.on{opacity:1}
 .cv-cur svg{display:block;margin:-3px 0 0 -4px}
 .cv-cur b{position:absolute;left:17px;top:18px;padding:5px 10px;border-radius:3px 99px 99px 99px;background:var(--lime);color:var(--ink);font:700 12px/1 Inst,sans-serif;box-shadow:0 0 0 1.5px var(--ink)}
-@media print{.sheet,.cv-layer{display:none!important}}
+@media print{.sheet,.cv-layer{display:none!important}.cv-wait{opacity:1!important}}
