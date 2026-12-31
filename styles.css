@@ -1073,3 +1073,19 @@ html.open .hero.go .ask-b{animation:askpop .55s cubic-bezier(.2,1.3,.4,1) .35s b
 .kit .panel{padding-left:var(--gl);padding-right:var(--gr)}
 .kit .ptw{max-width:none;margin-inline:0;width:100%}
 }
+
+/* phones: the contact card is a little wider, its two buttons larger and side by side.
+   --b is one pixel on a 412px phone, so the row fits every width */
+@media (max-width:700px){
+.contact .direct{--b:min(1.15px,calc(100vw/412));margin-left:-18px;margin-right:-18px;width:auto;justify-self:stretch}
+.contact .bcard{padding:22px 18px;margin-inline:auto}
+.contact .bcard .acts{flex-wrap:nowrap;gap:calc(var(--b)*8)}
+.contact .bcard .btn{flex:auto;justify-content:center;height:max(50px,calc(var(--b)*58));min-height:0;padding:0 calc(var(--b)*14);font-size:calc(var(--b)*16);white-space:nowrap}
+.contact .bcard .btn.dk{justify-content:space-between;gap:calc(var(--b)*8);padding:0 calc(var(--b)*6) 0 calc(var(--b)*18)}
+.contact .bcard .btn i{flex:none;width:calc(var(--b)*46);height:calc(var(--b)*46)}
+}
+@media (max-width:350px){
+.contact .bcard .btn{padding:0 9px}
+.contact .bcard .btn.dk{padding:0 5px 0 12px;gap:5px}
+}
+@media (max-width:700px){.contact .bcard .loc{text-wrap:balance}}
