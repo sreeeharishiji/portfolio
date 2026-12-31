@@ -825,6 +825,8 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
     let bw = big ? Math.min(W * .46, (room - 22) / tall) : u * 232;
     /* the tail of the j hangs from two thirds along. If the job title reaches under it, set the title a touch smaller;
        if that would shrink it too much, make the block smaller and leave room for the tail instead */
+    /* phones: on short screens the portrait moves up, so the name shrinks with the space above it and the hair never covers the letters */
+    if (!big) { const m = $(".me"); m.style.cssText = ""; bw = Math.min(bw, bw * (m.offsetTop - top) / (u * 202)); }
     const role = $(".role", intro); role.style.fontSize = "";
     let nameTop = top, full = 0;
     const Q = 1500 / 1430, text = Math.max(span($(".pitch", intro)).right, $(".cta .plain", intro).getBoundingClientRect().right) - hr.left - hero.clientLeft;

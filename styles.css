@@ -1017,9 +1017,11 @@ html:not(.open) .dock{visibility:hidden}
 .hero.lockup .badge{left:auto;right:max(30px,calc(var(--hr) - 10px))}
 }
 @media (max-width:700px){
-.hero.lockup .me{left:calc(50% + var(--u)*58)}
+/* the whole portrait on the centre line, both shoulders inside the frame; the fade starts lower so the shirt shows */
+.hero.lockup .me{width:calc(var(--u)*378);height:calc(var(--u)*378);left:50%;top:calc(var(--u)*252)}
+.hero.lockup:after{height:calc(var(--u)*290);background:linear-gradient(180deg,rgba(12,14,31,0) 0%,rgba(12,14,31,.5) 20%,rgba(12,14,31,.9) 34%,#0c0e1f 41%)}
 .hero.lockup .role{font-size:calc(var(--u)*22.2)}
-.hero.lockup .badge{right:auto;left:calc(var(--u)*16);top:calc(var(--u)*452)}
+.hero.lockup .badge{right:auto;left:calc(var(--u)*14);top:calc(var(--u)*376)}
 }
 
 /* hero speech bubble (position and size set with the lockup in script.js; hidden where there is no free space beside the portrait) */
