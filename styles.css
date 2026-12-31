@@ -948,12 +948,11 @@ h2.big,h2.huge{translate:var(--hx,0px) 0}
 .intro{width:min(420px,47vw)}
 }
 
-/* ===== canvas build: the blank sheet opening and the design-tool layers drawn by script.js =====
+/* ===== the blank sheet opening, drawn by script.js on page load only =====
    Until html gets .open the page is the sheet. No script or reduced motion: none of this applies.
    If the script never arrives, the 9 s fallback shows the page as normal. */
 .sheet{display:none}
 .cv-layer{position:absolute;left:0;top:0;width:100%;height:0;z-index:45;pointer-events:none}
-.cv-wait{opacity:0!important}
 @media (scripting:enabled) and (prefers-reduced-motion:no-preference){
 .sheet{display:block;position:fixed;inset:0;z-index:-1;background:#fff;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;pointer-events:none}
 .sheet:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#c9cee6 1.1px,transparent 1.6px) 0 0/24px 24px;opacity:0;transition:opacity .5s ease}
@@ -996,4 +995,4 @@ html:not(.open) .dock{visibility:hidden}
 .cv-cur.on{opacity:1}
 .cv-cur svg{display:block;margin:-3px 0 0 -4px}
 .cv-cur b{position:absolute;left:17px;top:18px;padding:5px 10px;border-radius:3px 99px 99px 99px;background:var(--lime);color:var(--ink);font:700 12px/1 Inst,sans-serif;box-shadow:0 0 0 1.5px var(--ink)}
-@media print{.sheet,.cv-layer{display:none!important}.cv-wait{opacity:1!important}}
+@media print{.sheet,.cv-layer{display:none!important}}
