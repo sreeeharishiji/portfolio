@@ -827,12 +827,15 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
        if that would shrink it too much, make the block smaller and leave room for the tail instead */
     const role = $(".role", intro); role.style.fontSize = "";
     let nameTop = top, full = 0;
+    const Q = 1500 / 1430, text = Math.max(span($(".pitch", intro)).right, $(".cta .plain", intro).getBoundingClientRect().right) - hr.left - hero.clientLeft;
+    /* wide windows: the portrait stands on the centre line of the frame and fills its height; the shirt may slip up to 60px behind the intro text */
+    const centre = big && W > 1235, cw = centre ? Math.min(H * 1.01, (W / 2 - text + 60) / .47) : 0;
     if (big) {
       const fit = bw * .65 / span(role).width;
       if (fit < 1 && fit > .85) role.style.fontSize = parseFloat(getComputedStyle(role).fontSize) * fit + "px";
       else if (fit < 1) bw = Math.min(bw, (room - 12) / (tall + .18 / w2));
       /* wide windows: the name steps back so the portrait and the bubble get their share; it sits just above the job title */
-      if (W > 1100) { role.style.fontSize = ""; full = bw; bw *= .82; nameTop = Math.max(top, intro.offsetTop - 14 - bw * (tall + .18 / w2)); nameTop -= (nameTop - top) * .35; }
+      if (W > 1100) { role.style.fontSize = ""; full = bw; bw = Math.min(bw * .82, centre ? W / 2 - cw * .227 - x - W * .014 : 1e4); nameTop = Math.max(top, intro.offsetTop - 14 - bw * (tall + .18 / w2)); nameTop -= (nameTop - top) * (centre ? .7 : .35); }
     }
     const f1 = bw / w1, f2 = bw / w2;
     nameEl.style.fontSize = f1 + "px"; nameEl.style.left = x - f1 * .022 + "px"; nameEl.style.top = nameTop + "px";
@@ -842,13 +845,13 @@ const revealStarters = [], startReveals = scope => revealStarters.forEach(f => f
     const me = $(".me");
     const badge = $(".hero .badge"); badge.style.cssText = "";
     if (!big) { me.style.cssText = ""; if (ask) ask.classList.remove("on"); return; }
-    const Q = 1500 / 1430, text = Math.max(span($(".pitch", intro)).right, $(".cta .plain", intro).getBoundingClientRect().right) - hr.left - hero.clientLeft;
     /* the whole portrait shows, hair to shirt pocket: its height is what is left between the menu line and the bottom edge */
     const nav = $(".topnav"), near = x + bw + W * (full ? .032 : .022), room2 = Math.min((W - text) / .93, (W * .765 - x - (full || bw)) / .452);
     let head = nav.offsetWidth ? 46 : 26, pw = Math.min(H - head, room2);
     if (nav.offsetWidth && nav.getBoundingClientRect().left - hr.left - hero.clientLeft - 14 < near + pw * .307) { head = 86; pw = Math.min(H - head, room2); }
-    head = H - pw;
-    const mid = Math.max(near + pw * .227, text - (W > 1100 ? 2 : 40) + pw * .47);
+    if (centre) pw = cw;
+    head = centre ? Math.max(2, H - pw) : H - pw;
+    const mid = centre ? W / 2 : Math.max(near + pw * .227, text - (W > 1100 ? 2 : 40) + pw * .47);
     me.style.height = pw / Q + "px"; me.style.bottom = "auto";
     me.style.left = W / 2 + (mid - W / 2) / Q + "px"; me.style.top = H / 2 + (head - H / 2) / Q + "px";
     /* speech bubble: fills the space right of the hair, its tail at the height of the mouth; it grows upwards, the questions stay put */
